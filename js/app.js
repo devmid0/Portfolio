@@ -136,13 +136,12 @@ function renderPhoneSimulator() {
     sadqa: { glyph: '⚡', bg: 'linear-gradient(135deg,#10b981,#34d399)' },
     mehrab: { glyph: 'M', bg: 'linear-gradient(135deg,#38bdf8,#0ea5e9)' },
     tarteeb: { glyph: '✓', bg: 'linear-gradient(135deg,#f59e0b,#fbbf24)' },
-    fitnessawy: { glyph: '▲', bg: 'linear-gradient(135deg,#f97316,#fb923c)' },
-    design: { glyph: '✦', bg: 'linear-gradient(135deg,#a78bfa,#c4b5fd)' }
+    fitnessawy: { glyph: '▲', bg: 'linear-gradient(135deg,#f97316,#fb923c)' }
   };
 
   const active = PROJECTS.find((p) => p.id === state.phoneProject) || PROJECTS[0];
   document.getElementById('phone-os-title').textContent = 'Alfy OS · Shipped Apps';
-  document.getElementById('phone-os-sub').textContent = '6 real products ready to test-drive live — Offline-First';
+  document.getElementById('phone-os-sub').textContent = '5 real products ready to test-drive live — Offline-First';
 
   const grid = document.getElementById('phone-app-grid');
   grid.innerHTML = PROJECTS.map((p) => `
@@ -236,7 +235,7 @@ async function renderLab() {
       <a class="btn btn-secondary" href="${active.url}" target="_blank" rel="noopener">
         ↗ ${t('openExternal')} (${active.urlLabel})
       </a>
-      <span class="mono" style="font-size:0.74rem;color:var(--text-faint);">${active.index} / 06</span>
+      <span class="mono" style="font-size:0.74rem;color:var(--text-faint);">${active.index} / 05</span>
     </div>
   `;
 

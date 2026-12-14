@@ -563,12 +563,14 @@ html[dir="rtl"] .hero-title {
 }
 
 .phone-app-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.65rem;
 }
 
 .phone-app-tile {
+  flex: 0 0 calc(33.333% - 0.45rem);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -751,7 +753,7 @@ html[dir="rtl"] .hero-title {
    ========================================================================== */
 .lab-tabs {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 0.65rem;
   margin-bottom: 1.4rem;
 }
@@ -1490,7 +1492,7 @@ html[dir="rtl"] .hero-title {
    ========================================================================== */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.9rem;
 }
 

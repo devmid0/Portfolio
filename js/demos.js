@@ -71,49 +71,6 @@ const WORKOUT_SPLITS = {
   ]
 };
 
-const BRAND_PRESETS = [
-  {
-    id: 'sadqa',
-    titleAr: 'هوية صدقة بوت',
-    titleEn: 'Sadqa Bot Identity',
-    taglineAr: 'نشر قرآني آلي كل ٦ ساعات',
-    taglineEn: 'Automated Quranic Video Identity',
-    swatches: ['#10B981', '#064E3B', '#E5A93C', '#0B0E16'],
-    svg: `<svg width="78" height="78" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-      <rect x="6" y="6" width="68" height="68" rx="18" stroke="#10B981" stroke-width="2.5" fill="rgba(16,185,129,0.12)"/>
-      <path d="M40 16L47 28H60L53 40L60 52H47L40 64L33 52H20L27 40L20 28H33L40 16Z" stroke="#E5A93C" stroke-width="2" fill="rgba(229,169,60,0.16)"/>
-      <polygon points="36,32 50,40 36,48" fill="#10B981"/>
-    </svg>`
-  },
-  {
-    id: 'alfy',
-    titleAr: 'شعار Alfy Labs',
-    titleEn: 'Alfy Labs Monogram',
-    taglineAr: 'استوديو تطبيقات ويب وأندرويد',
-    taglineEn: 'Offline-First Apps & Android Studio',
-    swatches: ['#E5A93C', '#38BDF8', '#151B27', '#F4F1EA'],
-    svg: `<svg width="78" height="78" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-      <rect x="8" y="8" width="64" height="64" rx="16" stroke="#E5A93C" stroke-width="2.5" fill="rgba(229,169,60,0.12)"/>
-      <path d="M24 56L40 20L56 56" stroke="#E5A93C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M31 44H49" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="40" cy="20" r="3.5" fill="#38BDF8"/>
-    </svg>`
-  },
-  {
-    id: 'siraj',
-    titleAr: 'شعار تطبيق سراج',
-    titleEn: 'Siraj App Emblem',
-    taglineAr: 'مصحف رقمي بتقليب صفحات حقيقي',
-    taglineEn: 'Offline Quran & Adhkar Reader',
-    swatches: ['#E5A93C', '#F59E0B', '#17140D', '#F8F1DF'],
-    svg: `<svg width="78" height="78" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-      <circle cx="40" cy="40" r="32" stroke="#E5A93C" stroke-width="2.2" fill="rgba(229,169,60,0.1)"/>
-      <path d="M40 18C44 26 50 32 50 41C50 47.5 45.5 52 40 52C34.5 52 30 47.5 30 41C30 32 36 26 40 18Z" stroke="#E5A93C" stroke-width="2.5" fill="rgba(245,158,11,0.28)"/>
-      <path d="M24 58C31 54 49 54 56 58" stroke="#F8F1DF" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>`
-  }
-];
-
 export class DemoController {
   constructor(showToast) {
     this.showToast = showToast;
@@ -156,12 +113,6 @@ export class DemoController {
       split: 'push',
       data: JSON.parse(JSON.stringify(WORKOUT_SPLITS))
     };
-    this.brand = {
-      presetIdx: 0,
-      showGrid: true,
-      lightSurface: false,
-      specimen: 'ALFY LABS · DEVMIDO 2026'
-    };
   }
 
   async render(projectId, container, lang) {
@@ -181,9 +132,6 @@ export class DemoController {
         break;
       case 'fitnessawy':
         this.renderFitness(container, lang);
-        break;
-      case 'design':
-        this.renderBrand(container, lang);
         break;
     }
   }
@@ -685,87 +633,6 @@ export class DemoController {
         const idx = Number(btn.dataset.fitDone);
         list[idx].done = !list[idx].done;
         this.renderFitness(container, lang);
-      });
-    });
-  }
-
-  // 6. BRAND & DESIGN STUDIO ARTBOARD
-  renderBrand(container, lang) {
-    const isAr = lang === 'ar';
-    const preset = BRAND_PRESETS[this.brand.presetIdx];
-
-    container.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-          ${BRAND_PRESETS.map((p, i) => `
-            <button type="button" class="mini-btn ${i === this.brand.presetIdx ? 'primary' : ''}" data-brand-preset="${i}">
-              ${isAr ? p.titleAr : p.titleEn}
-            </button>
-          `).join('')}
-        </div>
-        <div style="display:flex;gap:0.4rem;">
-          <button type="button" class="mini-btn ${this.brand.showGrid ? 'emerald' : ''}" data-brand-grid>
-            ${isAr ? 'شبكة التصميم' : 'Grid Overlay'}
-          </button>
-          <button type="button" class="mini-btn" data-brand-surface>
-            ${this.brand.lightSurface ? (isAr ? 'خلفية داكنة' : 'Dark Canvas') : (isAr ? 'خلفية فاتحة' : 'Print Surface')}
-          </button>
-        </div>
-      </div>
-
-      <div class="artboard-canvas ${this.brand.showGrid ? 'show-grid' : ''} ${this.brand.lightSurface ? 'light-surface' : ''}">
-        ${preset.svg}
-        <div style="text-align:center;position:relative;z-index:2;">
-          <div style="font-size:1.25rem;font-weight:800;letter-spacing:0.04em;">${this._escape(this.brand.specimen)}</div>
-          <div style="font-size:0.8rem;opacity:0.74;">${isAr ? preset.taglineAr : preset.taglineEn}</div>
-        </div>
-      </div>
-
-      <div style="display:grid;gap:0.65rem;">
-        <input class="tarteeb-input" value="${this._escape(this.brand.specimen)}" data-brand-specimen
-               placeholder="${isAr ? 'اكتب اسم شركتك لتجربة التايبوجرافي...' : 'Type your company name to test typography live...'}" />
-        <div class="swatches-row">
-          ${preset.swatches.map((hex) => `
-            <button type="button" class="swatch-btn" data-copy-hex="${hex}">
-              <span class="swatch-dot" style="background:${hex};"></span>
-              <span>${hex}</span>
-            </button>
-          `).join('')}
-        </div>
-      </div>
-    `;
-
-    container.querySelectorAll('[data-brand-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        sound.playClick();
-        this.brand.presetIdx = Number(btn.dataset.brandPreset);
-        this.renderBrand(container, lang);
-      });
-    });
-
-    container.querySelector('[data-brand-grid]')?.addEventListener('click', () => {
-      sound.playClick();
-      this.brand.showGrid = !this.brand.showGrid;
-      this.renderBrand(container, lang);
-    });
-
-    container.querySelector('[data-brand-surface]')?.addEventListener('click', () => {
-      sound.playClick();
-      this.brand.lightSurface = !this.brand.lightSurface;
-      this.renderBrand(container, lang);
-    });
-
-    container.querySelector('[data-brand-specimen]')?.addEventListener('input', (e) => {
-      this.brand.specimen = e.target.value || 'ALFY LABS';
-      const titleEl = container.querySelector('.artboard-canvas div > div:first-child');
-      if (titleEl) titleEl.textContent = this.brand.specimen;
-    });
-
-    container.querySelectorAll('[data-copy-hex]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        sound.playPulse();
-        navigator.clipboard?.writeText(btn.dataset.copyHex).catch(() => {});
-        this.showToast(`${isAr ? 'تم نسخ اللون' : 'Copied color'} ${btn.dataset.copyHex}`);
       });
     });
   }
