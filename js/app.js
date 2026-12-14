@@ -6,8 +6,8 @@ import { DemoController } from './demos.js';
 const state = {
   lang: 'en',
   theme: localStorage.getItem('devmido_theme') || 'dark',
-  activeProject: 'siraj',
-  phoneProject: 'siraj',
+  activeProject: 'mehrab',
+  phoneProject: 'mehrab',
   selectedSkill: null,
   activeRole: 'frontend',
   offlineSim: false,
@@ -114,10 +114,7 @@ function renderHero() {
       <span class="mono">GitHub</span> · ${PROFILE.githubDisplay}
     </a>
     <a class="quick-chip" href="${PROFILE.playStore}" target="_blank" rel="noopener">
-      <span class="mono">Google Play</span> · ${PROFILE.playDeveloper}
-    </a>
-    <a class="quick-chip" href="${PROFILE.sirajUrl}" target="_blank" rel="noopener">
-      <span class="mono">Siraj Live</span> · siraj-download.pages.dev
+      <span class="mono">Google Play</span> · Mehrab (${PROFILE.playDeveloper})
     </a>
     <button type="button" class="quick-chip" data-copy-email>
       ✉ ${PROFILE.email}
@@ -132,16 +129,15 @@ function renderHero() {
 
 function renderPhoneSimulator() {
   const icons = {
-    siraj: { glyph: 'S', bg: 'linear-gradient(135deg,#e5a93c,#f59e0b)' },
+    mehrab: { glyph: 'M', bg: 'linear-gradient(135deg,#e5a93c,#f59e0b)' },
     sadqa: { glyph: '⚡', bg: 'linear-gradient(135deg,#10b981,#34d399)' },
-    mehrab: { glyph: 'M', bg: 'linear-gradient(135deg,#38bdf8,#0ea5e9)' },
-    tarteeb: { glyph: '✓', bg: 'linear-gradient(135deg,#f59e0b,#fbbf24)' },
+    tarteeb: { glyph: '✓', bg: 'linear-gradient(135deg,#38bdf8,#0ea5e9)' },
     fitnessawy: { glyph: '▲', bg: 'linear-gradient(135deg,#f97316,#fb923c)' }
   };
 
   const active = PROJECTS.find((p) => p.id === state.phoneProject) || PROJECTS[0];
   document.getElementById('phone-os-title').textContent = 'Alfy OS · Shipped Apps';
-  document.getElementById('phone-os-sub').textContent = '5 real products ready to test-drive live — Offline-First';
+  document.getElementById('phone-os-sub').textContent = '4 real products ready to test-drive live — Offline-First';
 
   const grid = document.getElementById('phone-app-grid');
   grid.innerHTML = PROJECTS.map((p) => `
@@ -235,7 +231,7 @@ async function renderLab() {
       <a class="btn btn-secondary" href="${active.url}" target="_blank" rel="noopener">
         ↗ ${t('openExternal')} (${active.urlLabel})
       </a>
-      <span class="mono" style="font-size:0.74rem;color:var(--text-faint);">${active.index} / 05</span>
+      <span class="mono" style="font-size:0.74rem;color:var(--text-faint);">${active.index} / 04</span>
     </div>
   `;
 
@@ -381,7 +377,7 @@ function renderRecruiter() {
       `Summary: ${role.summary.en}`,
       `Proof Points:`,
       ...role.proofPoints.en.map((p) => `- ${p}`),
-      `Links: ${PROFILE.github} | ${PROFILE.playStore} | ${PROFILE.sirajUrl}`,
+      `Links: ${PROFILE.github} | ${PROFILE.playStore}`,
       `Contact: ${PROFILE.email} | ${PROFILE.phones.join(' / ')}`
     ].join('\n');
     navigator.clipboard?.writeText(brief).catch(() => {});
@@ -618,7 +614,7 @@ function toggleOfflineSim() {
   applyDocumentMeta();
   renderTopbar();
   if (state.offlineSim) {
-    showToast(state.lang === 'ar' ? '✈ محاكاة أوفلاين نشطة — جرّب ترتيب وسراج الآن!' : '✈ Offline Mode active — test Tarteeb & Siraj!');
+    showToast('✈ Offline Mode active — test Tarteeb & Mehrab!');
   }
 }
 

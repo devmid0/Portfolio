@@ -1,4 +1,4 @@
-// Verified engineering dataset from Ahmed Elalfy (Devmido)'s CV (English-only, Developer focus)
+// Verified engineering dataset from Ahmed Elalfy (Devmido)'s CV (English-only, Mehrab unified)
 
 export const PROFILE = {
   name: {
@@ -20,7 +20,6 @@ export const PROFILE = {
   githubDisplay: 'github.com/devmid0',
   playStore: 'https://play.google.com/store/apps/details?id=com.devmido.mehrab',
   playDeveloper: 'Alfy Labs',
-  sirajUrl: 'https://siraj-download.pages.dev',
   education: {
     school: {
       en: 'Kafr Saqr Military Secondary School'
@@ -37,7 +36,7 @@ export const PROFILE = {
     { name: { en: 'English' }, level: { en: 'Good' }, pct: 78 }
   ],
   bio: {
-    en: 'Self-taught web and Android developer, 17, in my final year of secondary school in Al Sharqia. I build offline-first web apps and package them as Android apps: one is live on Google Play, and I have shipped a full Quran app and a publishing bot that runs on its own.'
+    en: 'Self-taught web and Android developer, 17, in my final year of secondary school in Al Sharqia. I build offline-first web apps and package them as Android apps: Mehrab is live on Google Play with 100+ installs and a full offline Quran reader, alongside an automated publishing bot that runs on its own.'
   }
 };
 
@@ -68,31 +67,31 @@ export const METRICS = [
     value: '110',
     suffix: 'MB',
     label: { en: 'Offline Mushaf Engine' },
-    sub: { en: 'Siraj · Signed APK & PWA' }
+    sub: { en: 'Mehrab · Full Quran on device' }
   }
 ];
 
 export const PROJECTS = [
   {
-    id: 'siraj',
+    id: 'mehrab',
     index: '01',
-    name: { en: 'Siraj — Quran & Adhkar App' },
-    shortName: { en: 'Siraj' },
-    badge: { en: 'Android APK + Web App · 2026' },
+    name: { en: 'Mehrab — Quran, Adhkar & Islamic Companion App' },
+    shortName: { en: 'Mehrab' },
+    badge: { en: 'Google Play · 100+ installs · Apr 2026' },
     accent: '#e5a93c',
-    url: 'https://siraj-download.pages.dev',
-    urlLabel: 'siraj-download.pages.dev',
+    url: 'https://play.google.com/store/apps/details?id=com.devmido.mehrab',
+    urlLabel: 'Google Play · Alfy Labs',
     tagline: {
-      en: 'Real page-turn Mushaf reader, ayah tafsir & audio, adhan alerts — full 110 MB offline engine.'
+      en: 'Live on Google Play (100+ installs, free, zero ads) — real page-turn 110 MB offline Mushaf, tafsir, reciters, adhkar & adhan alerts in a fast Android WebView container.'
     },
     highlights: {
       en: [
         'Mushaf reader with a real page-turn, juz\' and hizb header on every page, search across the whole Quran, and ayah selection to listen, read tafsir, highlight or copy.',
-        'Adhan notifications with sound, prayer times from the phone\'s location, and reciters including Minshawi, Husary and Sheikh Nasr el-Din Tobar.',
-        'Shipped as a signed APK outside the Play Store and as an installable web app; the full mushaf (~110 MB) lives on the device, so reading works offline.'
+        'Supplications, adhan notifications with sound, prayer times from the phone\'s location, and reciters including Minshawi, Husary and Sheikh Nasr el-Din Tobar — published free with no ads.',
+        'Packaged as a lean hybrid Android app in a WebView container for fast startup and low memory use; the full mushaf (~110 MB) lives on the device, so reading works completely offline.'
       ]
     },
-    skills: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'Android WebView apps', 'APK build and signing', 'IndexedDB offline storage', 'Cloudflare Pages', 'dark-mode UI']
+    skills: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'Android WebView apps', 'APK build and signing', 'Google Play publishing', 'IndexedDB offline storage', 'Cloudflare Pages', 'dark-mode UI', 'responsive layout']
   },
   {
     id: 'sadqa',
@@ -115,32 +114,12 @@ export const PROJECTS = [
     skills: ['GitHub Actions', 'Meta Graph API', 'scheduled Facebook publishing', 'Git', 'GitHub']
   },
   {
-    id: 'mehrab',
-    index: '03',
-    name: { en: 'Mehrab — Islamic Companion App' },
-    shortName: { en: 'Mehrab' },
-    badge: { en: 'Google Play · 100+ installs · Apr 2026' },
-    accent: '#38bdf8',
-    url: 'https://play.google.com/store/apps/details?id=com.devmido.mehrab',
-    urlLabel: 'Google Play · Alfy Labs',
-    tagline: {
-      en: 'Live on Google Play with 100+ installs — free, zero ads, packaged in a lean WebView container.'
-    },
-    highlights: {
-      en: [
-        'Quran reading, supplications and prayer times by location, published free with no ads.',
-        'Packaged as a hybrid Android app in a WebView container for fast startup and low memory use.'
-      ]
-    },
-    skills: ['Android WebView apps', 'APK build and signing', 'Google Play publishing', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'responsive layout']
-  },
-  {
     id: 'tarteeb',
-    index: '04',
+    index: '03',
     name: { en: 'Tarteeb — Local-First Personal Dashboard' },
     shortName: { en: 'Tarteeb' },
     badge: { en: 'IndexedDB · Offline' },
-    accent: '#f59e0b',
+    accent: '#38bdf8',
     url: 'https://github.com/devmid0/Tarteeb',
     urlLabel: 'github.com/devmid0/Tarteeb',
     tagline: {
@@ -156,7 +135,7 @@ export const PROJECTS = [
   },
   {
     id: 'fitnessawy',
-    index: '05',
+    index: '04',
     name: { en: 'Fitnessawy — Workout Routine Tracker' },
     shortName: { en: 'Fitnessawy' },
     badge: { en: 'Web · Android Test Build' },
@@ -183,11 +162,11 @@ export const SKILL_CATEGORIES = [
     icon: 'code',
     color: '#38bdf8',
     items: [
-      { key: 'JavaScript (ES6+)', label: { en: 'JavaScript (ES6+)' }, projects: ['siraj', 'mehrab', 'tarteeb', 'fitnessawy'] },
-      { key: 'HTML5', label: { en: 'HTML5' }, projects: ['siraj', 'mehrab', 'tarteeb', 'fitnessawy'] },
-      { key: 'CSS3', label: { en: 'CSS3' }, projects: ['siraj', 'mehrab', 'tarteeb', 'fitnessawy'] },
-      { key: 'responsive layout', label: { en: 'Responsive layout' }, projects: ['siraj', 'mehrab', 'tarteeb', 'fitnessawy'] },
-      { key: 'dark-mode UI', label: { en: 'Dark-mode UI' }, projects: ['siraj', 'tarteeb', 'fitnessawy'] }
+      { key: 'JavaScript (ES6+)', label: { en: 'JavaScript (ES6+)' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] },
+      { key: 'HTML5', label: { en: 'HTML5' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] },
+      { key: 'CSS3', label: { en: 'CSS3' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] },
+      { key: 'responsive layout', label: { en: 'Responsive layout' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] },
+      { key: 'dark-mode UI', label: { en: 'Dark-mode UI' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] }
     ]
   },
   {
@@ -196,11 +175,11 @@ export const SKILL_CATEGORIES = [
     icon: 'smartphone',
     color: '#e5a93c',
     items: [
-      { key: 'Android WebView apps', label: { en: 'Android WebView apps' }, projects: ['siraj', 'mehrab', 'fitnessawy'] },
-      { key: 'APK build and signing', label: { en: 'APK build & signing' }, projects: ['siraj', 'mehrab'] },
+      { key: 'Android WebView apps', label: { en: 'Android WebView apps' }, projects: ['mehrab', 'fitnessawy'] },
+      { key: 'APK build and signing', label: { en: 'APK build & signing' }, projects: ['mehrab'] },
       { key: 'Google Play publishing', label: { en: 'Google Play publishing' }, projects: ['mehrab'] },
-      { key: 'Firebase (Firestore, Realtime Database)', label: { en: 'Firebase (Firestore, Realtime DB)' }, projects: ['fitnessawy', 'siraj'] },
-      { key: 'IndexedDB offline storage', label: { en: 'IndexedDB offline storage' }, projects: ['tarteeb', 'siraj'] }
+      { key: 'Firebase (Firestore, Realtime Database)', label: { en: 'Firebase (Firestore, Realtime DB)' }, projects: ['fitnessawy', 'mehrab'] },
+      { key: 'IndexedDB offline storage', label: { en: 'IndexedDB offline storage' }, projects: ['tarteeb', 'mehrab'] }
     ]
   },
   {
@@ -220,10 +199,10 @@ export const SKILL_CATEGORIES = [
     icon: 'terminal',
     color: '#f97316',
     items: [
-      { key: 'Git', label: { en: 'Git' }, projects: ['siraj', 'sadqa', 'mehrab', 'tarteeb', 'fitnessawy'] },
-      { key: 'GitHub', label: { en: 'GitHub' }, projects: ['siraj', 'sadqa', 'mehrab', 'tarteeb', 'fitnessawy'] },
-      { key: 'Cloudflare Pages', label: { en: 'Cloudflare Pages' }, projects: ['siraj'] },
-      { key: 'AI-assisted development', label: { en: 'AI-assisted development' }, projects: ['siraj', 'sadqa', 'tarteeb', 'fitnessawy'] }
+      { key: 'Git', label: { en: 'Git' }, projects: ['mehrab', 'sadqa', 'tarteeb', 'fitnessawy'] },
+      { key: 'GitHub', label: { en: 'GitHub' }, projects: ['mehrab', 'sadqa', 'tarteeb', 'fitnessawy'] },
+      { key: 'Cloudflare Pages', label: { en: 'Cloudflare Pages' }, projects: ['mehrab'] },
+      { key: 'AI-assisted development', label: { en: 'AI-assisted development' }, projects: ['mehrab', 'sadqa', 'tarteeb', 'fitnessawy'] }
     ]
   }
 ];
@@ -234,12 +213,12 @@ export const RECRUITER_ROLES = [
     title: { en: 'Frontend / Web Developer' },
     matchScore: 97,
     summary: {
-      en: 'Ahmed ships fast, offline-first web apps with pure ES6+ JavaScript, HTML5, CSS3, and IndexedDB — zero bloat, responsive dark-mode UIs deployed straight to Cloudflare Pages.'
+      en: 'Ahmed ships fast, offline-first web apps with pure ES6+ JavaScript, HTML5, CSS3, and IndexedDB — zero bloat, responsive dark-mode UIs deployed straight to Cloudflare Pages & GitHub Pages.'
     },
-    topProjects: ['siraj', 'tarteeb', 'fitnessawy'],
+    topProjects: ['mehrab', 'tarteeb', 'fitnessawy'],
     proofPoints: {
       en: [
-        'Siraj: Full Mushaf search, ayah interaction & 110 MB local offline architecture.',
+        'Mehrab: Full Mushaf search, real page-turn, ayah interaction & ~110 MB local offline architecture.',
         'Tarteeb: Custom IndexedDB persistence layer running 100% offline.',
         'Responsive dark-mode UIs crafted with clean semantic HTML5, CSS3 & vanilla ES6+.'
       ]
@@ -248,16 +227,16 @@ export const RECRUITER_ROLES = [
   {
     id: 'android',
     title: { en: 'Android & Hybrid App Builder' },
-    matchScore: 95,
+    matchScore: 96,
     summary: {
-      en: 'End-to-end mobile delivery: from WebView container architecture and APK signing to live Google Play publishing under Alfy Labs (Mehrab, 100+ installs).'
+      en: 'End-to-end mobile delivery: from lean WebView container architecture and APK signing to live Google Play publishing under Alfy Labs (Mehrab, 100+ installs, free & zero ads).'
     },
-    topProjects: ['mehrab', 'siraj', 'fitnessawy'],
+    topProjects: ['mehrab', 'fitnessawy'],
     proofPoints: {
       en: [
-        'Mehrab live on Google Play: 100+ installs, fast WebView startup, low RAM footprint, zero ads.',
-        'Siraj: Signed standalone APK with location-based prayer times and sound adhan notifications.',
-        'Fitnessawy: Rapidly packaged responsive tracker into an Android test build.'
+        'Mehrab live on Google Play: 100+ installs, fast WebView startup, low RAM footprint, location-based adhan notifications, and ~110 MB offline Mushaf.',
+        'Signed APK build & Google Play Store release management under Alfy Labs.',
+        'Fitnessawy: Rapidly packaged responsive workout tracker into an Android test build.'
       ]
     }
   },
@@ -268,7 +247,7 @@ export const RECRUITER_ROLES = [
     summary: {
       en: 'Builds zero-maintenance autonomous pipelines with GitHub Actions & Meta Graph API — proven by Sadqa Bot maintaining a rolling 28-day queue of 112 rendered videos.'
     },
-    topProjects: ['sadqa', 'siraj'],
+    topProjects: ['sadqa', 'mehrab'],
     proofPoints: {
       en: [
         'Sadqa Bot: Automated video rendering & 112-slot rolling Facebook schedule via GitHub Actions.',
@@ -300,7 +279,7 @@ export const UI_TEXT = {
     phoneHeader: 'Alfy OS Live Device Preview',
     phoneHint: 'Tap any app icon to test-drive live right inside the CV',
     labTitle: 'The Living Product Lab — Test-Drive Every Project',
-    labSubtitle: 'Don\'t just read bullet points. Flip real Mushaf pages in Siraj, trigger Sadqa Bot\'s 112-post pipeline, and persist real IndexedDB records in Tarteeb.',
+    labSubtitle: 'Don\'t just read bullet points. Flip real Mushaf pages in Mehrab, trigger Sadqa Bot\'s 112-post pipeline, and persist real IndexedDB records in Tarteeb.',
     skillsTitle: 'Proof-Backed Skill Architecture',
     skillsSubtitle: 'Click any skill node to spotlight the exact shipped projects that prove it — no fake percentage bars.',
     skillsClear: 'Reset Filter',

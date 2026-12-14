@@ -570,7 +570,7 @@ html[dir="rtl"] .hero-title {
 }
 
 .phone-app-tile {
-  flex: 0 0 calc(33.333% - 0.45rem);
+  flex: 0 0 calc(50% - 0.35rem);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -753,7 +753,7 @@ html[dir="rtl"] .hero-title {
    ========================================================================== */
 .lab-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.65rem;
   margin-bottom: 1.4rem;
 }

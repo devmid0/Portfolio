@@ -1,9 +1,8 @@
-// All 6 live interactive project sandboxes inside the Living Product Lab
+// All 4 live interactive project sandboxes inside the Living Product Lab (Mehrab unified)
 
 import { sound } from './sound.js';
 import { tarteebDB } from './tarteeb-db.js';
 
-// Authentic short Surahs for Siraj live Mushaf page-turn experience
 const MUSHAF_PAGES = [
   {
     page: 1,
@@ -11,13 +10,13 @@ const MUSHAF_PAGES = [
     surahEn: 'Surah Al-Fatiha',
     surah: 'سُورَةُ الفَاتِحَةِ',
     ayahs: [
-      { n: 1, ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', tafsirAr: 'أبدأ القراءة متبركاً باسم الله ذي الرحمة الواسعة العامة والخاصة.', tafsirEn: 'Opening in the name of Allah, the Entirely Merciful, the Especially Merciful.' },
-      { n: 2, ar: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', tafsirAr: 'الثناء الكامل لله وحده مالك الخلق ومربيهم بنعمه.', tafsirEn: 'All praise and gratitude belong exclusively to Allah, Lord of all worlds.' },
-      { n: 3, ar: 'الرَّحْمَٰنِ الرَّحِيمِ', tafsirAr: 'ذو الرحمة الشاملة لجميع الخلق، والرحمة الخاصة بالمؤمنين.', tafsirEn: 'The Most Compassionate in essence, the Most Merciful in action.' },
-      { n: 4, ar: 'مَالِكِ يَوْمِ الدِّينِ', tafsirAr: 'المتفرد بالحكم والجزاء يوم القيامة.', tafsirEn: 'Sovereign Master of the Day of Recompense.' },
-      { n: 5, ar: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', tafsirAr: 'نخصك وحدك بالعبادة ونطلب منك وحدك العون في كل أمر.', tafsirEn: 'You alone we worship, and You alone we ask for help.' },
-      { n: 6, ar: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', tafsirAr: 'دلنا وأرشدنا ووفقنا إلى الطريق الواضح القويم.', tafsirEn: 'Guide us firmly along the straight path.' },
-      { n: 7, ar: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', tafsirAr: 'طريق أهل الهداية والنعمة من النبيين والصالحين.', tafsirEn: 'The path of those You have blessed — steadfast in truth and knowledge.' }
+      { n: 1, ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', tafsirEn: 'Opening in the name of Allah, the Entirely Merciful, the Especially Merciful.' },
+      { n: 2, ar: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', tafsirEn: 'All praise and gratitude belong exclusively to Allah, Lord of all worlds.' },
+      { n: 3, ar: 'الرَّحْمَٰنِ الرَّحِيمِ', tafsirEn: 'The Most Compassionate in essence, the Most Merciful in action.' },
+      { n: 4, ar: 'مَالِكِ يَوْمِ الدِّينِ', tafsirEn: 'Sovereign Master of the Day of Recompense.' },
+      { n: 5, ar: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', tafsirEn: 'You alone we worship, and You alone we ask for help.' },
+      { n: 6, ar: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', tafsirEn: 'Guide us firmly along the straight path.' },
+      { n: 7, ar: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', tafsirEn: 'The path of those You have blessed — steadfast in truth and knowledge.' }
     ]
   },
   {
@@ -26,10 +25,10 @@ const MUSHAF_PAGES = [
     surahEn: 'Surah Al-Ikhlas',
     surah: 'سُورَةُ الإِخْلَاصِ',
     ayahs: [
-      { n: 1, ar: 'قُلْ هُوَ اللَّهُ أَحَدٌ', tafsirAr: 'أعلن التوحيد الخالص: الله واحد أحد لا شريك له ولا مثيل.', tafsirEn: 'Say: He is Allah, One and Indivisible.' },
-      { n: 2, ar: 'اللَّهُ الصَّمَدُ', tafsirAr: 'السيد الكامل الذي تقصده الخلائق كلها في حوائجها وهو غني عنها.', tafsirEn: 'Allah, the Eternal Refuge upon whom all creation depends.' },
-      { n: 3, ar: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', tafsirAr: 'منزه عن الولد والوالد، أزلي أبدي سبحانه.', tafsirEn: 'He neither begets nor is born.' },
-      { n: 4, ar: 'وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ', tafsirAr: 'لا يماثله ولا يكافئه أحد من خلقه في ذاته أو صفاته.', tafsirEn: 'Nor is there to Him any equivalent.' }
+      { n: 1, ar: 'قُلْ هُوَ اللَّهُ أَحَدٌ', tafsirEn: 'Say: He is Allah, One and Indivisible.' },
+      { n: 2, ar: 'اللَّهُ الصَّمَدُ', tafsirEn: 'Allah, the Eternal Refuge upon whom all creation depends.' },
+      { n: 3, ar: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', tafsirEn: 'He neither begets nor is born.' },
+      { n: 4, ar: 'وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ', tafsirEn: 'Nor is there to Him any equivalent.' }
     ]
   },
   {
@@ -38,50 +37,52 @@ const MUSHAF_PAGES = [
     surahEn: 'Surah Al-Falaq',
     surah: 'سُورَةُ الفَلَقِ',
     ayahs: [
-      { n: 1, ar: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ', tafsirAr: 'أعتصم وألتجئ برب الصبح الذي يفلق الظلمة بالنور.', tafsirEn: 'Say: I seek refuge in the Lord of daybreak.' },
-      { n: 2, ar: 'مِن شَرِّ مَا خَلَقَ', tafsirAr: 'استعاذة شاملة من شر كل مخلوق فيه أذى.', tafsirEn: 'From the harm of whatever He has created.' },
-      { n: 3, ar: 'وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ', tafsirAr: 'ومن شر الليل شديد الظلمة إذا أقبل ودخل.', tafsirEn: 'And from the harm of darkness as it settles.' },
-      { n: 4, ar: 'وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ', tafsirAr: 'ومن شر السحرة والنفث في العقد.', tafsirEn: 'And from the harm of those who practice hidden malice.' },
-      { n: 5, ar: 'وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ', tafsirAr: 'ومن شر الحاسد حين يظهر أثر حسده.', tafsirEn: 'And from the harm of an envier when they envy.' }
+      { n: 1, ar: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ', tafsirEn: 'Say: I seek refuge in the Lord of daybreak.' },
+      { n: 2, ar: 'مِن شَرِّ مَا خَلَقَ', tafsirEn: 'From the harm of whatever He has created.' },
+      { n: 3, ar: 'وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ', tafsirEn: 'And from the harm of darkness as it settles.' },
+      { n: 4, ar: 'وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ', tafsirEn: 'And from the harm of those who practice hidden malice.' },
+      { n: 5, ar: 'وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ', tafsirEn: 'And from the harm of an envier when they envy.' }
     ]
   }
 ];
 
 const RECITERS = [
-  { id: 'minshawi', ar: 'محمد صديق المنشاوي', en: 'M. S. Al-Minshawi' },
-  { id: 'husary', ar: 'محمود خليل الحصري', en: 'M. K. Al-Husary' },
-  { id: 'tobar', ar: 'الشيخ نصر الدين طوبار', en: 'Sheikh Nasr el-Din Tobar' }
+  { id: 'minshawi', en: 'M. S. Al-Minshawi' },
+  { id: 'husary', en: 'M. K. Al-Husary' },
+  { id: 'tobar', en: 'Sheikh Nasr el-Din Tobar' }
 ];
 
 const WORKOUT_SPLITS = {
   push: [
-    { id: 'p1', nameAr: 'بنش برس بار', nameEn: 'Barbell Bench Press', kg: 60, reps: 10, done: true },
-    { id: 'p2', nameAr: 'ضغط كتف دمبل', nameEn: 'Incline DB Press', kg: 22, reps: 12, done: true },
-    { id: 'p3', nameAr: 'ترايسبس كابل', nameEn: 'Cable Tricep Pushdown', kg: 25, reps: 15, done: false }
+    { id: 'p1', nameEn: 'Barbell Bench Press', kg: 60, reps: 10, done: true },
+    { id: 'p2', nameEn: 'Incline DB Press', kg: 22, reps: 12, done: true },
+    { id: 'p3', nameEn: 'Cable Tricep Pushdown', kg: 25, reps: 15, done: false }
   ],
   pull: [
-    { id: 'u1', nameAr: 'سحب عالي واسع', nameEn: 'Lat Pulldown', kg: 55, reps: 12, done: true },
-    { id: 'u2', nameAr: 'تجديف جالس', nameEn: 'Seated Cable Row', kg: 50, reps: 10, done: false },
-    { id: 'u3', nameAr: 'بايسبس بار', nameEn: 'EZ-Bar Curl', kg: 28, reps: 12, done: false }
+    { id: 'u1', nameEn: 'Lat Pulldown', kg: 55, reps: 12, done: true },
+    { id: 'u2', nameEn: 'Seated Cable Row', kg: 50, reps: 10, done: false },
+    { id: 'u3', nameEn: 'EZ-Bar Curl', kg: 28, reps: 12, done: false }
   ],
   legs: [
-    { id: 'l1', nameAr: 'سكوات حر', nameEn: 'Barbell Back Squat', kg: 80, reps: 8, done: true },
-    { id: 'l2', nameAr: 'ليج برس', nameEn: 'Leg Press', kg: 130, reps: 12, done: false },
-    { id: 'l3', nameAr: 'سمانة واقف', nameEn: 'Standing Calf Raise', kg: 45, reps: 16, done: false }
+    { id: 'l1', nameEn: 'Barbell Back Squat', kg: 80, reps: 8, done: true },
+    { id: 'l2', nameEn: 'Leg Press', kg: 130, reps: 12, done: false },
+    { id: 'l3', nameEn: 'Standing Calf Raise', kg: 45, reps: 16, done: false }
   ]
 };
 
 export class DemoController {
   constructor(showToast) {
     this.showToast = showToast;
-    // Shared sandbox state
-    this.siraj = {
+    this.mehrab = {
+      tab: 'mushaf', // 'mushaf' | 'companion'
       pageIdx: 0,
       selectedAyah: 1,
       highlights: new Set(['0:1']),
       reciterIdx: 0,
       playing: false,
-      searchQuery: ''
+      dhikrIdx: 0,
+      count: 17,
+      qiblaAngle: 136
     };
     this.sadqa = {
       running: false,
@@ -101,11 +102,6 @@ export class DemoController {
         '[06:00:14] Meta Graph API -> Scheduled slot #112/112 (28-day rolling queue healthy)'
       ]
     };
-    this.mehrab = {
-      dhikrIdx: 0,
-      count: 17,
-      qiblaAngle: 136
-    };
     this.tarteeb = {
       showInspector: false
     };
@@ -115,55 +111,59 @@ export class DemoController {
     };
   }
 
-  async render(projectId, container, lang) {
+  async render(projectId, container) {
     if (!container) return;
     switch (projectId) {
-      case 'siraj':
-        this.renderSiraj(container, lang);
+      case 'mehrab':
+        this.renderMehrab(container);
         break;
       case 'sadqa':
-        this.renderSadqa(container, lang);
-        break;
-      case 'mehrab':
-        this.renderMehrab(container, lang);
+        this.renderSadqa(container);
         break;
       case 'tarteeb':
-        await this.renderTarteeb(container, lang);
+        await this.renderTarteeb(container);
         break;
       case 'fitnessawy':
-        this.renderFitness(container, lang);
+        this.renderFitness(container);
         break;
     }
   }
 
-  // 1. SIRAJ LIVE MUSHAF
-  renderSiraj(container, lang) {
-    const isAr = lang === 'ar';
-    const page = MUSHAF_PAGES[this.siraj.pageIdx];
-    const selected = page.ayahs.find((a) => a.n === this.siraj.selectedAyah) || page.ayahs[0];
-    const reciter = RECITERS[this.siraj.reciterIdx];
-    const q = this.siraj.searchQuery.trim();
-    const filteredAyahs = q
-      ? page.ayahs.filter((a) => a.ar.includes(q) || a.tafsirAr.includes(q))
-      : page.ayahs;
+  // 1. MEHRAB UNIFIED — MUSHAF READER + COMPANION (TASBIH & QIBLA)
+  renderMehrab(container) {
+    const page = MUSHAF_PAGES[this.mehrab.pageIdx];
+    const selected = page.ayahs.find((a) => a.n === this.mehrab.selectedAyah) || page.ayahs[0];
+    const reciter = RECITERS[this.mehrab.reciterIdx];
+    const adhkar = ['SubhanAllah', 'Alhamdulillah', 'Allahu Akbar'];
+    const currentDhikr = adhkar[this.mehrab.dhikrIdx];
 
-    container.innerHTML = `
+    const modeTabs = `
       <div class="siraj-controls">
         <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-          <button class="mini-btn" data-siraj-prev>${isAr ? '◀ الصفحة السابقة' : '◀ Prev Page'}</button>
-          <button class="mini-btn" data-siraj-next>${isAr ? 'الصفحة التالية ▶' : 'Next Page ▶'}</button>
-        </div>
-        <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
-          <select class="mini-btn" data-siraj-reciter aria-label="Reciter">
-            ${RECITERS.map((r, i) => `<option value="${i}" ${i === this.siraj.reciterIdx ? 'selected' : ''}>${isAr ? r.ar : r.en}</option>`).join('')}
-          </select>
-          <button class="mini-btn ${this.siraj.playing ? 'emerald' : 'primary'}" data-siraj-play>
-            ${this.siraj.playing ? (isAr ? '■ إيقاف التلاوة' : '■ Stop Audio') : (isAr ? '▶ استمع للآية' : '▶ Play Ayah')}
+          <button type="button" class="mini-btn ${this.mehrab.tab === 'mushaf' ? 'primary' : ''}" data-mehrab-tab="mushaf">
+            Offline Mushaf Reader
+          </button>
+          <button type="button" class="mini-btn ${this.mehrab.tab === 'companion' ? 'primary' : ''}" data-mehrab-tab="companion">
+            Tasbih &amp; Qibla
           </button>
         </div>
+        ${this.mehrab.tab === 'mushaf' ? `
+          <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="mini-btn" data-mushaf-prev>◀ Prev</button>
+            <button type="button" class="mini-btn" data-mushaf-next>Next ▶</button>
+            <select class="mini-btn" data-mushaf-reciter aria-label="Reciter">
+              ${RECITERS.map((r, i) => `<option value="${i}" ${i === this.mehrab.reciterIdx ? 'selected' : ''}>${r.en}</option>`).join('')}
+            </select>
+            <button type="button" class="mini-btn ${this.mehrab.playing ? 'emerald' : 'primary'}" data-mushaf-play>
+              ${this.mehrab.playing ? '■ Stop' : '▶ Play'}
+            </button>
+          </div>
+        ` : `<span class="mono" style="font-size:0.74rem;color:var(--emerald);">Google Play · 100+ Installs · Zero Ads</span>`}
       </div>
+    `;
 
-      <div class="siraj-book" id="siraj-book-page">
+    const mushafView = `
+      <div class="siraj-book" id="mehrab-book-page">
         <div class="siraj-mushaf-header" style="font-family:var(--font-mono);">
           <span>${page.juzEn}</span>
           <span>Page ${page.page}</span>
@@ -172,12 +172,12 @@ export class DemoController {
           ${page.surahEn}
         </div>
         <div class="siraj-ayahs">
-          ${filteredAyahs.map((a) => {
-            const hKey = `${this.siraj.pageIdx}:${a.n}`;
+          ${page.ayahs.map((a) => {
+            const hKey = `${this.mehrab.pageIdx}:${a.n}`;
             const cls = [
               'siraj-ayah',
               a.n === selected.n ? 'selected' : '',
-              this.siraj.highlights.has(hKey) ? 'highlighted' : ''
+              this.mehrab.highlights.has(hKey) ? 'highlighted' : ''
             ].join(' ');
             return `<span class="${cls}" data-ayah="${a.n}">${a.ar}<span class="ayah-num">﴿${a.n}﴾</span></span> `;
           }).join('')}
@@ -186,100 +186,180 @@ export class DemoController {
 
       <div class="siraj-inspector">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-          <strong style="color:var(--gold);">${isAr ? `تفسير الآية ${selected.n}` : `Ayah ${selected.n} Tafsir`}</strong>
+          <strong style="color:var(--gold);">Ayah ${selected.n} Tafsir</strong>
           <span class="mono" style="font-size:0.72rem;color:var(--emerald);">
-            ${this.siraj.playing ? `● RECITING: ${reciter.en}` : `READY · ${reciter.en}`}
+            ${this.mehrab.playing ? `● RECITING: ${reciter.en}` : `READY · ${reciter.en}`}
           </span>
         </div>
-        <div style="color:var(--text-muted);">${isAr ? selected.tafsirAr : selected.tafsirEn}</div>
+        <div style="color:var(--text-muted);">${selected.tafsirEn}</div>
         <div class="siraj-inspector-actions">
-          <button class="mini-btn" data-siraj-highlight>${isAr ? '✦ تمييز الآية' : '✦ Highlight'}</button>
-          <button class="mini-btn" data-siraj-copy>${isAr ? '⧉ نسخ الآية' : '⧉ Copy Ayah'}</button>
+          <button type="button" class="mini-btn" data-mushaf-highlight>✦ Highlight</button>
+          <button type="button" class="mini-btn" data-mushaf-copy>⧉ Copy Ayah</button>
         </div>
       </div>
 
       <div class="siraj-meta-bar">
         <div class="meta-pill-box">
           <strong>~110 MB</strong>
-          <span>${isAr ? 'المصحف محفوظ محلياً أوفلاين' : 'Full Mushaf cached offline'}</span>
+          <span>Full Mushaf cached offline</span>
         </div>
         <div class="meta-pill-box">
-          <strong>Al Sharqia · 17:04</strong>
-          <span>${isAr ? 'أذان المغرب القادم (صوتي)' : 'Next Adhan alert (GPS)'}</span>
+          <strong style="color:var(--cyan);">142 ms</strong>
+          <span>Hybrid WebView cold start</span>
         </div>
         <div class="meta-pill-box">
-          <strong>APK + PWA</strong>
-          <span>${isAr ? 'موقّع وقابل للتثبيت' : 'Signed APK & Installable Web'}</span>
+          <strong style="color:var(--emerald);">100+ Installs</strong>
+          <span>Google Play · Free &amp; zero ads</span>
         </div>
       </div>
     `;
 
-    container.querySelector('[data-siraj-prev]')?.addEventListener('click', () => {
-      sound.playPageFlip();
-      const book = container.querySelector('#siraj-book-page');
-      book?.classList.add('flipping');
-      setTimeout(() => {
-        this.siraj.pageIdx = (this.siraj.pageIdx - 1 + MUSHAF_PAGES.length) % MUSHAF_PAGES.length;
-        this.siraj.selectedAyah = 1;
-        this.renderSiraj(container, lang);
-      }, 170);
-    });
+    const companionView = `
+      <div class="mehrab-telemetry">
+        <div class="meta-pill-box">
+          <strong style="color:var(--cyan);">142 ms</strong>
+          <span>WebView Cold Start</span>
+        </div>
+        <div class="meta-pill-box">
+          <strong style="color:var(--emerald);">0 Ads · Free</strong>
+          <span>Clean Offline UX</span>
+        </div>
+        <div class="meta-pill-box">
+          <strong>Al Sharqia · 17:04</strong>
+          <span>Next Adhan Alert (GPS)</span>
+        </div>
+      </div>
 
-    container.querySelector('[data-siraj-next]')?.addEventListener('click', () => {
-      sound.playPageFlip();
-      const book = container.querySelector('#siraj-book-page');
-      book?.classList.add('flipping');
-      setTimeout(() => {
-        this.siraj.pageIdx = (this.siraj.pageIdx + 1) % MUSHAF_PAGES.length;
-        this.siraj.selectedAyah = 1;
-        this.renderSiraj(container, lang);
-      }, 170);
-    });
+      <div class="mehrab-shell">
+        <div class="tasbih-widget">
+          <div style="font-weight:800;font-size:0.9rem;">Interactive Tasbih</div>
+          <button class="tasbih-ring" data-tasbih-tap type="button">
+            <span class="tasbih-count" dir="ltr">${this.mehrab.count}</span>
+            <span dir="ltr" style="font-size:0.7rem;color:var(--text-muted);">/ 33</span>
+          </button>
+          <div style="font-weight:800;font-size:1.05rem;color:var(--gold);letter-spacing:0.02em;">${currentDhikr}</div>
+          <div style="display:flex;gap:0.4rem;">
+            <button type="button" class="mini-btn" data-tasbih-next>Next Dhikr</button>
+            <button type="button" class="mini-btn" data-tasbih-reset>Reset</button>
+          </div>
+        </div>
 
-    container.querySelectorAll('[data-ayah]').forEach((el) => {
-      el.addEventListener('click', () => {
+        <div class="qibla-widget">
+          <div style="font-weight:800;font-size:0.9rem;">Qibla Compass (Location)</div>
+          <div class="compass-dial">
+            <div class="compass-needle" style="transform:rotate(${this.mehrab.qiblaAngle}deg);"></div>
+          </div>
+          <div class="mono" style="font-size:0.8rem;color:var(--gold);">${this.mehrab.qiblaAngle}° SE · Kaaba</div>
+          <input type="range" min="0" max="359" value="${this.mehrab.qiblaAngle}" data-qibla-range style="width:100%;" aria-label="Compass angle">
+        </div>
+      </div>
+    `;
+
+    container.innerHTML = `${modeTabs}${this.mehrab.tab === 'mushaf' ? mushafView : companionView}`;
+
+    container.querySelectorAll('[data-mehrab-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
         sound.playClick();
-        this.siraj.selectedAyah = Number(el.dataset.ayah);
-        this.renderSiraj(container, lang);
+        this.mehrab.tab = btn.dataset.mehrabTab;
+        this.renderMehrab(container);
       });
     });
 
-    container.querySelector('[data-siraj-reciter]')?.addEventListener('change', (e) => {
-      sound.playClick();
-      this.siraj.reciterIdx = Number(e.target.value);
-      this.renderSiraj(container, lang);
-    });
+    if (this.mehrab.tab === 'mushaf') {
+      container.querySelector('[data-mushaf-prev]')?.addEventListener('click', () => {
+        sound.playPageFlip();
+        container.querySelector('#mehrab-book-page')?.classList.add('flipping');
+        setTimeout(() => {
+          this.mehrab.pageIdx = (this.mehrab.pageIdx - 1 + MUSHAF_PAGES.length) % MUSHAF_PAGES.length;
+          this.mehrab.selectedAyah = 1;
+          this.renderMehrab(container);
+        }, 170);
+      });
 
-    container.querySelector('[data-siraj-play]')?.addEventListener('click', () => {
-      this.siraj.playing = !this.siraj.playing;
-      if (this.siraj.playing) sound.playChime();
-      else sound.playClick();
-      this.renderSiraj(container, lang);
-    });
+      container.querySelector('[data-mushaf-next]')?.addEventListener('click', () => {
+        sound.playPageFlip();
+        container.querySelector('#mehrab-book-page')?.classList.add('flipping');
+        setTimeout(() => {
+          this.mehrab.pageIdx = (this.mehrab.pageIdx + 1) % MUSHAF_PAGES.length;
+          this.mehrab.selectedAyah = 1;
+          this.renderMehrab(container);
+        }, 170);
+      });
 
-    container.querySelector('[data-siraj-highlight]')?.addEventListener('click', () => {
-      sound.playClick();
-      const key = `${this.siraj.pageIdx}:${selected.n}`;
-      if (this.siraj.highlights.has(key)) this.siraj.highlights.delete(key);
-      else this.siraj.highlights.add(key);
-      this.renderSiraj(container, lang);
-    });
+      container.querySelectorAll('[data-ayah]').forEach((el) => {
+        el.addEventListener('click', () => {
+          sound.playClick();
+          this.mehrab.selectedAyah = Number(el.dataset.ayah);
+          this.renderMehrab(container);
+        });
+      });
 
-    container.querySelector('[data-siraj-copy]')?.addEventListener('click', () => {
-      sound.playPulse();
-      navigator.clipboard?.writeText(`${selected.ar} ﴿${selected.n}﴾ — ${page.surah}`).catch(() => {});
-      this.showToast(isAr ? 'تم نسخ الآية الكريمة' : 'Ayah copied to clipboard');
-    });
+      container.querySelector('[data-mushaf-reciter]')?.addEventListener('change', (e) => {
+        sound.playClick();
+        this.mehrab.reciterIdx = Number(e.target.value);
+        this.renderMehrab(container);
+      });
+
+      container.querySelector('[data-mushaf-play]')?.addEventListener('click', () => {
+        this.mehrab.playing = !this.mehrab.playing;
+        if (this.mehrab.playing) sound.playChime();
+        else sound.playClick();
+        this.renderMehrab(container);
+      });
+
+      container.querySelector('[data-mushaf-highlight]')?.addEventListener('click', () => {
+        sound.playClick();
+        const key = `${this.mehrab.pageIdx}:${selected.n}`;
+        if (this.mehrab.highlights.has(key)) this.mehrab.highlights.delete(key);
+        else this.mehrab.highlights.add(key);
+        this.renderMehrab(container);
+      });
+
+      container.querySelector('[data-mushaf-copy]')?.addEventListener('click', () => {
+        sound.playPulse();
+        navigator.clipboard?.writeText(`${selected.ar} ﴿${selected.n}﴾ — ${page.surahEn}`).catch(() => {});
+        this.showToast('Ayah copied to clipboard');
+      });
+    } else {
+      container.querySelector('[data-tasbih-tap]')?.addEventListener('click', () => {
+        sound.playClick();
+        this.mehrab.count += 1;
+        if (this.mehrab.count > 33) {
+          this.mehrab.count = 1;
+          this.mehrab.dhikrIdx = (this.mehrab.dhikrIdx + 1) % adhkar.length;
+          sound.playChime();
+        }
+        this.renderMehrab(container);
+      });
+
+      container.querySelector('[data-tasbih-next]')?.addEventListener('click', () => {
+        sound.playClick();
+        this.mehrab.dhikrIdx = (this.mehrab.dhikrIdx + 1) % adhkar.length;
+        this.mehrab.count = 0;
+        this.renderMehrab(container);
+      });
+
+      container.querySelector('[data-tasbih-reset]')?.addEventListener('click', () => {
+        sound.playClick();
+        this.mehrab.count = 0;
+        this.renderMehrab(container);
+      });
+
+      container.querySelector('[data-qibla-range]')?.addEventListener('input', (e) => {
+        this.mehrab.qiblaAngle = Number(e.target.value);
+        const needle = container.querySelector('.compass-needle');
+        if (needle) needle.style.transform = `rotate(${this.mehrab.qiblaAngle}deg)`;
+      });
+    }
   }
 
   // 2. SADQA BOT LIVE PIPELINE
-  renderSadqa(container, lang) {
-    const isAr = lang === 'ar';
+  renderSadqa(container) {
     const steps = [
-      { n: '01', title: isAr ? 'أرشيف المستودع' : 'Repo Archive', sub: isAr ? 'ترتيب المصحف' : 'Mushaf order' },
-      { n: '02', title: 'GitHub Actions', sub: isAr ? 'تصدير الفيديو آلياً' : 'Auto video render' },
-      { n: '03', title: 'Meta Graph API', sub: isAr ? 'جدولة آمنة' : 'Graph schedule' },
-      { n: '04', title: isAr ? 'صفحة فيسبوك' : 'Facebook Page', sub: isAr ? 'كل 6 ساعات' : 'Every 6 hours' }
+      { n: '01', title: 'Repo Archive', sub: 'Mushaf order' },
+      { n: '02', title: 'GitHub Actions', sub: 'Auto video render' },
+      { n: '03', title: 'Meta Graph API', sub: 'Graph schedule' },
+      { n: '04', title: 'Facebook Page', sub: 'Every 6 hours' }
     ];
 
     container.innerHTML = `
@@ -295,16 +375,14 @@ export class DemoController {
 
       <div class="queue-header">
         <div>
-          <strong style="font-size:0.86rem;">${isAr ? 'طابور الـ 28 يوماً المتجدد (112 منشور مجدول)' : 'Rolling 28-Day Queue (112 Scheduled Posts)'}</strong>
+          <strong style="font-size:0.86rem;">Rolling 28-Day Queue (112 Scheduled Posts)</strong>
           <div style="font-size:0.74rem;color:var(--text-muted);">
-            <span style="color:var(--emerald);">■</span> ${isAr ? 'القارئ 1 (المنشاوي)' : 'Reciter A (Minshawi)'} ·
-            <span style="color:var(--cyan);">■</span> ${isAr ? 'القارئ 2 (الحصري)' : 'Reciter B (Husary)'}
+            <span style="color:var(--emerald);">■</span> Reciter A (Minshawi) ·
+            <span style="color:var(--cyan);">■</span> Reciter B (Husary)
           </div>
         </div>
-        <button class="mini-btn emerald" data-bot-trigger ${this.sadqa.running ? 'disabled' : ''}>
-          ${this.sadqa.running
-            ? (isAr ? '⟳ جاري التنفيذ الآلي...' : '⟳ Running Pipeline...')
-            : (isAr ? '▶ تشغيل دورة Cron الآن' : '▶ Trigger Cron Cycle')}
+        <button type="button" class="mini-btn emerald" data-bot-trigger ${this.sadqa.running ? 'disabled' : ''}>
+          ${this.sadqa.running ? '⟳ Running Pipeline...' : '▶ Trigger Cron Cycle'}
         </button>
       </div>
 
@@ -326,7 +404,7 @@ export class DemoController {
 
       const runStep = (idx) => {
         this.sadqa.activeStep = idx;
-        this.renderSadqa(container, lang);
+        this.renderSadqa(container);
         if (idx < 3) {
           setTimeout(() => runStep(idx + 1), 320);
         } else {
@@ -343,8 +421,8 @@ export class DemoController {
             this.sadqa.logs.unshift(`[${ts}] Topped up slot #${slotIdx + 1}/112 -> ${recName} · 0 manual work`);
             this.sadqa.logs = this.sadqa.logs.slice(0, 6);
             sound.playChime();
-            this.renderSadqa(container, lang);
-            this.showToast(isAr ? 'تم ريندر وجدولة منشور جديد في طابور الـ 112!' : 'Rendered & topped up slot in 112-post queue!');
+            this.renderSadqa(container);
+            this.showToast('Rendered & topped up slot in 112-post queue!');
           }, 340);
         }
       };
@@ -356,100 +434,13 @@ export class DemoController {
         sound.playClick();
         const i = Number(el.dataset.slotIdx);
         const s = this.sadqa.slots[i];
-        this.showToast(
-          isAr
-            ? `اليوم ${s.day} · الساعة ${s.hour} · ${s.reciterB ? 'الحصري' : 'المنشاوي'}`
-            : `Day ${s.day} · ${s.hour} · ${s.reciterB ? 'Al-Husary' : 'Al-Minshawi'}`
-        );
+        this.showToast(`Day ${s.day} · ${s.hour} · ${s.reciterB ? 'Al-Husary' : 'Al-Minshawi'}`);
       });
     });
   }
 
-  // 3. MEHRAB HYBRID ANDROID WEBVIEW
-  renderMehrab(container, lang) {
-    const isAr = lang === 'ar';
-    const adhkar = [
-      { ar: 'سُبْحَانَ اللَّهِ', en: 'SubhanAllah' },
-      { ar: 'الْحَمْدُ لِلَّهِ', en: 'Alhamdulillah' },
-      { ar: 'اللَّهُ أَكْبَرُ', en: 'Allahu Akbar' }
-    ];
-    const current = adhkar[this.mehrab.dhikrIdx];
-
-    container.innerHTML = `
-      <div class="mehrab-telemetry">
-        <div class="meta-pill-box">
-          <strong style="color:var(--cyan);">142 ms</strong>
-          <span>${isAr ? 'سرعة إقلاع WebView' : 'WebView Cold Start'}</span>
-        </div>
-        <div class="meta-pill-box">
-          <strong style="color:var(--emerald);">0 Ads · Free</strong>
-          <span>${isAr ? 'مجاني بلا إعلانات' : 'Zero Ads · Clean UX'}</span>
-        </div>
-        <div class="meta-pill-box">
-          <strong>100+ Installs</strong>
-          <span>Google Play · Apr 2026</span>
-        </div>
-      </div>
-
-      <div class="mehrab-shell">
-        <div class="tasbih-widget">
-          <div style="font-weight:800;font-size:0.9rem;">${isAr ? 'المسبحة التفاعلية' : 'Interactive Tasbih'}</div>
-          <button class="tasbih-ring" data-tasbih-tap type="button">
-            <span class="tasbih-count" dir="ltr">${this.mehrab.count}</span>
-            <span dir="ltr" style="font-size:0.7rem;color:var(--text-muted);">/ 33</span>
-          </button>
-          <div style="font-weight:800;font-size:1.05rem;color:var(--gold);letter-spacing:0.02em;">${current.en}</div>
-          <div style="display:flex;gap:0.4rem;">
-            <button class="mini-btn" data-tasbih-next>${isAr ? 'تبديل الذكر' : 'Next Dhikr'}</button>
-            <button class="mini-btn" data-tasbih-reset>${isAr ? 'تصفير' : 'Reset'}</button>
-          </div>
-        </div>
-
-        <div class="qibla-widget">
-          <div style="font-weight:800;font-size:0.9rem;">${isAr ? 'بوصلة القبلة (الشرقية)' : 'Qibla Compass (Location)'}</div>
-          <div class="compass-dial">
-            <div class="compass-needle" style="transform:rotate(${this.mehrab.qiblaAngle}deg);"></div>
-          </div>
-          <div class="mono" style="font-size:0.8rem;color:var(--gold);">${this.mehrab.qiblaAngle}° SE · Kaaba</div>
-          <input type="range" min="0" max="359" value="${this.mehrab.qiblaAngle}" data-qibla-range style="width:100%;" aria-label="Compass angle">
-        </div>
-      </div>
-    `;
-
-    container.querySelector('[data-tasbih-tap]')?.addEventListener('click', () => {
-      sound.playClick();
-      this.mehrab.count += 1;
-      if (this.mehrab.count > 33) {
-        this.mehrab.count = 1;
-        this.mehrab.dhikrIdx = (this.mehrab.dhikrIdx + 1) % adhkar.length;
-        sound.playChime();
-      }
-      this.renderMehrab(container, lang);
-    });
-
-    container.querySelector('[data-tasbih-next]')?.addEventListener('click', () => {
-      sound.playClick();
-      this.mehrab.dhikrIdx = (this.mehrab.dhikrIdx + 1) % adhkar.length;
-      this.mehrab.count = 0;
-      this.renderMehrab(container, lang);
-    });
-
-    container.querySelector('[data-tasbih-reset]')?.addEventListener('click', () => {
-      sound.playClick();
-      this.mehrab.count = 0;
-      this.renderMehrab(container, lang);
-    });
-
-    container.querySelector('[data-qibla-range]')?.addEventListener('input', (e) => {
-      this.mehrab.qiblaAngle = Number(e.target.value);
-      const needle = container.querySelector('.compass-needle');
-      if (needle) needle.style.transform = `rotate(${this.mehrab.qiblaAngle}deg)`;
-    });
-  }
-
-  // 4. TARTEEB REAL INDEXEDDB DASHBOARD
-  async renderTarteeb(container, lang) {
-    const isAr = lang === 'ar';
+  // 3. TARTEEB REAL INDEXEDDB DASHBOARD
+  async renderTarteeb(container) {
     await tarteebDB.init();
     const [tasks, habits, snapshot] = await Promise.all([
       tarteebDB.getTasks(),
@@ -460,14 +451,14 @@ export class DemoController {
     container.innerHTML = `
       <form class="tarteeb-form" data-tarteeb-form>
         <input class="tarteeb-input" name="task" autocomplete="off"
-               placeholder="${isAr ? 'أضف مهمة تُحفظ فعلياً في IndexedDB (تبقى حتى بعد إعادة التحميل)...' : 'Add a real task saved in browser IndexedDB (persists offline)...'}" />
-        <button class="mini-btn primary" type="submit">${isAr ? '+ حفظ محلياً' : '+ Save Local'}</button>
+               placeholder="Add a real task saved in browser IndexedDB (persists offline)..." />
+        <button class="mini-btn primary" type="submit">+ Save Local</button>
       </form>
 
       <div class="tarteeb-columns">
         <div>
           <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:0.45rem;">
-            ${isAr ? `المهام المحفوظة (${tasks.length})` : `Local Tasks (${tasks.length})`}
+            Local Tasks (${tasks.length})
           </div>
           <div class="tarteeb-list">
             ${tasks.map((t) => `
@@ -484,12 +475,12 @@ export class DemoController {
 
         <div>
           <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:0.45rem;">
-            ${isAr ? 'تتبع العادات اليومية' : 'Daily Habit Streaks'}
+            Daily Habit Streaks
           </div>
           <div style="display:flex;flex-direction:column;gap:0.45rem;">
             ${habits.map((h) => `
               <button type="button" class="habit-card ${h.done ? 'done' : ''}" data-habit-toggle="${h.id}">
-                <span>${h.done ? '●' : '○'} ${isAr ? h.nameAr : h.nameEn}</span>
+                <span>${h.done ? '●' : '○'} ${h.nameEn}</span>
                 <span class="mono" style="color:var(--emerald);font-weight:700;">🔥 ${h.streak}d</span>
               </button>
             `).join('')}
@@ -503,9 +494,9 @@ export class DemoController {
         </span>
         <div style="display:flex;gap:0.45rem;">
           <button type="button" class="mini-btn" data-toggle-idb>
-            ${this.tarteeb.showInspector ? (isAr ? 'إخفاء IndexedDB' : 'Hide DB Inspector') : (isAr ? 'فحص قاعدة IndexedDB' : 'Inspect IndexedDB')}
+            ${this.tarteeb.showInspector ? 'Hide DB Inspector' : 'Inspect IndexedDB'}
           </button>
-          <button type="button" class="mini-btn" data-reset-idb>${isAr ? 'إعادة ضبط' : 'Reset Demo'}</button>
+          <button type="button" class="mini-btn" data-reset-idb>Reset Demo</button>
         </div>
       </div>
 
@@ -519,15 +510,15 @@ export class DemoController {
       if (!val) return;
       sound.playPulse();
       await tarteebDB.addTask(val, 'Custom');
-      this.renderTarteeb(container, lang);
-      this.showToast(isAr ? 'تم الحفظ في IndexedDB بدون إنترنت!' : 'Saved locally to IndexedDB!');
+      this.renderTarteeb(container);
+      this.showToast('Saved locally to IndexedDB!');
     });
 
     container.querySelectorAll('[data-task-toggle]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         sound.playClick();
         await tarteebDB.toggleTask(btn.dataset.taskToggle);
-        this.renderTarteeb(container, lang);
+        this.renderTarteeb(container);
       });
     });
 
@@ -535,7 +526,7 @@ export class DemoController {
       btn.addEventListener('click', async () => {
         sound.playClick();
         await tarteebDB.deleteTask(btn.dataset.taskDel);
-        this.renderTarteeb(container, lang);
+        this.renderTarteeb(container);
       });
     });
 
@@ -543,27 +534,26 @@ export class DemoController {
       btn.addEventListener('click', async () => {
         sound.playChime();
         await tarteebDB.toggleHabit(btn.dataset.habitToggle);
-        this.renderTarteeb(container, lang);
+        this.renderTarteeb(container);
       });
     });
 
     container.querySelector('[data-toggle-idb]')?.addEventListener('click', () => {
       sound.playClick();
       this.tarteeb.showInspector = !this.tarteeb.showInspector;
-      this.renderTarteeb(container, lang);
+      this.renderTarteeb(container);
     });
 
     container.querySelector('[data-reset-idb]')?.addEventListener('click', async () => {
       sound.playClick();
       await tarteebDB.resetDemo();
-      this.renderTarteeb(container, lang);
-      this.showToast(isAr ? 'تمت إعادة البيانات الافتراضية' : 'Demo IndexedDB reset');
+      this.renderTarteeb(container);
+      this.showToast('Demo IndexedDB reset');
     });
   }
 
-  // 5. FITNESSAWY WORKOUT TRACKER
-  renderFitness(container, lang) {
-    const isAr = lang === 'ar';
+  // 4. FITNESSAWY WORKOUT TRACKER
+  renderFitness(container) {
     const list = this.fitness.data[this.fitness.split];
     const totalVolume = list.reduce((sum, ex) => sum + (ex.done ? ex.kg * ex.reps * 3 : 0), 0);
     const doneCount = list.filter((e) => e.done).length;
@@ -578,7 +568,7 @@ export class DemoController {
           `).join('')}
         </div>
         <span class="mono" style="font-size:0.78rem;color:var(--coral);font-weight:700;">
-          ${isAr ? 'الحجم المنجز:' : 'Logged Volume:'} <span dir="ltr">${totalVolume.toLocaleString()} kg (${doneCount}/${list.length})</span>
+          Logged Volume: <span dir="ltr">${totalVolume.toLocaleString()} kg (${doneCount}/${list.length})</span>
         </span>
       </div>
 
@@ -586,7 +576,7 @@ export class DemoController {
         ${list.map((ex, idx) => `
           <div class="workout-row">
             <div>
-              <strong>${isAr ? ex.nameAr : ex.nameEn}</strong>
+              <strong>${ex.nameEn}</strong>
               <div dir="ltr" style="font-size:0.7rem;color:var(--text-muted);unicode-bidi:isolate;">3 sets × ${ex.reps} reps</div>
             </div>
             <label style="font-size:0.68rem;color:var(--text-muted);">
@@ -609,21 +599,21 @@ export class DemoController {
       btn.addEventListener('click', () => {
         sound.playClick();
         this.fitness.split = btn.dataset.split;
-        this.renderFitness(container, lang);
+        this.renderFitness(container);
       });
     });
 
     container.querySelectorAll('[data-fit-kg]').forEach((inp) => {
       inp.addEventListener('change', (e) => {
         list[Number(inp.dataset.fitKg)].kg = Math.max(0, Number(e.target.value) || 0);
-        this.renderFitness(container, lang);
+        this.renderFitness(container);
       });
     });
 
     container.querySelectorAll('[data-fit-reps]').forEach((inp) => {
       inp.addEventListener('change', (e) => {
         list[Number(inp.dataset.fitReps)].reps = Math.max(1, Number(e.target.value) || 1);
-        this.renderFitness(container, lang);
+        this.renderFitness(container);
       });
     });
 
@@ -632,7 +622,7 @@ export class DemoController {
         sound.playPulse();
         const idx = Number(btn.dataset.fitDone);
         list[idx].done = !list[idx].done;
-        this.renderFitness(container, lang);
+        this.renderFitness(container);
       });
     });
   }
