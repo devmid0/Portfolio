@@ -1,0 +1,10 @@
+{
+  "name": "Ahmed Elalfy (Devmido) — Interactive CV & Product Lab",
+  "short_name": "Devmido CV",
+  "description": "Interactive offline-first CV & live product studio for Ahmed Elalfy (Devmido), Web & Android Developer and Digital Media Designer.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#e5a93c",
+  "icons": []
+}
