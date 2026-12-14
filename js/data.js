@@ -18,7 +18,7 @@ export const PROFILE = {
   },
   email: 'devmido000@gmail.com',
   phones: ['01050925508', '01206546960'],
-  whatsapp: '201050925508',
+  whatsapp: '201206546960',
   github: 'https://github.com/devmid0',
   githubDisplay: 'github.com/devmid0',
   playStore: 'https://play.google.com/store/apps/details?id=com.devmido.mehrab',

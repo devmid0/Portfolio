@@ -1,4 +1,4 @@
-const CACHE_NAME = 'devmido-cv-v3';
+const CACHE_NAME = 'devmido-cv-v4';
 const ASSETS = [
   './',
   './index.html',
