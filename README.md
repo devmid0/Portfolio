@@ -1,6 +1,8 @@
 # Ahmed Elalfy (Devmido) — Interactive CV & Living Product Lab
 
-An offline-first interactive CV and live product studio built with pure HTML5, CSS3, ES6+ JavaScript, Web Audio API, and IndexedDB — zero build step, ready for GitHub Pages and Cloudflare Pages.
+**Live Site:** [https://devmid0.github.io/](https://devmid0.github.io/)
+
+An offline-first interactive CV and live product studio built with pure HTML5, CSS3, ES6+ JavaScript, Web Audio API, and IndexedDB — zero build step, deployed on GitHub Pages.
 
 ## Highlights
 
