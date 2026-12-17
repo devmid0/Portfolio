@@ -1,4 +1,4 @@
-// All 4 live interactive project sandboxes inside the Living Product Lab (Mehrab unified)
+// 4 interactive project sandboxes inside Selected Work (Mehrab unified, zero emojis)
 
 import { sound } from './sound.js';
 import { tarteebDB } from './tarteeb-db.js';
@@ -8,7 +8,6 @@ const MUSHAF_PAGES = [
     page: 1,
     juzEn: 'Juz 1 · Hizb 1',
     surahEn: 'Surah Al-Fatiha',
-    surah: 'سُورَةُ الفَاتِحَةِ',
     ayahs: [
       { n: 1, ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', tafsirEn: 'Opening in the name of Allah, the Entirely Merciful, the Especially Merciful.' },
       { n: 2, ar: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', tafsirEn: 'All praise and gratitude belong exclusively to Allah, Lord of all worlds.' },
@@ -23,7 +22,6 @@ const MUSHAF_PAGES = [
     page: 604,
     juzEn: 'Juz 30 · Hizb 60',
     surahEn: 'Surah Al-Ikhlas',
-    surah: 'سُورَةُ الإِخْلَاصِ',
     ayahs: [
       { n: 1, ar: 'قُلْ هُوَ اللَّهُ أَحَدٌ', tafsirEn: 'Say: He is Allah, One and Indivisible.' },
       { n: 2, ar: 'اللَّهُ الصَّمَدُ', tafsirEn: 'Allah, the Eternal Refuge upon whom all creation depends.' },
@@ -35,7 +33,6 @@ const MUSHAF_PAGES = [
     page: 604,
     juzEn: 'Juz 30 · Hizb 60',
     surahEn: 'Surah Al-Falaq',
-    surah: 'سُورَةُ الفَلَقِ',
     ayahs: [
       { n: 1, ar: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ', tafsirEn: 'Say: I seek refuge in the Lord of daybreak.' },
       { n: 2, ar: 'مِن شَرِّ مَا خَلَقَ', tafsirEn: 'From the harm of whatever He has created.' },
@@ -70,11 +67,22 @@ const WORKOUT_SPLITS = {
   ]
 };
 
+const SVG = {
+  play: '<svg class="svg-icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+  stop: '<svg class="svg-icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>',
+  chevLeft: '<svg class="svg-icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+  chevRight: '<svg class="svg-icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  copy: '<svg class="svg-icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  bookmark: '<svg class="svg-icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>',
+  check: '<svg class="svg-icon" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  trash: '<svg class="svg-icon" style="width:13px;height:13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'
+};
+
 export class DemoController {
   constructor(showToast) {
     this.showToast = showToast;
     this.mehrab = {
-      tab: 'mushaf', // 'mushaf' | 'companion'
+      tab: 'mushaf',
       pageIdx: 0,
       selectedAyah: 1,
       highlights: new Set(['0:1']),
@@ -149,13 +157,13 @@ export class DemoController {
         </div>
         ${this.mehrab.tab === 'mushaf' ? `
           <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="mini-btn" data-mushaf-prev>◀ Prev</button>
-            <button type="button" class="mini-btn" data-mushaf-next>Next ▶</button>
+            <button type="button" class="mini-btn" data-mushaf-prev>${SVG.chevLeft} Prev</button>
+            <button type="button" class="mini-btn" data-mushaf-next>Next ${SVG.chevRight}</button>
             <select class="mini-btn" data-mushaf-reciter aria-label="Reciter">
               ${RECITERS.map((r, i) => `<option value="${i}" ${i === this.mehrab.reciterIdx ? 'selected' : ''}>${r.en}</option>`).join('')}
             </select>
             <button type="button" class="mini-btn ${this.mehrab.playing ? 'emerald' : 'primary'}" data-mushaf-play>
-              ${this.mehrab.playing ? '■ Stop' : '▶ Play'}
+              ${this.mehrab.playing ? `${SVG.stop} Stop` : `${SVG.play} Play`}
             </button>
           </div>
         ` : `<span class="mono" style="font-size:0.74rem;color:var(--emerald);">Google Play · 100+ Installs · Zero Ads</span>`}
@@ -164,11 +172,11 @@ export class DemoController {
 
     const mushafView = `
       <div class="siraj-book" id="mehrab-book-page">
-        <div class="siraj-mushaf-header" style="font-family:var(--font-mono);">
+        <div class="siraj-mushaf-header">
           <span>${page.juzEn}</span>
           <span>Page ${page.page}</span>
         </div>
-        <div class="siraj-surah-banner" style="font-family:var(--font-en);font-size:1.05rem;font-weight:700;letter-spacing:0.03em;">
+        <div class="siraj-surah-banner">
           ${page.surahEn}
         </div>
         <div class="siraj-ayahs">
@@ -179,22 +187,22 @@ export class DemoController {
               a.n === selected.n ? 'selected' : '',
               this.mehrab.highlights.has(hKey) ? 'highlighted' : ''
             ].join(' ');
-            return `<span class="${cls}" data-ayah="${a.n}">${a.ar}<span class="ayah-num">﴿${a.n}﴾</span></span> `;
+            return `<span class="${cls}" data-ayah="${a.n}">${a.ar}<span class="ayah-num">(${a.n})</span></span> `;
           }).join('')}
         </div>
       </div>
 
       <div class="siraj-inspector">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-          <strong style="color:var(--gold);">Ayah ${selected.n} Tafsir</strong>
+          <strong style="color:var(--accent);">Ayah ${selected.n} Tafsir</strong>
           <span class="mono" style="font-size:0.72rem;color:var(--emerald);">
-            ${this.mehrab.playing ? `● RECITING: ${reciter.en}` : `READY · ${reciter.en}`}
+            ${this.mehrab.playing ? `RECITING · ${reciter.en}` : `READY · ${reciter.en}`}
           </span>
         </div>
         <div style="color:var(--text-muted);">${selected.tafsirEn}</div>
         <div class="siraj-inspector-actions">
-          <button type="button" class="mini-btn" data-mushaf-highlight>✦ Highlight</button>
-          <button type="button" class="mini-btn" data-mushaf-copy>⧉ Copy Ayah</button>
+          <button type="button" class="mini-btn" data-mushaf-highlight>${SVG.bookmark} Highlight</button>
+          <button type="button" class="mini-btn" data-mushaf-copy>${SVG.copy} Copy Ayah</button>
         </div>
       </div>
 
@@ -204,11 +212,11 @@ export class DemoController {
           <span>Full Mushaf cached offline</span>
         </div>
         <div class="meta-pill-box">
-          <strong style="color:var(--cyan);">142 ms</strong>
+          <strong>142 ms</strong>
           <span>Hybrid WebView cold start</span>
         </div>
         <div class="meta-pill-box">
-          <strong style="color:var(--emerald);">100+ Installs</strong>
+          <strong>100+ Installs</strong>
           <span>Google Play · Free &amp; zero ads</span>
         </div>
       </div>
@@ -217,11 +225,11 @@ export class DemoController {
     const companionView = `
       <div class="mehrab-telemetry">
         <div class="meta-pill-box">
-          <strong style="color:var(--cyan);">142 ms</strong>
+          <strong>142 ms</strong>
           <span>WebView Cold Start</span>
         </div>
         <div class="meta-pill-box">
-          <strong style="color:var(--emerald);">0 Ads · Free</strong>
+          <strong>0 Ads · Free</strong>
           <span>Clean Offline UX</span>
         </div>
         <div class="meta-pill-box">
@@ -232,12 +240,12 @@ export class DemoController {
 
       <div class="mehrab-shell">
         <div class="tasbih-widget">
-          <div style="font-weight:800;font-size:0.9rem;">Interactive Tasbih</div>
+          <div style="font-weight:700;font-size:0.9rem;">Interactive Tasbih</div>
           <button class="tasbih-ring" data-tasbih-tap type="button">
             <span class="tasbih-count" dir="ltr">${this.mehrab.count}</span>
-            <span dir="ltr" style="font-size:0.7rem;color:var(--text-muted);">/ 33</span>
+            <span class="mono" dir="ltr" style="font-size:0.7rem;color:var(--text-faint);">/ 33</span>
           </button>
-          <div style="font-weight:800;font-size:1.05rem;color:var(--gold);letter-spacing:0.02em;">${currentDhikr}</div>
+          <div style="font-weight:700;font-size:1.05rem;color:var(--accent);">${currentDhikr}</div>
           <div style="display:flex;gap:0.4rem;">
             <button type="button" class="mini-btn" data-tasbih-next>Next Dhikr</button>
             <button type="button" class="mini-btn" data-tasbih-reset>Reset</button>
@@ -245,11 +253,11 @@ export class DemoController {
         </div>
 
         <div class="qibla-widget">
-          <div style="font-weight:800;font-size:0.9rem;">Qibla Compass (Location)</div>
+          <div style="font-weight:700;font-size:0.9rem;">Qibla Compass (Location)</div>
           <div class="compass-dial">
             <div class="compass-needle" style="transform:rotate(${this.mehrab.qiblaAngle}deg);"></div>
           </div>
-          <div class="mono" style="font-size:0.8rem;color:var(--gold);">${this.mehrab.qiblaAngle}° SE · Kaaba</div>
+          <div class="mono" style="font-size:0.8rem;color:var(--accent);">${this.mehrab.qiblaAngle}° SE · Kaaba</div>
           <input type="range" min="0" max="359" value="${this.mehrab.qiblaAngle}" data-qibla-range style="width:100%;" aria-label="Compass angle">
         </div>
       </div>
@@ -317,7 +325,7 @@ export class DemoController {
 
       container.querySelector('[data-mushaf-copy]')?.addEventListener('click', () => {
         sound.playPulse();
-        navigator.clipboard?.writeText(`${selected.ar} ﴿${selected.n}﴾ — ${page.surahEn}`).catch(() => {});
+        navigator.clipboard?.writeText(`${selected.ar} (${selected.n}) — ${page.surahEn}`).catch(() => {});
         this.showToast('Ayah copied to clipboard');
       });
     } else {
@@ -376,13 +384,13 @@ export class DemoController {
       <div class="queue-header">
         <div>
           <strong style="font-size:0.86rem;">Rolling 28-Day Queue (112 Scheduled Posts)</strong>
-          <div style="font-size:0.74rem;color:var(--text-muted);">
-            <span style="color:var(--emerald);">■</span> Reciter A (Minshawi) ·
-            <span style="color:var(--cyan);">■</span> Reciter B (Husary)
+          <div style="font-size:0.74rem;color:var(--text-muted);display:flex;gap:0.75rem;align-items:center;margin-top:0.15rem;">
+            <span style="display:inline-flex;align-items:center;gap:0.3rem;"><span style="width:9px;height:9px;border-radius:2px;background:var(--emerald);display:inline-block;"></span> Reciter A (Minshawi)</span>
+            <span style="display:inline-flex;align-items:center;gap:0.3rem;"><span style="width:9px;height:9px;border-radius:2px;background:var(--accent);display:inline-block;"></span> Reciter B (Husary)</span>
           </div>
         </div>
         <button type="button" class="mini-btn emerald" data-bot-trigger ${this.sadqa.running ? 'disabled' : ''}>
-          ${this.sadqa.running ? '⟳ Running Pipeline...' : '▶ Trigger Cron Cycle'}
+          ${this.sadqa.running ? 'Running pipeline...' : `${SVG.play} Trigger Cron Cycle`}
         </button>
       </div>
 
@@ -422,7 +430,7 @@ export class DemoController {
             this.sadqa.logs = this.sadqa.logs.slice(0, 6);
             sound.playChime();
             this.renderSadqa(container);
-            this.showToast('Rendered & topped up slot in 112-post queue!');
+            this.showToast('Rendered & topped up slot in 112-post queue');
           }, 340);
         }
       };
@@ -451,7 +459,7 @@ export class DemoController {
     container.innerHTML = `
       <form class="tarteeb-form" data-tarteeb-form>
         <input class="tarteeb-input" name="task" autocomplete="off"
-               placeholder="Add a real task saved in browser IndexedDB (persists offline)..." />
+               placeholder="Add a task saved in browser IndexedDB (persists offline)..." />
         <button class="mini-btn primary" type="submit">+ Save Local</button>
       </form>
 
@@ -464,10 +472,10 @@ export class DemoController {
             ${tasks.map((t) => `
               <div class="tarteeb-item ${t.done ? 'done' : ''}">
                 <div class="tarteeb-item-left">
-                  <button type="button" class="tarteeb-check" data-task-toggle="${t.id}">${t.done ? '✓' : ''}</button>
+                  <button type="button" class="tarteeb-check" data-task-toggle="${t.id}" aria-label="Toggle task">${t.done ? SVG.check : ''}</button>
                   <span class="tarteeb-title">${this._escape(t.title)}</span>
                 </div>
-                <button type="button" class="mini-btn" data-task-del="${t.id}" aria-label="Delete">✕</button>
+                <button type="button" class="mini-btn" data-task-del="${t.id}" aria-label="Delete task">${SVG.trash}</button>
               </div>
             `).join('')}
           </div>
@@ -480,8 +488,8 @@ export class DemoController {
           <div style="display:flex;flex-direction:column;gap:0.45rem;">
             ${habits.map((h) => `
               <button type="button" class="habit-card ${h.done ? 'done' : ''}" data-habit-toggle="${h.id}">
-                <span>${h.done ? '●' : '○'} ${h.nameEn}</span>
-                <span class="mono" style="color:var(--emerald);font-weight:700;">🔥 ${h.streak}d</span>
+                <span>${h.nameEn}</span>
+                <span class="mono" style="color:var(--emerald);font-weight:600;font-size:0.72rem;">${h.streak}d streak</span>
               </button>
             `).join('')}
           </div>
@@ -490,7 +498,7 @@ export class DemoController {
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
         <span class="mono" style="font-size:0.73rem;color:var(--emerald);">
-          ● ${snapshot.engine} · ${snapshot.recordCount} records persisted
+          ${snapshot.engine} · ${snapshot.recordCount} records persisted
         </span>
         <div style="display:flex;gap:0.45rem;">
           <button type="button" class="mini-btn" data-toggle-idb>
@@ -511,7 +519,7 @@ export class DemoController {
       sound.playPulse();
       await tarteebDB.addTask(val, 'Custom');
       this.renderTarteeb(container);
-      this.showToast('Saved locally to IndexedDB!');
+      this.showToast('Saved locally to IndexedDB');
     });
 
     container.querySelectorAll('[data-task-toggle]').forEach((btn) => {
@@ -567,7 +575,7 @@ export class DemoController {
             </button>
           `).join('')}
         </div>
-        <span class="mono" style="font-size:0.78rem;color:var(--coral);font-weight:700;">
+        <span class="mono" style="font-size:0.78rem;color:var(--coral);font-weight:600;">
           Logged Volume: <span dir="ltr">${totalVolume.toLocaleString()} kg (${doneCount}/${list.length})</span>
         </span>
       </div>
@@ -588,7 +596,7 @@ export class DemoController {
               <input class="workout-num" type="number" min="1" value="${ex.reps}" data-fit-reps="${idx}">
             </label>
             <button type="button" class="mini-btn ${ex.done ? 'emerald' : ''}" data-fit-done="${idx}">
-              ${ex.done ? '✓' : 'Log'}
+              ${ex.done ? `${SVG.check} Logged` : 'Log'}
             </button>
           </div>
         `).join('')}

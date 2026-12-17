@@ -1,10 +1,10 @@
-// Verified engineering dataset from Ahmed Elalfy (Devmido)'s CV (English-only, Mehrab unified)
+// Verified engineering dataset from Ahmed Elalfy (Devmido)'s CV (English-only, realistic editorial copy)
 
 export const PROFILE = {
   name: {
-    en: 'AHMED ELALFY'
+    en: 'Ahmed Elalfy'
   },
-  handle: 'Devmido',
+  handle: 'devmid0',
   studio: 'Alfy Labs',
   age: 17,
   role: {
@@ -36,7 +36,7 @@ export const PROFILE = {
     { name: { en: 'English' }, level: { en: 'Good' }, pct: 78 }
   ],
   bio: {
-    en: 'Self-taught web and Android developer, 17, in my final year of secondary school in Al Sharqia. I build offline-first web apps and package them as Android apps: Mehrab is live on Google Play with 100+ installs and a full offline Quran reader, alongside an automated publishing bot that runs on its own.'
+    en: 'I am a 17-year-old self-taught web and Android developer in my final year of secondary school in Al Sharqia. I build offline-first web applications and package them into lightweight Android apps — Mehrab is live on Google Play with 100+ installs and an on-device Quran reader, alongside an automated video publishing bot that runs unattended.'
   }
 };
 
@@ -45,29 +45,29 @@ export const METRICS = [
     id: 'age',
     value: '17',
     suffix: '',
-    label: { en: 'Years Old · Self-Taught Builder' },
-    sub: { en: 'Shipping before university' }
+    label: { en: 'Years old' },
+    sub: { en: 'Shipping production work before university' }
   },
   {
     id: 'installs',
     value: '100',
     suffix: '+',
-    label: { en: 'Google Play Installs' },
-    sub: { en: 'Mehrab · Free & zero ads' }
+    label: { en: 'Google Play installs' },
+    sub: { en: 'Mehrab · Free with zero ads' }
   },
   {
     id: 'queue',
     value: '112',
     suffix: '',
-    label: { en: 'Rolling Automated Posts' },
-    sub: { en: '28-day Sadqa Bot queue' }
+    label: { en: 'Scheduled video posts' },
+    sub: { en: '28-day rolling Sadqa Bot queue' }
   },
   {
     id: 'offline',
     value: '110',
-    suffix: 'MB',
-    label: { en: 'Offline Mushaf Engine' },
-    sub: { en: 'Mehrab · Full Quran on device' }
+    suffix: ' MB',
+    label: { en: 'Offline Mushaf storage' },
+    sub: { en: 'Mehrab · Full Quran cached on device' }
   }
 ];
 
@@ -75,20 +75,20 @@ export const PROJECTS = [
   {
     id: 'mehrab',
     index: '01',
-    name: { en: 'Mehrab — Quran, Adhkar & Islamic Companion App' },
+    name: { en: 'Mehrab — Quran, Adhkar & Islamic Companion' },
     shortName: { en: 'Mehrab' },
     badge: { en: 'Google Play · 100+ installs · Apr 2026' },
-    accent: '#e5a93c',
+    accent: '#1d4ed8',
     url: 'https://play.google.com/store/apps/details?id=com.devmido.mehrab',
     urlLabel: 'Google Play · Alfy Labs',
     tagline: {
-      en: 'Live on Google Play (100+ installs, free, zero ads) — real page-turn 110 MB offline Mushaf, tafsir, reciters, adhkar & adhan alerts in a fast Android WebView container.'
+      en: 'Published on Google Play (100+ installs, free, no ads): a ~110 MB offline Mushaf with real page-turns, tafsir, reciters, adhkar, and adhan alerts.'
     },
     highlights: {
       en: [
         'Mushaf reader with a real page-turn, juz\' and hizb header on every page, search across the whole Quran, and ayah selection to listen, read tafsir, highlight or copy.',
         'Supplications, adhan notifications with sound, prayer times from the phone\'s location, and reciters including Minshawi, Husary and Sheikh Nasr el-Din Tobar — published free with no ads.',
-        'Packaged as a lean hybrid Android app in a WebView container for fast startup and low memory use; the full mushaf (~110 MB) lives on the device, so reading works completely offline.'
+        'Packaged as a hybrid Android app in a WebView container for fast startup and low memory use; the full mushaf (~110 MB) lives on the device, so reading works offline.'
       ]
     },
     skills: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'Android WebView apps', 'APK build and signing', 'Google Play publishing', 'IndexedDB offline storage', 'Cloudflare Pages', 'dark-mode UI', 'responsive layout']
@@ -99,11 +99,11 @@ export const PROJECTS = [
     name: { en: 'Sadqa Bot — Automated Facebook Publishing' },
     shortName: { en: 'Sadqa Bot' },
     badge: { en: 'GitHub Actions · Graph API' },
-    accent: '#10b981',
+    accent: '#15803d',
     url: 'https://github.com/devmid0',
     urlLabel: 'github.com/devmid0',
     tagline: {
-      en: 'Zero-touch automation pipeline rendering Quran verse videos & maintaining a 112-post 28-day rolling queue.'
+      en: 'Automated video rendering and Meta Graph API scheduling pipeline keeping a 28-day rolling queue of 112 posts filled with zero manual work.'
     },
     highlights: {
       en: [
@@ -119,11 +119,11 @@ export const PROJECTS = [
     name: { en: 'Tarteeb — Local-First Personal Dashboard' },
     shortName: { en: 'Tarteeb' },
     badge: { en: 'IndexedDB · Offline' },
-    accent: '#38bdf8',
+    accent: '#0369a1',
     url: 'https://github.com/devmid0/Tarteeb',
     urlLabel: 'github.com/devmid0/Tarteeb',
     tagline: {
-      en: 'Local-first tasks and habit tracker backed by real IndexedDB storage with an unobtrusive dark UI.'
+      en: 'Daily tasks and habit tracking backed by browser IndexedDB storage so data persists locally with no internet connection.'
     },
     highlights: {
       en: [
@@ -139,16 +139,16 @@ export const PROJECTS = [
     name: { en: 'Fitnessawy — Workout Routine Tracker' },
     shortName: { en: 'Fitnessawy' },
     badge: { en: 'Web · Android Test Build' },
-    accent: '#f97316',
+    accent: '#c2410c',
     url: 'https://github.com/devmid0/Fitnessawy',
     urlLabel: 'github.com/devmid0/Fitnessawy',
     tagline: {
-      en: 'Responsive workout logging with custom training splits, packaged into an Android test build.'
+      en: 'Responsive workout logger with Push/Pull/Legs training splits and volume calculation, packaged into an Android test build.'
     },
     highlights: {
       en: [
         'Responsive workout logging with custom training splits, packaged into an Android test build.',
-        'Fast, thumb-friendly responsive layout crafted for frictionless gym tracking.'
+        'Fast, thumb-friendly responsive layout built for quick logging between sets.'
       ]
     },
     skills: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'responsive layout', 'Android WebView apps', 'Firebase (Firestore, Realtime Database)']
@@ -160,7 +160,7 @@ export const SKILL_CATEGORIES = [
     id: 'development',
     title: { en: 'Development' },
     icon: 'code',
-    color: '#38bdf8',
+    color: '#1d4ed8',
     items: [
       { key: 'JavaScript (ES6+)', label: { en: 'JavaScript (ES6+)' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] },
       { key: 'HTML5', label: { en: 'HTML5' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] },
@@ -173,7 +173,7 @@ export const SKILL_CATEGORIES = [
     id: 'apps',
     title: { en: 'Apps & Data' },
     icon: 'smartphone',
-    color: '#e5a93c',
+    color: '#b45309',
     items: [
       { key: 'Android WebView apps', label: { en: 'Android WebView apps' }, projects: ['mehrab', 'fitnessawy'] },
       { key: 'APK build and signing', label: { en: 'APK build & signing' }, projects: ['mehrab'] },
@@ -186,7 +186,7 @@ export const SKILL_CATEGORIES = [
     id: 'automation',
     title: { en: 'Automation' },
     icon: 'cpu',
-    color: '#10b981',
+    color: '#15803d',
     items: [
       { key: 'GitHub Actions', label: { en: 'GitHub Actions' }, projects: ['sadqa'] },
       { key: 'Meta Graph API', label: { en: 'Meta Graph API' }, projects: ['sadqa'] },
@@ -197,7 +197,7 @@ export const SKILL_CATEGORIES = [
     id: 'tooling',
     title: { en: 'Tooling' },
     icon: 'terminal',
-    color: '#f97316',
+    color: '#c2410c',
     items: [
       { key: 'Git', label: { en: 'Git' }, projects: ['mehrab', 'sadqa', 'tarteeb', 'fitnessawy'] },
       { key: 'GitHub', label: { en: 'GitHub' }, projects: ['mehrab', 'sadqa', 'tarteeb', 'fitnessawy'] },
@@ -210,49 +210,49 @@ export const SKILL_CATEGORIES = [
 export const RECRUITER_ROLES = [
   {
     id: 'frontend',
-    title: { en: 'Frontend / Web Developer' },
-    matchScore: 97,
+    title: { en: 'Frontend & Web Developer' },
+    focusTag: 'ES6+ · HTML5/CSS3 · IndexedDB',
     summary: {
-      en: 'Ahmed ships fast, offline-first web apps with pure ES6+ JavaScript, HTML5, CSS3, and IndexedDB — zero bloat, responsive dark-mode UIs deployed straight to Cloudflare Pages & GitHub Pages.'
+      en: 'I write fast, offline-first web applications in vanilla ES6+ JavaScript, HTML5, CSS3, and IndexedDB without heavy framework overhead, deploying directly to Cloudflare Pages and GitHub Pages.'
     },
     topProjects: ['mehrab', 'tarteeb', 'fitnessawy'],
     proofPoints: {
       en: [
-        'Mehrab: Full Mushaf search, real page-turn, ayah interaction & ~110 MB local offline architecture.',
-        'Tarteeb: Custom IndexedDB persistence layer running 100% offline.',
-        'Responsive dark-mode UIs crafted with clean semantic HTML5, CSS3 & vanilla ES6+.'
+        'Mehrab: Full Mushaf search, real page-turn reader, ayah selection, and ~110 MB local offline storage.',
+        'Tarteeb: Custom IndexedDB persistence layer for tasks and habits that works with zero network.',
+        'Fitnessawy: Responsive workout split logger built cleanly for mobile touch interaction.'
       ]
     }
   },
   {
     id: 'android',
     title: { en: 'Android & Hybrid App Builder' },
-    matchScore: 96,
+    focusTag: 'WebView · Signed APK · Google Play',
     summary: {
-      en: 'End-to-end mobile delivery: from lean WebView container architecture and APK signing to live Google Play publishing under Alfy Labs (Mehrab, 100+ installs, free & zero ads).'
+      en: 'I handle the complete mobile release path: WebView container optimization, APK building and signing, and live Google Play publishing under Alfy Labs.'
     },
     topProjects: ['mehrab', 'fitnessawy'],
     proofPoints: {
       en: [
-        'Mehrab live on Google Play: 100+ installs, fast WebView startup, low RAM footprint, location-based adhan notifications, and ~110 MB offline Mushaf.',
-        'Signed APK build & Google Play Store release management under Alfy Labs.',
-        'Fitnessawy: Rapidly packaged responsive workout tracker into an Android test build.'
+        'Mehrab is live on Google Play with 100+ installs, fast startup, low memory footprint, and zero ads.',
+        'Includes location-based prayer times, sound adhan notifications, and ~110 MB on-device Mushaf data.',
+        'Packaged Fitnessawy from a responsive web tracker into an Android test build.'
       ]
     }
   },
   {
     id: 'automation',
     title: { en: 'Automation & Tooling Engineer' },
-    matchScore: 94,
+    focusTag: 'GitHub Actions · Meta Graph API',
     summary: {
-      en: 'Builds zero-maintenance autonomous pipelines with GitHub Actions & Meta Graph API — proven by Sadqa Bot maintaining a rolling 28-day queue of 112 rendered videos.'
+      en: 'I build unattended scheduled workflows using GitHub Actions and external APIs — proven in production by Sadqa Bot managing a rolling 28-day queue of 112 rendered videos.'
     },
     topProjects: ['sadqa', 'mehrab'],
     proofPoints: {
       en: [
-        'Sadqa Bot: Automated video rendering & 112-slot rolling Facebook schedule via GitHub Actions.',
-        'Production Meta Graph API integration fed automatically from a GitHub repo archive.',
-        'High-velocity delivery with Git, GitHub, Cloudflare Pages, and AI-assisted workflows.'
+        'Sadqa Bot renders Quran verse videos in mushaf order, alternating two reciters every 6 hours.',
+        'Maintains a 112-slot rolling Facebook schedule via Meta Graph API fed from a repository archive.',
+        'Everyday fluency with Git, GitHub, Cloudflare Pages, and AI-assisted development workflows.'
       ]
     }
   }
@@ -260,57 +260,55 @@ export const RECRUITER_ROLES = [
 
 export const UI_TEXT = {
   en: {
-    skipToLab: 'Jump to Live Lab',
-    navLab: 'Live Lab',
-    navSkills: 'Skill Graph',
-    navRecruiter: 'Why Hire Me?',
+    skipToLab: 'Jump to Interactive Work',
+    navLab: 'Projects',
+    navSkills: 'Stack',
+    navRecruiter: 'Role Fit',
     navCv: '1-Page CV',
-    navHire: 'Hire Me',
-    cmdHint: 'Quick Command',
-    offlineSim: 'Simulate Offline',
-    offlineActive: 'Airplane Mode Active — Everything & local IndexedDB storage still work 100%. That is how Ahmed builds apps.',
-    statusBadge: 'OPEN TO WORK & COLLABORATION · ALFY LABS',
-    heroKicker: 'INTERACTIVE CV & LIVING PRODUCT STUDIO',
-    heroLeadPrefix: 'Building web & Android products that',
-    heroLeadHighlight: 'run offline-first & ship to real users',
-    heroCtaLab: 'Test-Drive Live Projects',
-    heroCtaHire: 'Hire Ahmed Elalfy',
-    heroCtaPrint: 'Print / Save PDF CV',
-    phoneHeader: 'Alfy OS Live Device Preview',
-    phoneHint: 'Tap any app icon to test-drive live right inside the CV',
-    labTitle: 'The Living Product Lab — Test-Drive Every Project',
-    labSubtitle: 'Don\'t just read bullet points. Flip real Mushaf pages in Mehrab, trigger Sadqa Bot\'s 112-post pipeline, and persist real IndexedDB records in Tarteeb.',
-    skillsTitle: 'Proof-Backed Skill Architecture',
-    skillsSubtitle: 'Click any skill node to spotlight the exact shipped projects that prove it — no fake percentage bars.',
-    skillsClear: 'Reset Filter',
-    skillsMatched: 'Shipped projects proving this skill:',
-    recruiterTitle: 'Recruiter Fit Simulator — Pick Your Open Role',
-    recruiterSubtitle: 'Select the role you are hiring for to surface matching proof, architectural strengths, and a copyable hiring brief.',
-    matchLabel: 'Role Readiness Score',
-    copyBrief: 'Copy Tailored Hiring Brief',
-    copiedBrief: 'Brief Copied!',
-    eduTitle: 'Education, Languages & Credentials',
+    navHire: 'Contact',
+    cmdHint: 'Search',
+    offlineSim: 'Test Offline',
+    offlineActive: 'Offline Mode simulated — local IndexedDB tasks, Mehrab reader, and controls still work.',
+    statusBadge: 'Available for internships & junior roles',
+    heroKicker: 'Web & Android Developer',
+    heroLeadPrefix: 'I build offline-first web & Android apps',
+    heroLeadHighlight: 'that ship to real users.',
+    heroCtaLab: 'Try Live Projects',
+    heroCtaHire: 'Get in Touch',
+    heroCtaPrint: 'Print / PDF Resume',
+    phoneHeader: 'Alfy Labs Device Preview',
+    phoneHint: 'Select an app on the device to inspect or test it below',
+    labTitle: 'Selected Work — Try Each Project Live',
+    labSubtitle: 'Instead of reading static screenshots, test the interactive Mushaf reader in Mehrab, run Sadqa Bot\'s 112-slot queue, or save tasks into browser IndexedDB in Tarteeb.',
+    skillsTitle: 'Technical Stack Backed by Shipped Work',
+    skillsSubtitle: 'Select any skill below to see the exact projects where it was used in production.',
+    skillsClear: 'Clear filter',
+    skillsMatched: 'Used in:',
+    recruiterTitle: 'Where I Can Contribute Right Away',
+    recruiterSubtitle: 'Choose a role focus to review relevant engineering proof and copy a concise summary for your hiring team.',
+    copyBrief: 'Copy Role Summary',
+    copiedBrief: 'Role summary copied to clipboard',
+    eduTitle: 'Education & Languages',
     eduLabel: 'Education',
     langLabel: 'Languages',
-    contactTitle: 'Ready to ship something remarkable together?',
-    contactSubtitle: 'Whether you need an offline-first Web/Android builder or an automation engineer — reach out directly.',
-    quickMessageTitle: 'Draft an Instant Interview / Project Note',
-    msgName: 'Your Name or Company',
-    msgRole: 'Role / Project Type',
-    msgBody: 'Short message',
+    contactTitle: 'Let\'s build something useful.',
+    contactSubtitle: 'Open to internships, junior frontend/Android roles, and freelance web or automation builds.',
+    quickMessageTitle: 'Send a quick message',
+    msgName: 'Your name or company',
+    msgRole: 'Role or project',
+    msgBody: 'Message',
     sendEmail: 'Open in Email',
-    sendWhatsapp: 'Send on WhatsApp',
+    sendWhatsapp: 'Message on WhatsApp',
     printBtn: 'Print / Save PDF',
-    copySuccess: 'Copied to clipboard',
-    localTimeLabel: 'Al Sharqia, Egypt',
-    soundOn: 'Tactile Audio: ON',
-    soundOff: 'Tactile Audio: OFF',
-    themeDark: 'Dark Studio Theme',
-    themeLight: 'Daylight Paper Theme',
-    openExternal: 'Open Live Link',
-    keyAchievements: 'Engineering & Product Highlights',
-    cmdPlaceholder: 'Search projects, skills, demos, actions, or contacts...',
-    cmdEmpty: 'No matching commands found.',
-    footerNote: 'Crafted as a live offline-first interactive CV for Ahmed Elalfy (Devmido).'
+    copySuccess: 'Copied',
+    soundOn: 'Click audio: On',
+    soundOff: 'Click audio: Off',
+    themeDark: 'Switch to dark ink theme',
+    themeLight: 'Switch to daylight paper theme',
+    openExternal: 'Open project link',
+    keyAchievements: 'Project details',
+    cmdPlaceholder: 'Jump to a project, skill, or action...',
+    cmdEmpty: 'No matching items found.',
+    footerNote: 'Built with HTML5, CSS3, vanilla ES6+, and IndexedDB — works offline.'
   }
 };

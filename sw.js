@@ -1,11 +1,10 @@
-const CACHE_NAME = 'devmido-cv-v6';
+const CACHE_NAME = 'devmido-cv-v7';
 const ASSETS = [
   './',
   './index.html',
   './css/styles.css',
   './js/data.js',
   './js/sound.js',
-  './js/canvas.js',
   './js/tarteeb-db.js',
   './js/demos.js',
   './js/app.js',

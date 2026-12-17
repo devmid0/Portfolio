@@ -1,35 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ahmed Elalfy (Devmido) — Interactive CV & Living Product Lab</title>
-  <meta name="description" content="Interactive offline-first CV & live product studio for Ahmed Elalfy (Devmido) — Web & Android Developer.">
-  <meta name="theme-color" content="#080a0f">
+  <title>Ahmed Elalfy — Web &amp; Android Developer</title>
+  <meta name="description" content="Ahmed Elalfy (Devmido) — Self-taught Web & Android Developer building offline-first web apps, Android WebView releases, and automated pipelines.">
+  <meta name="theme-color" content="#F7F6F2">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-  <canvas id="blueprint-canvas" aria-hidden="true"></canvas>
-
   <div class="offline-banner" role="status" aria-live="polite">
     <span id="offline-banner-text"></span>
     <button type="button" id="offline-banner-exit"></button>
   </div>
 
   <div class="app-shell">
-    <!-- Top Studio Command Bar -->
     <header class="topbar">
       <div class="container topbar-inner">
         <a href="#top" class="brand-mark">
-          <span class="brand-emblem">DM</span>
-          <span class="brand-text">
-            <span class="brand-title">DEVMIDO</span>
-            <span class="brand-sub">ALFY LABS // CV.OS</span>
-          </span>
+          <span class="brand-title">Ahmed Elalfy</span>
+          <span class="brand-handle mono">devmid0</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary">
@@ -41,36 +35,40 @@
 
         <div class="topbar-controls">
           <button type="button" class="ctrl-btn" id="btn-cmd">
-            <span>⌘</span>
+            <span class="ctrl-icon" id="cmd-btn-icon" aria-hidden="true"></span>
             <span id="cmd-btn-label"></span>
             <span class="kbd">Ctrl+K</span>
           </button>
           <button type="button" class="ctrl-btn" id="btn-offline"></button>
-          <button type="button" class="ctrl-btn" id="btn-sound" aria-label="Toggle tactile audio"></button>
-          <button type="button" class="ctrl-btn" id="btn-theme" aria-label="Toggle theme"></button>
+          <button type="button" class="ctrl-btn ctrl-icon-btn" id="btn-sound" aria-label="Toggle tactile audio"></button>
+          <button type="button" class="ctrl-btn ctrl-icon-btn" id="btn-theme" aria-label="Toggle color theme"></button>
         </div>
       </div>
     </header>
 
-    <!-- HERO STAGE -->
     <main id="top">
       <section class="hero">
         <div class="container">
           <div class="hero-grid">
-            <div>
-              <div class="status-row">
-                <span class="status-pill">
-                  <span class="pulse-dot"></span>
+            <div class="hero-copy">
+              <div class="hero-meta-bar">
+                <span class="meta-item status-available">
+                  <span class="status-dot" aria-hidden="true"></span>
                   <span id="hero-status-text"></span>
                 </span>
-                <span class="telemetry-chip">
-                  <span>📍</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span class="meta-item">
+                  <span class="meta-icon" id="hero-loc-icon" aria-hidden="true"></span>
                   <span id="hero-loc-label"></span>
                 </span>
-                <span class="telemetry-chip mono" id="egypt-clock">--:--:-- EET</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <span class="meta-item mono">
+                  <span class="meta-icon" id="hero-clock-icon" aria-hidden="true"></span>
+                  <span id="egypt-clock">--:--:-- EET</span>
+                </span>
               </div>
 
-              <p class="hero-kicker" id="hero-kicker"></p>
+              <p class="hero-kicker mono" id="hero-kicker"></p>
               <h1 class="hero-title" id="hero-name"></h1>
               <p class="hero-headline" id="hero-headline"></p>
               <p class="hero-bio" id="hero-bio"></p>
@@ -84,14 +82,14 @@
               <div class="hero-quick-links" id="hero-quick-links"></div>
             </div>
 
-            <!-- Interactive 3D Android Device Simulator -->
+            <!-- Tactile Android Device Preview -->
             <div class="phone-stage">
               <div class="phone-chassis" id="phone-chassis">
                 <div class="phone-screen">
                   <div class="phone-statusbar">
-                    <span>ALFY OS</span>
-                    <span class="phone-notch" aria-hidden="true"></span>
-                    <span>OFFLINE · 100%</span>
+                    <span>Alfy Labs</span>
+                    <span class="phone-camera" aria-hidden="true"></span>
+                    <span>Offline Ready</span>
                   </div>
                   <div class="phone-body">
                     <div class="phone-os-card">
@@ -114,17 +112,16 @@
             </div>
           </div>
 
-          <!-- Impact Telemetry Strip -->
           <div class="metrics-strip" id="metrics-strip"></div>
         </div>
       </section>
 
-      <!-- LIVING PRODUCT LAB -->
+      <!-- INTERACTIVE WORK -->
       <section class="section" id="lab-section">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow">01 // LIVING PRODUCT LAB</div>
+              <div class="section-eyebrow mono">01 · Interactive Work</div>
               <h2 class="section-title" id="lab-title"></h2>
               <p class="section-subtitle" id="lab-subtitle"></p>
             </div>
@@ -137,8 +134,8 @@
 
             <div class="lab-sandbox-card">
               <div class="sandbox-topbar">
-                <div class="sandbox-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                <span class="sandbox-label" id="sandbox-label">LIVE SANDBOX</span>
+                <span class="sandbox-route mono" id="sandbox-label">sandbox/mehrab</span>
+                <span class="sandbox-state mono" id="sandbox-state">Interactive preview</span>
               </div>
               <div class="sandbox-stage" id="sandbox-stage"></div>
             </div>
@@ -146,12 +143,12 @@
         </div>
       </section>
 
-      <!-- PROOF-BACKED SKILL ARCHITECTURE -->
+      <!-- TECHNICAL STACK -->
       <section class="section" id="skills-section">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow">02 // PROOF-BACKED SKILLS</div>
+              <div class="section-eyebrow mono">02 · Technical Stack</div>
               <h2 class="section-title" id="skills-title"></h2>
               <p class="section-subtitle" id="skills-subtitle"></p>
             </div>
@@ -162,12 +159,12 @@
         </div>
       </section>
 
-      <!-- RECRUITER ROLE-FIT SIMULATOR -->
+      <!-- WHERE I HELP MOST -->
       <section class="section" id="recruiter-section">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow">03 // RECRUITER FIT SIMULATOR</div>
+              <div class="section-eyebrow mono">03 · Where I Help Most</div>
               <h2 class="section-title" id="recruiter-title"></h2>
               <p class="section-subtitle" id="recruiter-subtitle"></p>
             </div>
@@ -185,7 +182,7 @@
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow">04 // CREDENTIALS</div>
+              <div class="section-eyebrow mono">04 · Education &amp; Languages</div>
               <h2 class="section-title" id="edu-section-title"></h2>
             </div>
           </div>
@@ -197,12 +194,12 @@
         </div>
       </section>
 
-      <!-- HIRE & CONTACT COMPOSER -->
+      <!-- CONTACT -->
       <section class="section" id="contact-section">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow">05 // DIRECT HIRE & CONTACT</div>
+              <div class="section-eyebrow mono">05 · Contact</div>
               <h2 class="section-title" id="contact-title"></h2>
               <p class="section-subtitle" id="contact-subtitle"></p>
             </div>
@@ -212,10 +209,10 @@
             <div class="contact-cards" id="contact-cards"></div>
 
             <div class="composer-card">
-              <h3 style="margin:0;font-size:1.15rem;" id="composer-title"></h3>
+              <h3 class="composer-heading" id="composer-title"></h3>
               <div>
                 <label class="field-label" for="msg-name" id="lbl-name"></label>
-                <input class="field-input" id="msg-name" type="text" placeholder="e.g. Sarah / Tech Studio">
+                <input class="field-input" id="msg-name" type="text" placeholder="e.g. Kareem / Product Team">
               </div>
               <div>
                 <label class="field-label" for="msg-role" id="lbl-role"></label>
@@ -223,9 +220,9 @@
               </div>
               <div>
                 <label class="field-label" for="msg-body" id="lbl-body"></label>
-                <textarea class="field-textarea" id="msg-body" placeholder="Let's schedule a quick call..."></textarea>
+                <textarea class="field-textarea" id="msg-body" placeholder="Let's schedule a quick intro call..."></textarea>
               </div>
-              <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+              <div class="composer-actions">
                 <button type="button" class="btn btn-primary" id="btn-send-email"></button>
                 <button type="button" class="btn btn-secondary" id="btn-send-wa"></button>
               </div>
@@ -238,7 +235,7 @@
     <footer class="footer">
       <div class="container footer-inner">
         <span id="footer-note"></span>
-        <span class="mono">AHMED ELALFY (DEVMIDO) · ALFY LABS · 2026</span>
+        <span class="mono">Ahmed Elalfy · devmid0 · 2026</span>
       </div>
     </footer>
   </div>
@@ -247,7 +244,7 @@
   <div class="cmd-backdrop" id="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
     <div class="cmd-modal">
       <div class="cmd-input-wrap">
-        <span class="mono" style="color:var(--gold);font-weight:800;">&gt;_</span>
+        <span class="mono cmd-prompt">&gt;</span>
         <input class="cmd-input" id="cmd-input" type="text" autocomplete="off">
         <span class="kbd">ESC</span>
       </div>
@@ -255,7 +252,6 @@
     </div>
   </div>
 
-  <!-- Feedback Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Print-Only Executive 1-Page ATS CV Sheet -->

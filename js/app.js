@@ -1,11 +1,31 @@
 import { PROFILE, METRICS, PROJECTS, SKILL_CATEGORIES, RECRUITER_ROLES, UI_TEXT } from './data.js';
 import { sound } from './sound.js';
-import { initBlueprintCanvas } from './canvas.js';
 import { DemoController } from './demos.js';
+
+const ICONS = {
+  search: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  wifiOff: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg>',
+  volume2: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  volumeX: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>',
+  sun: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  moon: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  mapPin: '<svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  clock: '<svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  play: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+  printer: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>',
+  mail: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+  messageCircle: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+  copy: '<svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  arrowUpRight: '<svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
+  bookOpen: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  workflow: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>',
+  checkSquare: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  dumbbell: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>'
+};
 
 const state = {
   lang: 'en',
-  theme: localStorage.getItem('devmido_theme') || 'dark',
+  theme: localStorage.getItem('devmido_theme_v2') || 'light',
   activeProject: 'mehrab',
   phoneProject: 'mehrab',
   selectedSkill: null,
@@ -59,65 +79,66 @@ function updateEgyptClock() {
 
 function renderTopbar() {
   document.getElementById('offline-banner-text').textContent = t('offlineActive');
-  document.getElementById('offline-banner-exit').textContent = 'Exit Simulation';
+  document.getElementById('offline-banner-exit').textContent = 'Exit Offline Mode';
 
   document.getElementById('nav-lab').textContent = t('navLab');
   document.getElementById('nav-skills').textContent = t('navSkills');
   document.getElementById('nav-recruiter').textContent = t('navRecruiter');
   document.getElementById('nav-contact').textContent = t('navHire');
 
-  document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀' : '☾';
-  document.getElementById('btn-theme').title = state.theme === 'dark' ? t('themeLight') : t('themeDark');
+  document.getElementById('cmd-btn-icon').innerHTML = ICONS.search;
+  document.getElementById('cmd-btn-label').textContent = t('cmdHint');
+
+  const themeBtn = document.getElementById('btn-theme');
+  themeBtn.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
+  themeBtn.title = state.theme === 'dark' ? t('themeLight') : t('themeDark');
 
   const soundBtn = document.getElementById('btn-sound');
-  soundBtn.textContent = sound.enabled ? '🔊' : '🔇';
+  soundBtn.innerHTML = sound.enabled ? ICONS.volume2 : ICONS.volumeX;
   soundBtn.title = sound.enabled ? t('soundOn') : t('soundOff');
   soundBtn.classList.toggle('active', sound.enabled);
 
   const offBtn = document.getElementById('btn-offline');
-  offBtn.textContent = state.offlineSim ? '✈ Offline ON' : `✈ ${t('offlineSim')}`;
+  offBtn.innerHTML = `${ICONS.wifiOff}<span>${state.offlineSim ? 'Offline ON' : t('offlineSim')}</span>`;
   offBtn.classList.toggle('offline-on', state.offlineSim);
-
-  document.getElementById('cmd-btn-label').textContent = t('cmdHint');
 }
 
 function renderHero() {
-  const isAr = state.lang === 'ar';
   document.getElementById('hero-status-text').textContent = t('statusBadge');
-  document.getElementById('hero-loc-label').textContent = PROFILE.location[state.lang];
+  document.getElementById('hero-loc-icon').innerHTML = ICONS.mapPin;
+  document.getElementById('hero-loc-label').textContent = PROFILE.location.en;
+  document.getElementById('hero-clock-icon').innerHTML = ICONS.clock;
   document.getElementById('hero-kicker').textContent = t('heroKicker');
-  document.getElementById('hero-name').innerHTML = `${PROFILE.name[state.lang]} <span class="hero-handle">${PROFILE.handle}</span>`;
-  document.getElementById('hero-headline').innerHTML = `${t('heroLeadPrefix')} <span class="accent-underline">${t('heroLeadHighlight')}</span>`;
-  document.getElementById('hero-bio').textContent = PROFILE.bio[state.lang];
+  document.getElementById('hero-name').innerHTML = `${PROFILE.name.en} <span class="hero-handle">${PROFILE.handle}</span>`;
+  document.getElementById('hero-headline').innerHTML = `${t('heroLeadPrefix')} <span class="hero-italic">${t('heroLeadHighlight')}</span>`;
+  document.getElementById('hero-bio').textContent = PROFILE.bio.en;
 
-  document.getElementById('cta-lab').textContent = `▶ ${t('heroCtaLab')}`;
+  document.getElementById('cta-lab').innerHTML = `${ICONS.play}<span>${t('heroCtaLab')}</span>`;
   document.getElementById('cta-hire').textContent = t('heroCtaHire');
-  document.getElementById('cta-print').textContent = `⎙ ${t('heroCtaPrint')}`;
+  document.getElementById('cta-print').innerHTML = `${ICONS.printer}<span>${t('heroCtaPrint')}</span>`;
 
   document.getElementById('phone-caption').textContent = t('phoneHint');
   renderPhoneSimulator();
 
-  // Metrics
   const strip = document.getElementById('metrics-strip');
   strip.innerHTML = METRICS.map((m) => `
     <div class="metric-card">
       <div class="metric-value">${m.value}${m.suffix}</div>
-      <div class="metric-label">${m.label[state.lang]}</div>
-      <div class="metric-sub">${m.sub[state.lang]}</div>
+      <div class="metric-label">${m.label.en}</div>
+      <div class="metric-sub">${m.sub.en}</div>
     </div>
   `).join('');
 
-  // Quick links
   const quick = document.getElementById('hero-quick-links');
   quick.innerHTML = `
     <a class="quick-chip" href="${PROFILE.github}" target="_blank" rel="noopener">
-      <span class="mono">GitHub</span> · ${PROFILE.githubDisplay}
+      <span class="mono">GitHub</span> · ${PROFILE.githubDisplay} ${ICONS.arrowUpRight}
     </a>
     <a class="quick-chip" href="${PROFILE.playStore}" target="_blank" rel="noopener">
-      <span class="mono">Google Play</span> · Mehrab (${PROFILE.playDeveloper})
+      <span class="mono">Google Play</span> · Mehrab (${PROFILE.playDeveloper}) ${ICONS.arrowUpRight}
     </a>
     <button type="button" class="quick-chip" data-copy-email>
-      ✉ ${PROFILE.email}
+      ${ICONS.mail}<span>${PROFILE.email}</span>
     </button>
   `;
   quick.querySelector('[data-copy-email]')?.addEventListener('click', () => {
@@ -129,21 +150,21 @@ function renderHero() {
 
 function renderPhoneSimulator() {
   const icons = {
-    mehrab: { glyph: 'M', bg: 'linear-gradient(135deg,#e5a93c,#f59e0b)' },
-    sadqa: { glyph: '⚡', bg: 'linear-gradient(135deg,#10b981,#34d399)' },
-    tarteeb: { glyph: '✓', bg: 'linear-gradient(135deg,#38bdf8,#0ea5e9)' },
-    fitnessawy: { glyph: '▲', bg: 'linear-gradient(135deg,#f97316,#fb923c)' }
+    mehrab: ICONS.bookOpen,
+    sadqa: ICONS.workflow,
+    tarteeb: ICONS.checkSquare,
+    fitnessawy: ICONS.dumbbell
   };
 
   const active = PROJECTS.find((p) => p.id === state.phoneProject) || PROJECTS[0];
-  document.getElementById('phone-os-title').textContent = 'Alfy OS · Shipped Apps';
-  document.getElementById('phone-os-sub').textContent = '4 real products ready to test-drive live — Offline-First';
+  document.getElementById('phone-os-title').textContent = 'Shipped Apps';
+  document.getElementById('phone-os-sub').textContent = '4 offline-first projects ready to test';
 
   const grid = document.getElementById('phone-app-grid');
   grid.innerHTML = PROJECTS.map((p) => `
     <button type="button" class="phone-app-tile ${p.id === state.phoneProject ? 'active' : ''}" data-phone-app="${p.id}">
-      <span class="phone-app-icon" style="background:${icons[p.id].bg};">${icons[p.id].glyph}</span>
-      <span class="phone-app-name">${p.shortName[state.lang]}</span>
+      <span class="phone-app-icon">${icons[p.id] || ICONS.bookOpen}</span>
+      <span class="phone-app-name">${p.shortName.en}</span>
     </button>
   `).join('');
 
@@ -155,31 +176,15 @@ function renderPhoneSimulator() {
     });
   });
 
-  document.getElementById('phone-mini-title').textContent = active.shortName[state.lang];
+  document.getElementById('phone-mini-title').textContent = active.shortName.en;
   document.getElementById('phone-mini-badge').textContent = active.index;
-  document.getElementById('phone-mini-text').textContent = active.tagline[state.lang];
+  document.getElementById('phone-mini-text').textContent = active.tagline.en;
   const launchBtn = document.getElementById('phone-launch-btn');
-  launchBtn.textContent = `Launch ${active.shortName.en} Sandbox ↓`;
+  launchBtn.textContent = `Open ${active.shortName.en} Interactive Demo`;
   launchBtn.onclick = () => {
     sound.playChime();
     selectLabProject(active.id, true);
   };
-}
-
-function initPhone3DTilt() {
-  const chassis = document.getElementById('phone-chassis');
-  if (!chassis) return;
-  const stage = chassis.parentElement;
-  stage.addEventListener('pointermove', (e) => {
-    if (window.innerWidth < 900) return;
-    const rect = chassis.getBoundingClientRect();
-    const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
-    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
-    chassis.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-  });
-  stage.addEventListener('pointerleave', () => {
-    chassis.style.transform = 'rotateX(0deg) rotateY(0deg)';
-  });
 }
 
 async function selectLabProject(projectId, scroll = false) {
@@ -193,17 +198,15 @@ async function selectLabProject(projectId, scroll = false) {
 }
 
 async function renderLab() {
-  const isAr = state.lang === 'ar';
   document.getElementById('lab-title').textContent = t('labTitle');
   document.getElementById('lab-subtitle').textContent = t('labSubtitle');
 
   const tabsEl = document.getElementById('lab-tabs');
   tabsEl.innerHTML = PROJECTS.map((p) => `
-    <button type="button" class="lab-tab ${p.id === state.activeProject ? 'active' : ''}"
-            style="--tab-accent:${p.accent};" data-lab-tab="${p.id}">
+    <button type="button" class="lab-tab ${p.id === state.activeProject ? 'active' : ''}" data-lab-tab="${p.id}">
       <span class="lab-tab-idx">${p.index}</span>
-      <span class="lab-tab-name">${p.shortName[state.lang]}</span>
-      <span class="lab-tab-sub">${p.badge[state.lang]}</span>
+      <span class="lab-tab-name">${p.shortName.en}</span>
+      <span class="lab-tab-sub">${p.badge.en}</span>
     </button>
   `).join('');
 
@@ -217,27 +220,29 @@ async function renderLab() {
   const active = PROJECTS.find((p) => p.id === state.activeProject) || PROJECTS[0];
   const infoEl = document.getElementById('lab-info-card');
   infoEl.innerHTML = `
-    <span class="lab-badge" style="color:${active.accent};background:${active.accent}22;">${active.badge[state.lang]}</span>
-    <h3 class="lab-project-title">${active.name[state.lang]}</h3>
-    <p class="lab-project-tagline">${active.tagline[state.lang]}</p>
+    <span class="lab-badge">${active.badge.en}</span>
+    <h3 class="lab-project-title">${active.name.en}</h3>
+    <p class="lab-project-tagline">${active.tagline.en}</p>
     <h4 class="lab-highlights-title">${t('keyAchievements')}</h4>
     <ul class="lab-highlights">
-      ${active.highlights[state.lang].map((h) => `<li>${h}</li>`).join('')}
+      ${active.highlights.en.map((h) => `<li>${h}</li>`).join('')}
     </ul>
     <div class="lab-skill-tags">
       ${active.skills.map((s) => `<span class="pill-tag">${s}</span>`).join('')}
     </div>
     <div class="lab-info-footer">
       <a class="btn btn-secondary" href="${active.url}" target="_blank" rel="noopener">
-        ↗ ${t('openExternal')} (${active.urlLabel})
+        <span>${t('openExternal')} (${active.urlLabel})</span>
+        ${ICONS.arrowUpRight}
       </a>
       <span class="mono" style="font-size:0.74rem;color:var(--text-faint);">${active.index} / 04</span>
     </div>
   `;
 
-  document.getElementById('sandbox-label').textContent = `LIVE SANDBOX // ${active.shortName.en.toUpperCase()}`;
+  document.getElementById('sandbox-label').textContent = `sandbox/${active.id}`;
+  document.getElementById('sandbox-state').textContent = active.id === 'tarteeb' ? 'Live IndexedDB' : 'Interactive preview';
   const stageEl = document.getElementById('sandbox-stage');
-  await demos.render(active.id, stageEl, state.lang);
+  await demos.render(active.id, stageEl);
 }
 
 function renderSkills() {
@@ -249,12 +254,12 @@ function renderSkills() {
     <div class="skill-pillar">
       <div class="skill-pillar-head">
         <span class="pillar-dot" style="background:${cat.color};"></span>
-        <span>${cat.title[state.lang]}</span>
+        <span>${cat.title.en}</span>
       </div>
       <div class="skill-nodes">
         ${cat.items.map((item) => `
           <button type="button" class="skill-node ${state.selectedSkill?.key === item.key ? 'selected' : ''}" data-skill-key="${item.key}">
-            <span>${item.label[state.lang]}</span>
+            <span>${item.label.en}</span>
             <span class="skill-count">${item.projects.length}</span>
           </button>
         `).join('')}
@@ -289,13 +294,13 @@ function renderSkills() {
 
   drawer.innerHTML = `
     <div>
-      <strong style="color:var(--gold);">${state.selectedSkill.label[state.lang]}</strong>
+      <strong style="color:var(--accent);">${state.selectedSkill.label.en}</strong>
       <span style="color:var(--text-muted);font-size:0.86rem;margin-inline-start:0.5rem;">${t('skillsMatched')}</span>
     </div>
     <div class="proof-project-chips">
       ${matchedProjects.map((p) => `
         <button type="button" class="mini-btn primary" data-jump-proj="${p.id}">
-          ▶ ${p.shortName[state.lang]}
+          ${ICONS.play}<span>${p.shortName.en}</span>
         </button>
       `).join('')}
       <button type="button" class="mini-btn" data-clear-skill>${t('skillsClear')}</button>
@@ -316,15 +321,14 @@ function renderSkills() {
 }
 
 function renderRecruiter() {
-  const isAr = state.lang === 'ar';
   document.getElementById('recruiter-title').textContent = t('recruiterTitle');
   document.getElementById('recruiter-subtitle').textContent = t('recruiterSubtitle');
 
   const btnWrap = document.getElementById('role-buttons');
   btnWrap.innerHTML = RECRUITER_ROLES.map((r) => `
     <button type="button" class="role-btn ${r.id === state.activeRole ? 'active' : ''}" data-role-id="${r.id}">
-      <span>${r.title[state.lang]}</span>
-      <span class="role-score-pill">${r.matchScore}%</span>
+      <span>${r.title.en}</span>
+      <span class="role-focus-sub">${r.focusTag}</span>
     </button>
   `).join('');
 
@@ -341,24 +345,25 @@ function renderRecruiter() {
 
   const detail = document.getElementById('role-detail-card');
   detail.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
-      <h3 style="margin:0;font-size:1.3rem;">${role.title[state.lang]}</h3>
-      <span class="mono" style="color:var(--emerald);font-weight:800;font-size:1.05rem;">${role.matchScore}% ${t('matchLabel')}</span>
+    <div class="role-detail-header">
+      <h3 class="role-detail-title">${role.title.en}</h3>
+      <span class="pill-tag">${role.focusTag}</span>
     </div>
-    <div class="role-score-bar-wrap">
-      <div class="role-score-bar" style="width:${role.matchScore}%;"></div>
-    </div>
-    <p style="margin:0 0 1rem;color:var(--text-muted);">${role.summary[state.lang]}</p>
+    <p style="margin:0 0 1rem;color:var(--text-muted);">${role.summary.en}</p>
     <ul class="lab-highlights">
-      ${role.proofPoints[state.lang].map((pt) => `<li>${pt}</li>`).join('')}
+      ${role.proofPoints.en.map((pt) => `<li>${pt}</li>`).join('')}
     </ul>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin-top:1.15rem;padding-top:1rem;border-top:1px solid var(--border);">
       <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
         ${matched.map((p) => `
-          <button type="button" class="mini-btn" data-role-proj="${p.id}">▶ ${p.shortName[state.lang]}</button>
+          <button type="button" class="mini-btn" data-role-proj="${p.id}">
+            ${ICONS.play}<span>Try ${p.shortName.en}</span>
+          </button>
         `).join('')}
       </div>
-      <button type="button" class="btn btn-primary" data-copy-brief>⧉ ${t('copyBrief')}</button>
+      <button type="button" class="btn btn-primary" data-copy-brief>
+        ${ICONS.copy}<span>${t('copyBrief')}</span>
+      </button>
     </div>
   `;
 
@@ -373,12 +378,13 @@ function renderRecruiter() {
     sound.playChime();
     const brief = [
       `Candidate: Ahmed Elalfy (Devmido) — ${PROFILE.role.en}`,
-      `Target Role: ${role.title.en} (${role.matchScore}% match)`,
+      `Role Focus: ${role.title.en} (${role.focusTag})`,
       `Summary: ${role.summary.en}`,
       `Proof Points:`,
       ...role.proofPoints.en.map((p) => `- ${p}`),
+      `Portfolio: https://devmid0.github.io/Portofolio/`,
       `Links: ${PROFILE.github} | ${PROFILE.playStore}`,
-      `Contact: ${PROFILE.email} | ${PROFILE.phones.join(' / ')}`
+      `Contact: ${PROFILE.email} | WhatsApp: 01206546960`
     ].join('\n');
     navigator.clipboard?.writeText(brief).catch(() => {});
     showToast(t('copiedBrief'));
@@ -386,28 +392,29 @@ function renderRecruiter() {
 }
 
 function renderCredentialsAndContact() {
-  const isAr = state.lang === 'ar';
   document.getElementById('edu-section-title').textContent = t('eduTitle');
   document.getElementById('edu-card').innerHTML = `
-    <div class="section-eyebrow">${t('eduLabel')}</div>
-    <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">${PROFILE.education.school[state.lang]}</h3>
-    <div style="color:var(--gold);font-weight:700;font-size:0.9rem;margin-bottom:0.45rem;">${PROFILE.education.detail[state.lang]}</div>
-    <div style="color:var(--text-muted);font-size:0.88rem;">📍 ${PROFILE.education.location[state.lang]}</div>
-    <div style="margin-top:1rem;padding-top:0.9rem;border-top:1px solid var(--border);display:flex;gap:0.6rem;flex-wrap:wrap;">
+    <div class="section-eyebrow mono">${t('eduLabel')}</div>
+    <h3 class="cred-title">${PROFILE.education.school.en}</h3>
+    <div style="color:var(--accent);font-weight:600;font-size:0.9rem;margin-bottom:0.4rem;">${PROFILE.education.detail.en}</div>
+    <div style="color:var(--text-muted);font-size:0.88rem;display:flex;align-items:center;gap:0.35rem;">
+      ${ICONS.mapPin}<span>${PROFILE.education.location.en}</span>
+    </div>
+    <div style="margin-top:1rem;padding-top:0.9rem;border-top:1px solid var(--border);display:flex;gap:0.5rem;flex-wrap:wrap;">
       <span class="pill-tag">Age: ${PROFILE.age}</span>
       <span class="pill-tag">Self-Taught</span>
-      <span class="pill-tag">Google Play Publisher: Alfy Labs</span>
+      <span class="pill-tag">Google Play: Alfy Labs</span>
     </div>
   `;
 
   document.getElementById('lang-card').innerHTML = `
-    <div class="section-eyebrow">${t('langLabel')}</div>
-    <h3 style="margin:0 0 0.5rem;font-size:1.2rem;">${isAr ? 'التواصل اللغوي والعمل عن بُعد' : 'Languages & Collaboration'}</h3>
+    <div class="section-eyebrow mono">${t('langLabel')}</div>
+    <h3 class="cred-title">Languages &amp; Collaboration</h3>
     ${PROFILE.languages.map((l) => `
       <div class="lang-row">
         <div class="lang-meta">
-          <span>${l.name[state.lang]}</span>
-          <span style="color:var(--gold);">${l.level[state.lang]}</span>
+          <span>${l.name.en}</span>
+          <span style="color:var(--accent);">${l.level.en}</span>
         </div>
         <div class="lang-track"><div class="lang-fill" style="width:${l.pct}%;"></div></div>
       </div>
@@ -420,38 +427,38 @@ function renderCredentialsAndContact() {
   document.getElementById('lbl-name').textContent = t('msgName');
   document.getElementById('lbl-role').textContent = t('msgRole');
   document.getElementById('lbl-body').textContent = t('msgBody');
-  document.getElementById('btn-send-email').textContent = `✉ ${t('sendEmail')}`;
-  document.getElementById('btn-send-wa').textContent = `💬 ${t('sendWhatsapp')}`;
+  document.getElementById('btn-send-email').innerHTML = `${ICONS.mail}<span>${t('sendEmail')}</span>`;
+  document.getElementById('btn-send-wa').innerHTML = `${ICONS.messageCircle}<span>${t('sendWhatsapp')}</span>`;
 
   const contactCards = document.getElementById('contact-cards');
   contactCards.innerHTML = `
     <div class="contact-item">
       <div>
-        <div class="contact-item-label">${isAr ? 'البريد الإلكتروني' : 'Email'}</div>
+        <div class="contact-item-label">Email</div>
         <div class="contact-item-val mono">${PROFILE.email}</div>
       </div>
-      <button type="button" class="mini-btn" data-copy-val="${PROFILE.email}">${isAr ? 'نسخ' : 'Copy'}</button>
+      <button type="button" class="mini-btn" data-copy-val="${PROFILE.email}">${ICONS.copy}<span>Copy</span></button>
     </div>
     <div class="contact-item">
       <div>
-        <div class="contact-item-label">${isAr ? 'أرقام الهاتف / واتساب' : 'Phone / WhatsApp'}</div>
+        <div class="contact-item-label">Phone / WhatsApp</div>
         <div class="contact-item-val mono">${PROFILE.phones.join(' / ')}</div>
       </div>
-      <button type="button" class="mini-btn" data-copy-val="${PROFILE.phones[0]}">${isAr ? 'نسخ' : 'Copy'}</button>
+      <button type="button" class="mini-btn" data-copy-val="${PROFILE.phones[1]}">${ICONS.copy}<span>Copy</span></button>
     </div>
     <div class="contact-item">
       <div>
         <div class="contact-item-label">GitHub</div>
         <div class="contact-item-val mono">${PROFILE.githubDisplay}</div>
       </div>
-      <a class="mini-btn primary" href="${PROFILE.github}" target="_blank" rel="noopener">↗ Open</a>
+      <a class="mini-btn primary" href="${PROFILE.github}" target="_blank" rel="noopener"><span>Open</span>${ICONS.arrowUpRight}</a>
     </div>
     <div class="contact-item">
       <div>
-        <div class="contact-item-label">Google Play Developer</div>
+        <div class="contact-item-label">Google Play Publisher</div>
         <div class="contact-item-val">${PROFILE.playDeveloper} (Mehrab · 100+ installs)</div>
       </div>
-      <a class="mini-btn emerald" href="${PROFILE.playStore}" target="_blank" rel="noopener">↗ Play Store</a>
+      <a class="mini-btn emerald" href="${PROFILE.playStore}" target="_blank" rel="noopener"><span>Play Store</span>${ICONS.arrowUpRight}</a>
     </div>
   `;
 
@@ -470,10 +477,10 @@ function renderPrintCV() {
   const sheet = document.getElementById('print-cv-sheet');
   if (!sheet) return;
   sheet.innerHTML = `
-    <h1>AHMED ELALFY <span style="color:#1d4ed8;font-size:15px;">(Devmido)</span></h1>
+    <h1>AHMED ELALFY <span style="font-family:var(--font-mono);color:#1d4ed8;font-size:12pt;font-weight:500;">(Devmido)</span></h1>
     <div style="font-weight:700;margin:2px 0 4px;">${PROFILE.role.en}</div>
-    <div style="color:#475569;margin-bottom:8px;">
-      ${PROFILE.location.en} | ${PROFILE.email} | ${PROFILE.phones.join(' / ')} | ${PROFILE.githubDisplay} | Google Play: ${PROFILE.playDeveloper}
+    <div style="font-family:var(--font-mono);font-size:8.5pt;color:#52524e;margin-bottom:8px;">
+      ${PROFILE.location.en} | ${PROFILE.email} | ${PROFILE.phones.join(' / ')} | ${PROFILE.githubDisplay} | devmid0.github.io/Portofolio | Google Play: ${PROFILE.playDeveloper}
     </div>
     <h2>Profile</h2>
     <p>${PROFILE.bio.en}</p>
@@ -483,9 +490,9 @@ function renderPrintCV() {
     ${PROJECTS.map((p) => `
       <div class="print-project-head">
         <span>${p.name.en}</span>
-        <span style="color:#1d4ed8;">${p.badge.en}</span>
+        <span style="font-family:var(--font-mono);font-size:8.2pt;color:#1d4ed8;">${p.badge.en}</span>
       </div>
-      <div style="color:#475569;font-size:10px;margin-bottom:2px;">${p.url}</div>
+      <div style="font-family:var(--font-mono);color:#52524e;font-size:8pt;margin-bottom:2px;">${p.url}</div>
       <ul>${p.highlights.en.map((h) => `<li>${h}</li>`).join('')}</ul>
     `).join('')}
     <h2>Education</h2>
@@ -499,41 +506,40 @@ function renderPrintCV() {
 // COMMAND PALETTE (CTRL+K)
 // ==========================================================================
 function getCommands() {
-  const isAr = state.lang === 'ar';
   const list = [
     ...PROJECTS.map((p) => ({
       id: `proj-${p.id}`,
-      label: `Launch Sandbox: ${p.name.en}`,
-      cat: 'LIVE LAB',
+      label: `Open Interactive Demo: ${p.name.en}`,
+      cat: 'PROJECTS',
       run: () => selectLabProject(p.id, true)
     })),
     {
       id: 'toggle-theme',
-      label: 'Toggle Theme (Dark Studio / Daylight Paper)',
-      cat: 'SYSTEM',
+      label: 'Toggle Theme (Daylight Paper / Dark Ink)',
+      cat: 'VIEW',
       run: () => toggleTheme()
     },
     {
       id: 'toggle-offline',
-      label: isAr ? 'تبديل محاكاة وضع الطيران (Offline-First)' : 'Toggle Airplane Mode (Offline-First Stress Test)',
-      cat: 'DEMO',
+      label: 'Toggle Offline Mode Simulation',
+      cat: 'OFFLINE',
       run: () => toggleOfflineSim()
     },
     {
       id: 'toggle-sound',
-      label: isAr ? 'تبديل المؤثرات الصوتية التفاعلية' : 'Toggle Tactile Sound Effects',
+      label: 'Toggle Click Audio Feedback',
       cat: 'AUDIO',
       run: () => { sound.toggle(); renderTopbar(); }
     },
     {
       id: 'print-cv',
-      label: isAr ? 'طباعة أو حفظ السيرة الذاتية PDF' : 'Print / Save Executive 1-Page PDF CV',
-      cat: 'CV',
+      label: 'Print / Save 1-Page Resume PDF',
+      cat: 'RESUME',
       run: () => window.print()
     },
     {
       id: 'copy-email',
-      label: `${isAr ? 'نسخ البريد:' : 'Copy Email:'} ${PROFILE.email}`,
+      label: `Copy Email: ${PROFILE.email}`,
       cat: 'CONTACT',
       run: () => {
         navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
@@ -604,7 +610,7 @@ function closeCmd() {
 function toggleTheme() {
   sound.playClick();
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('devmido_theme', state.theme);
+  localStorage.setItem('devmido_theme_v2', state.theme);
   renderAll();
 }
 
@@ -614,7 +620,7 @@ function toggleOfflineSim() {
   applyDocumentMeta();
   renderTopbar();
   if (state.offlineSim) {
-    showToast('✈ Offline Mode active — test Tarteeb & Mehrab!');
+    showToast('Offline Mode active — test Tarteeb & Mehrab');
   }
 }
 
@@ -649,18 +655,17 @@ function bindGlobalEvents() {
     window.print();
   });
 
-  // Contact Composer
   const getComposed = () => {
-    const name = document.getElementById('msg-name').value.trim() || 'Recruiter / Client';
+    const name = document.getElementById('msg-name').value.trim() || 'Hiring Team';
     const role = document.getElementById('msg-role').value.trim() || 'Opportunity with Ahmed Elalfy';
-    const body = document.getElementById('msg-body').value.trim() || 'Hi Ahmed, I explored your interactive CV and would love to discuss working together.';
+    const body = document.getElementById('msg-body').value.trim() || 'Hi Ahmed, I reviewed your portfolio and would like to discuss working together.';
     return { name, role, body };
   };
 
   document.getElementById('btn-send-email')?.addEventListener('click', () => {
     sound.playChime();
     const { name, role, body } = getComposed();
-    const subject = encodeURIComponent(`[Devmido CV] ${role} — ${name}`);
+    const subject = encodeURIComponent(`[Portfolio] ${role} — ${name}`);
     const mailBody = encodeURIComponent(`From: ${name}\nRole/Project: ${role}\n\n${body}`);
     window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${mailBody}`;
   });
@@ -672,7 +677,6 @@ function bindGlobalEvents() {
     window.open(`https://wa.me/${PROFILE.whatsapp}?text=${text}`, '_blank', 'noopener');
   });
 
-  // Command palette input & keyboard shortcuts
   const cmdBackdrop = document.getElementById('cmd-backdrop');
   cmdBackdrop?.addEventListener('click', (e) => {
     if (e.target === cmdBackdrop) closeCmd();
@@ -713,16 +717,12 @@ function bindGlobalEvents() {
   });
 }
 
-// Register offline-first Service Worker when served over http/https
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
 
-// Boot
-initBlueprintCanvas(document.getElementById('blueprint-canvas'));
-initPhone3DTilt();
 bindGlobalEvents();
 renderAll();
 updateEgyptClock();
