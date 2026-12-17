@@ -25,7 +25,7 @@ const ICONS = {
 
 const state = {
   lang: 'en',
-  theme: localStorage.getItem('devmido_theme_v2') || 'light',
+  theme: localStorage.getItem('devmido_theme_v3') || 'dark',
   activeProject: 'mehrab',
   phoneProject: 'mehrab',
   selectedSkill: null,
@@ -610,7 +610,7 @@ function closeCmd() {
 function toggleTheme() {
   sound.playClick();
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('devmido_theme_v2', state.theme);
+  localStorage.setItem('devmido_theme_v3', state.theme);
   renderAll();
 }
 
