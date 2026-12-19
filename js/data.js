@@ -36,7 +36,7 @@ export const PROFILE = {
     { name: { en: 'English' }, level: { en: 'Good' }, pct: 78 }
   ],
   bio: {
-    en: 'I am a 17-year-old self-taught web and Android developer in my final year of secondary school in Al Sharqia. I build offline-first web applications and package them into lightweight Android apps — Mehrab is live on Google Play with 100+ installs and an on-device Quran reader, alongside an automated video publishing bot that runs unattended.'
+    en: 'I am a 17-year-old self-taught web and Android developer in my final year of secondary school in Al Sharqia. I build offline-first web applications and package them into lightweight Android apps — Mehrab is live on Google Play with 100+ installs, CenterPro is a multi-tenant SaaS built on Node.js & Cloudflare Workers SQLite, alongside an automated video publishing bot that runs unattended.'
   }
 };
 
@@ -94,8 +94,29 @@ export const PROJECTS = [
     skills: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'Android WebView apps', 'APK build and signing', 'Google Play publishing', 'IndexedDB offline storage', 'Cloudflare Pages', 'dark-mode UI', 'responsive layout']
   },
   {
-    id: 'sadqa',
+    id: 'centerpro',
     index: '02',
+    name: { en: 'CenterPro — Multi-Tenant Educational Center SaaS' },
+    shortName: { en: 'CenterPro' },
+    badge: { en: 'Node.js · Cloudflare Workers · SQLite' },
+    accent: '#0284c7',
+    url: 'https://github.com/devmid0/CenterPro',
+    urlLabel: 'Private Repo · Live Demo',
+    tagline: {
+      en: 'Zero-dependency white-label SaaS for educational centers: isolated /c/:slug tenant portals, RBAC, QR attendance, billing, exams, and Durable Objects SQLite.'
+    },
+    highlights: {
+      en: [
+        'White-label multi-tenancy with isolated admin routes (/c/:slug), student/parent portals (/c/:slug/portal), custom branding, and Basic / Pro / Enterprise plans.',
+        'Role-Based Access Control (Owner, Supervisor, Instructor, Accountant, Receptionist), audit logging, input sanitization, and 6 automated node --test suites.',
+        'Full operational modules: QR/barcode attendance, multi-branch scheduling, billing/shifts/expenses, exams & churn insights, inventory, HR/payroll, CRM, backups & offline sync.'
+      ]
+    },
+    skills: ['Node.js', 'Cloudflare Workers', 'SQLite & Durable Objects', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'responsive layout', 'Git', 'GitHub']
+  },
+  {
+    id: 'sadqa',
+    index: '03',
     name: { en: 'Sadqa Bot — Automated Facebook Publishing' },
     shortName: { en: 'Sadqa Bot' },
     badge: { en: 'GitHub Actions · Graph API' },
@@ -115,7 +136,7 @@ export const PROJECTS = [
   },
   {
     id: 'tarteeb',
-    index: '03',
+    index: '04',
     name: { en: 'Tarteeb — Local-First Personal Dashboard' },
     shortName: { en: 'Tarteeb' },
     badge: { en: 'IndexedDB · Offline' },
@@ -135,7 +156,7 @@ export const PROJECTS = [
   },
   {
     id: 'fitnessawy',
-    index: '04',
+    index: '05',
     name: { en: 'Fitnessawy — Workout Routine Tracker' },
     shortName: { en: 'Fitnessawy' },
     badge: { en: 'Web · Android Test Build' },
@@ -162,10 +183,10 @@ export const SKILL_CATEGORIES = [
     icon: 'code',
     color: '#1d4ed8',
     items: [
-      { key: 'JavaScript (ES6+)', label: { en: 'JavaScript (ES6+)' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] },
-      { key: 'HTML5', label: { en: 'HTML5' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] },
-      { key: 'CSS3', label: { en: 'CSS3' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] },
-      { key: 'responsive layout', label: { en: 'Responsive layout' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] },
+      { key: 'JavaScript (ES6+)', label: { en: 'JavaScript (ES6+)' }, projects: ['mehrab', 'centerpro', 'tarteeb', 'fitnessawy'] },
+      { key: 'HTML5', label: { en: 'HTML5' }, projects: ['mehrab', 'centerpro', 'tarteeb', 'fitnessawy'] },
+      { key: 'CSS3', label: { en: 'CSS3' }, projects: ['mehrab', 'centerpro', 'tarteeb', 'fitnessawy'] },
+      { key: 'responsive layout', label: { en: 'Responsive layout' }, projects: ['mehrab', 'centerpro', 'tarteeb', 'fitnessawy'] },
       { key: 'dark-mode UI', label: { en: 'Dark-mode UI' }, projects: ['mehrab', 'tarteeb', 'fitnessawy'] }
     ]
   },
@@ -178,6 +199,8 @@ export const SKILL_CATEGORIES = [
       { key: 'Android WebView apps', label: { en: 'Android WebView apps' }, projects: ['mehrab', 'fitnessawy'] },
       { key: 'APK build and signing', label: { en: 'APK build & signing' }, projects: ['mehrab'] },
       { key: 'Google Play publishing', label: { en: 'Google Play publishing' }, projects: ['mehrab'] },
+      { key: 'Node.js', label: { en: 'Node.js (zero-dependency)' }, projects: ['centerpro'] },
+      { key: 'SQLite & Durable Objects', label: { en: 'SQLite & Durable Objects' }, projects: ['centerpro'] },
       { key: 'Firebase (Firestore, Realtime Database)', label: { en: 'Firebase (Firestore, Realtime DB)' }, projects: ['fitnessawy', 'mehrab'] },
       { key: 'IndexedDB offline storage', label: { en: 'IndexedDB offline storage' }, projects: ['tarteeb', 'mehrab'] }
     ]
@@ -199,10 +222,11 @@ export const SKILL_CATEGORIES = [
     icon: 'terminal',
     color: '#c2410c',
     items: [
-      { key: 'Git', label: { en: 'Git' }, projects: ['mehrab', 'sadqa', 'tarteeb', 'fitnessawy'] },
-      { key: 'GitHub', label: { en: 'GitHub' }, projects: ['mehrab', 'sadqa', 'tarteeb', 'fitnessawy'] },
+      { key: 'Git', label: { en: 'Git' }, projects: ['mehrab', 'centerpro', 'sadqa', 'tarteeb', 'fitnessawy'] },
+      { key: 'GitHub', label: { en: 'GitHub' }, projects: ['mehrab', 'centerpro', 'sadqa', 'tarteeb', 'fitnessawy'] },
+      { key: 'Cloudflare Workers', label: { en: 'Cloudflare Workers' }, projects: ['centerpro'] },
       { key: 'Cloudflare Pages', label: { en: 'Cloudflare Pages' }, projects: ['mehrab'] },
-      { key: 'AI-assisted development', label: { en: 'AI-assisted development' }, projects: ['mehrab', 'sadqa', 'tarteeb', 'fitnessawy'] }
+      { key: 'AI-assisted development', label: { en: 'AI-assisted development' }, projects: ['mehrab', 'centerpro', 'sadqa', 'tarteeb', 'fitnessawy'] }
     ]
   }
 ];
@@ -215,12 +239,12 @@ export const RECRUITER_ROLES = [
     summary: {
       en: 'I write fast, offline-first web applications in vanilla ES6+ JavaScript, HTML5, CSS3, and IndexedDB without heavy framework overhead, deploying directly to Cloudflare Pages and GitHub Pages.'
     },
-    topProjects: ['mehrab', 'tarteeb', 'fitnessawy'],
+    topProjects: ['mehrab', 'centerpro', 'tarteeb', 'fitnessawy'],
     proofPoints: {
       en: [
         'Mehrab: Full Mushaf search, real page-turn reader, ayah selection, and ~110 MB local offline storage.',
-        'Tarteeb: Custom IndexedDB persistence layer for tasks and habits that works with zero network.',
-        'Fitnessawy: Responsive workout split logger built cleanly for mobile touch interaction.'
+        'CenterPro: Multi-tenant white-label SaaS admin & student/parent portals (/c/:slug) with offline sync.',
+        'Tarteeb: Custom IndexedDB persistence layer for tasks and habits that works with zero network.'
       ]
     }
   },
@@ -247,12 +271,12 @@ export const RECRUITER_ROLES = [
     summary: {
       en: 'I build unattended scheduled workflows using GitHub Actions and external APIs — proven in production by Sadqa Bot managing a rolling 28-day queue of 112 rendered videos.'
     },
-    topProjects: ['sadqa', 'mehrab'],
+    topProjects: ['centerpro', 'sadqa', 'mehrab'],
     proofPoints: {
       en: [
-        'Sadqa Bot renders Quran verse videos in mushaf order, alternating two reciters every 6 hours.',
-        'Maintains a 112-slot rolling Facebook schedule via Meta Graph API fed from a repository archive.',
-        'Everyday fluency with Git, GitHub, Cloudflare Pages, and AI-assisted development workflows.'
+        'CenterPro: Zero-dependency Node.js & Cloudflare Workers Durable Objects SQLite backend with RBAC, audit logs, and 6 node --test suites.',
+        'Sadqa Bot: Automated video rendering & 112-slot rolling Facebook schedule via GitHub Actions and Meta Graph API.',
+        'Everyday fluency with Git, GitHub, Cloudflare Pages/Workers, and AI-assisted development workflows.'
       ]
     }
   }

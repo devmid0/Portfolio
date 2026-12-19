@@ -19,6 +19,7 @@ const ICONS = {
   arrowUpRight: '<svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
   bookOpen: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
   workflow: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>',
+  building: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>',
   checkSquare: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
   dumbbell: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>'
 };
@@ -151,6 +152,7 @@ function renderHero() {
 function renderPhoneSimulator() {
   const icons = {
     mehrab: ICONS.bookOpen,
+    centerpro: ICONS.building,
     sadqa: ICONS.workflow,
     tarteeb: ICONS.checkSquare,
     fitnessawy: ICONS.dumbbell
@@ -158,7 +160,7 @@ function renderPhoneSimulator() {
 
   const active = PROJECTS.find((p) => p.id === state.phoneProject) || PROJECTS[0];
   document.getElementById('phone-os-title').textContent = 'Shipped Apps';
-  document.getElementById('phone-os-sub').textContent = '4 offline-first projects ready to test';
+  document.getElementById('phone-os-sub').textContent = '5 projects ready to test';
 
   const grid = document.getElementById('phone-app-grid');
   grid.innerHTML = PROJECTS.map((p) => `
@@ -235,7 +237,7 @@ async function renderLab() {
         <span>${t('openExternal')} (${active.urlLabel})</span>
         ${ICONS.arrowUpRight}
       </a>
-      <span class="mono" style="font-size:0.74rem;color:var(--text-faint);">${active.index} / 04</span>
+      <span class="mono" style="font-size:0.74rem;color:var(--text-faint);">${active.index} / 05</span>
     </div>
   `;
 

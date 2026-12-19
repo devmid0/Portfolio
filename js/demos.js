@@ -117,6 +117,17 @@ export class DemoController {
       split: 'push',
       data: JSON.parse(JSON.stringify(WORKOUT_SPLITS))
     };
+    this.centerpro = {
+      tenant: 'altafawok',
+      role: 'owner',
+      scanned: 14,
+      studentIdx: 0,
+      logs: [
+        'GET /c/altafawok/api/dashboard · 200 OK · DO SQLite (CenterProStore)',
+        'RBAC verified: role=owner · 11 modules enabled',
+        '6/6 automated node --test suites passing (security, sync, billing, exams)'
+      ]
+    };
   }
 
   async render(projectId, container) {
@@ -124,6 +135,9 @@ export class DemoController {
     switch (projectId) {
       case 'mehrab':
         this.renderMehrab(container);
+        break;
+      case 'centerpro':
+        this.renderCenterPro(container);
         break;
       case 'sadqa':
         this.renderSadqa(container);
@@ -361,7 +375,108 @@ export class DemoController {
     }
   }
 
-  // 2. SADQA BOT LIVE PIPELINE
+  // 2. CENTERPRO MULTI-TENANT SAAS
+  renderCenterPro(container) {
+    const tenants = {
+      'mr-ahmed': { name: 'Mr. Ahmed Math Academy', plan: 'Basic', price: '350 EGP/mo', branches: 1, sampleId: 'AHM-1001' },
+      'dr-sara': { name: 'Dr. Sara Biology Platform', plan: 'Pro', price: '750 EGP/mo', branches: 1, sampleId: 'SAR-2001' },
+      altafawok: { name: 'Al-Tafawok Center', plan: 'Enterprise', price: '1,450 EGP/mo', branches: 2, sampleId: 'STU-1001' }
+    };
+    const roleModules = {
+      owner: ['Students', 'QR Attendance', 'Rooms', 'Exams', 'Billing & Shifts', 'Inventory', 'HR & Payroll', 'CRM', 'Insights', 'Backups', 'SaaS Plan'],
+      supervisor: ['Students', 'QR Attendance', 'Rooms', 'Exams', 'Inventory', 'CRM', 'Churn Insights'],
+      instructor: ['QR Attendance', 'Exams', 'Rooms', 'Student Roster'],
+      accountant: ['Billing & Shifts', 'Expenses', 'Inventory', 'HR & Payroll', 'CSV Export'],
+      receptionist: ['Students', 'QR Attendance', 'Billing & Shifts', 'Handouts', 'CRM Tickets']
+    };
+    const sampleStudents = ['STU-1001', 'STU-1002', 'STU-1003', 'AHM-1001', 'SAR-2001'];
+    const tInfo = tenants[this.centerpro.tenant];
+    const mods = roleModules[this.centerpro.role];
+
+    container.innerHTML = `
+      <div class="siraj-controls">
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
+          <span class="mono" style="font-size:0.7rem;color:var(--text-faint);">TENANT:</span>
+          ${Object.entries(tenants).map(([slug, info]) => `
+            <button type="button" class="mini-btn ${this.centerpro.tenant === slug ? 'primary' : ''}" data-cp-tenant="${slug}">
+              ${slug} (${info.plan})
+            </button>
+          `).join('')}
+        </div>
+        <button type="button" class="mini-btn emerald" data-cp-scan>
+          ${SVG.check} Scan Student QR
+        </button>
+      </div>
+
+      <div class="mehrab-telemetry">
+        <div class="meta-pill-box">
+          <strong>/c/${this.centerpro.tenant}</strong>
+          <span>${tInfo.name} · ${tInfo.branches} branch${tInfo.branches > 1 ? 'es' : ''}</span>
+        </div>
+        <div class="meta-pill-box">
+          <strong>/c/${this.centerpro.tenant}/portal</strong>
+          <span>Student &amp; Parent Portal (${tInfo.price})</span>
+        </div>
+        <div class="meta-pill-box">
+          <strong>${this.centerpro.scanned} checked in</strong>
+          <span>Today's QR attendance (DO SQLite)</span>
+        </div>
+      </div>
+
+      <div class="siraj-inspector">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.55rem;">
+          <strong style="font-size:0.84rem;">RBAC Role Access Matrix</strong>
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+            ${Object.keys(roleModules).map((r) => `
+              <button type="button" class="mini-btn ${this.centerpro.role === r ? 'primary' : ''}" data-cp-role="${r}" style="min-height:28px;padding:0.2rem 0.52rem;font-size:0.7rem;">
+                ${r}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.38rem;">
+          ${mods.map((m) => `<span class="pill-tag" style="color:var(--text);">${m}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="bot-console">${this.centerpro.logs.map((l) => `<div>${l}</div>`).join('')}</div>
+    `;
+
+    container.querySelectorAll('[data-cp-tenant]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        const slug = btn.dataset.cpTenant;
+        this.centerpro.tenant = slug;
+        this.centerpro.logs.unshift(`GET /c/${slug}/api/tenant · 200 OK · plan=${tenants[slug].plan} (${tenants[slug].branches} branch)`);
+        this.centerpro.logs = this.centerpro.logs.slice(0, 5);
+        this.renderCenterPro(container);
+      });
+    });
+
+    container.querySelectorAll('[data-cp-role]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sound.playClick();
+        const role = btn.dataset.cpRole;
+        this.centerpro.role = role;
+        this.centerpro.logs.unshift(`RBAC switched: role=${role} · ${roleModules[role].length} modules granted`);
+        this.centerpro.logs = this.centerpro.logs.slice(0, 5);
+        this.renderCenterPro(container);
+      });
+    });
+
+    container.querySelector('[data-cp-scan]')?.addEventListener('click', () => {
+      sound.playPulse();
+      const studentCode = sampleStudents[this.centerpro.studentIdx % sampleStudents.length];
+      this.centerpro.studentIdx += 1;
+      this.centerpro.scanned += 1;
+      this.centerpro.logs.unshift(`POST /c/${this.centerpro.tenant}/api/attendance/scan · 200 OK · ${studentCode} · DO SQLite`);
+      this.centerpro.logs = this.centerpro.logs.slice(0, 5);
+      this.renderCenterPro(container);
+      this.showToast(`Checked in ${studentCode} (${this.centerpro.tenant})`);
+    });
+  }
+
+  // 3. SADQA BOT LIVE PIPELINE
   renderSadqa(container) {
     const steps = [
       { n: '01', title: 'Repo Archive', sub: 'Mushaf order' },
