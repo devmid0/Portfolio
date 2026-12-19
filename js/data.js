@@ -36,7 +36,7 @@ export const PROFILE = {
     { name: { en: 'English' }, level: { en: 'Good' }, pct: 78 }
   ],
   bio: {
-    en: 'I am a 17-year-old self-taught web and Android developer in my final year of secondary school in Al Sharqia. I build offline-first web applications and package them into lightweight Android apps — Mehrab is live on Google Play with 100+ installs, CenterPro is a multi-tenant SaaS built on Node.js & Cloudflare Workers SQLite, alongside an automated video publishing bot that runs unattended.'
+    en: 'I am a 17-year-old self-taught web and Android developer in my final year of secondary school in Al Sharqia. I build offline-first web apps and package them as lightweight Android apps. I have launched Mehrab on Google Play with over 100 installs, built CenterPro to manage educational centers online, and created an automated bot that publishes Quran videos without manual work.'
   }
 };
 
@@ -75,20 +75,20 @@ export const PROJECTS = [
   {
     id: 'mehrab',
     index: '01',
-    name: { en: 'Mehrab — Quran, Adhkar & Islamic Companion' },
+    name: { en: 'Mehrab — Quran, Adhkar and Islamic Companion' },
     shortName: { en: 'Mehrab' },
     badge: { en: 'Google Play · 100+ installs · Apr 2026' },
     accent: '#1d4ed8',
     url: 'https://play.google.com/store/apps/details?id=com.devmido.mehrab',
     urlLabel: 'Google Play · Alfy Labs',
     tagline: {
-      en: 'Published on Google Play (100+ installs, free, no ads): a ~110 MB offline Mushaf with real page-turns, tafsir, reciters, adhkar, and adhan alerts.'
+      en: 'Published on Google Play with over 100 installs, free with no ads. Includes a full offline Quran reader (about 110 MB), tafsir, reciters, supplications, and adhan alerts.'
     },
     highlights: {
       en: [
-        'Mushaf reader with a real page-turn, juz\' and hizb header on every page, search across the whole Quran, and ayah selection to listen, read tafsir, highlight or copy.',
-        'Supplications, adhan notifications with sound, prayer times from the phone\'s location, and reciters including Minshawi, Husary and Sheikh Nasr el-Din Tobar — published free with no ads.',
-        'Packaged as a hybrid Android app in a WebView container for fast startup and low memory use; the full mushaf (~110 MB) lives on the device, so reading works offline.'
+        'Full Quran reader with real page-turning, juz and hizb headers on every page, search across the whole Quran, and ayah selection to listen, read tafsir, highlight, or copy.',
+        'Includes daily supplications, adhan sound alerts, prayer times based on the phone location, and reciters such as Minshawi, Husary, and Sheikh Nasr el-Din Tobar. Published free with no ads.',
+        'Packaged as a hybrid Android app for fast startup and low memory use. The full Quran (about 110 MB) is stored on the device so reading works without internet.'
       ]
     },
     skills: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'Android WebView apps', 'APK build and signing', 'Google Play publishing', 'IndexedDB offline storage', 'Cloudflare Pages', 'dark-mode UI', 'responsive layout']
@@ -96,20 +96,20 @@ export const PROJECTS = [
   {
     id: 'centerpro',
     index: '02',
-    name: { en: 'CenterPro — Multi-Tenant Educational Center SaaS' },
+    name: { en: 'CenterPro — Management System for Educational Centers' },
     shortName: { en: 'CenterPro' },
     badge: { en: 'Node.js · Cloudflare Workers · SQLite' },
     accent: '#0284c7',
     url: 'https://github.com/devmid0/CenterPro',
     urlLabel: 'Private Repo · Live Demo',
     tagline: {
-      en: 'Zero-dependency white-label SaaS for educational centers: isolated /c/:slug tenant portals, RBAC, QR attendance, billing, exams, and Durable Objects SQLite.'
+      en: 'A complete subscription platform for tutoring centers and teachers in Egypt, with separate dashboards, custom branding, student and parent portals, and offline support.'
     },
     highlights: {
       en: [
-        'White-label multi-tenancy with isolated admin routes (/c/:slug), student/parent portals (/c/:slug/portal), custom branding, and Basic / Pro / Enterprise plans.',
-        'Role-Based Access Control (Owner, Supervisor, Instructor, Accountant, Receptionist), audit logging, input sanitization, and 6 automated node --test suites.',
-        'Full operational modules: QR/barcode attendance, multi-branch scheduling, billing/shifts/expenses, exams & churn insights, inventory, HR/payroll, CRM, backups & offline sync.'
+        'Each educational center gets its own dashboard, custom colors and name, a private portal for students and parents, and a choice of monthly plans with offline support.',
+        'Includes QR attendance scanning, room scheduling, payments and expenses, exams, inventory, staff salaries, student follow-ups, and automated backups.',
+        'Built with separate permission levels for owners, supervisors, teachers, accountants, and receptionists, backed by activity logs and six automated test suites.'
       ]
     },
     skills: ['Node.js', 'Cloudflare Workers', 'SQLite & Durable Objects', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'responsive layout', 'Git', 'GitHub']
@@ -117,19 +117,19 @@ export const PROJECTS = [
   {
     id: 'sadqa',
     index: '03',
-    name: { en: 'Sadqa Bot — Automated Facebook Publishing' },
+    name: { en: 'Sadqa Bot — Automated Facebook Video Publisher' },
     shortName: { en: 'Sadqa Bot' },
     badge: { en: 'GitHub Actions · Graph API' },
     accent: '#15803d',
     url: 'https://github.com/devmid0',
     urlLabel: 'github.com/devmid0',
     tagline: {
-      en: 'Automated video rendering and Meta Graph API scheduling pipeline keeping a 28-day rolling queue of 112 posts filled with zero manual work.'
+      en: 'An automated system that creates Quran verse videos and schedules 112 posts over 28 days with no manual work.'
     },
     highlights: {
       en: [
-        'A Facebook page that posts a Quran verse video every 6 hours, in mushaf order and alternating two reciters, with no manual work.',
-        'GitHub Actions renders the videos and keeps a rolling 28-day queue of 112 scheduled posts topped up daily, fed by an archive in the repo as slots free up.'
+        'A Facebook page that posts a Quran verse video every 6 hours, following mushaf order and alternating between two reciters with no manual work.',
+        'Uses GitHub Actions to generate videos and maintain a rolling 28-day schedule of 112 posts, refilled automatically each day from a repository archive.'
       ]
     },
     skills: ['GitHub Actions', 'Meta Graph API', 'scheduled Facebook publishing', 'Git', 'GitHub']
@@ -137,19 +137,19 @@ export const PROJECTS = [
   {
     id: 'tarteeb',
     index: '04',
-    name: { en: 'Tarteeb — Local-First Personal Dashboard' },
+    name: { en: 'Tarteeb — Offline Personal Task and Habit Dashboard' },
     shortName: { en: 'Tarteeb' },
     badge: { en: 'IndexedDB · Offline' },
     accent: '#0369a1',
     url: 'https://github.com/devmid0/Tarteeb',
     urlLabel: 'github.com/devmid0/Tarteeb',
     tagline: {
-      en: 'Daily tasks and habit tracking backed by browser IndexedDB storage so data persists locally with no internet connection.'
+      en: 'Helps users track daily tasks and habits with all data saved directly on the device, working reliably without internet.'
     },
     highlights: {
       en: [
-        'Daily task entry and habit tracking that saves on the device and works with no connection at all.',
-        'Built the storage layer in IndexedDB and a dark-theme interface that stays out of the way.'
+        'Daily task entry and habit tracking saved directly on the device so everything works with no internet connection.',
+        'Built with browser local storage and a calm dark interface designed to stay out of the way.'
       ]
     },
     skills: ['IndexedDB offline storage', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'dark-mode UI', 'responsive layout']
@@ -164,12 +164,12 @@ export const PROJECTS = [
     url: 'https://github.com/devmid0/Fitnessawy',
     urlLabel: 'github.com/devmid0/Fitnessawy',
     tagline: {
-      en: 'Responsive workout logger with Push/Pull/Legs training splits and volume calculation, packaged into an Android test build.'
+      en: 'A responsive workout log for tracking exercises, weights, and custom weekly training splits, packaged as an Android test build.'
     },
     highlights: {
       en: [
-        'Responsive workout logging with custom training splits, packaged into an Android test build.',
-        'Fast, thumb-friendly responsive layout built for quick logging between sets.'
+        'Responsive workout logging with custom weekly training splits and automatic volume tracking, packaged into an Android test build.',
+        'Fast, mobile-friendly layout built for quick logging between sets.'
       ]
     },
     skills: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'responsive layout', 'Android WebView apps', 'Firebase (Firestore, Realtime Database)']
@@ -242,9 +242,9 @@ export const RECRUITER_ROLES = [
     topProjects: ['mehrab', 'centerpro', 'tarteeb', 'fitnessawy'],
     proofPoints: {
       en: [
-        'Mehrab: Full Mushaf search, real page-turn reader, ayah selection, and ~110 MB local offline storage.',
-        'CenterPro: Multi-tenant white-label SaaS admin & student/parent portals (/c/:slug) with offline sync.',
-        'Tarteeb: Custom IndexedDB persistence layer for tasks and habits that works with zero network.'
+        'Mehrab: Full Quran search, real page-turning, ayah audio and tafsir, and about 110 MB of offline storage on the device.',
+        'CenterPro: Separate dashboards and student or parent portals for each educational center, with full offline support.',
+        'Tarteeb: Local task and habit tracking saved directly on the device so it works with no internet.'
       ]
     }
   },
@@ -274,9 +274,9 @@ export const RECRUITER_ROLES = [
     topProjects: ['centerpro', 'sadqa', 'mehrab'],
     proofPoints: {
       en: [
-        'CenterPro: Zero-dependency Node.js & Cloudflare Workers Durable Objects SQLite backend with RBAC, audit logs, and 6 node --test suites.',
-        'Sadqa Bot: Automated video rendering & 112-slot rolling Facebook schedule via GitHub Actions and Meta Graph API.',
-        'Everyday fluency with Git, GitHub, Cloudflare Pages/Workers, and AI-assisted development workflows.'
+        'CenterPro: Full backend on Node.js and Cloudflare Workers with staff permissions, activity logs, and six automated test suites.',
+        'Sadqa Bot: Automated video creation and a rolling 28-day schedule of 112 Facebook posts running through GitHub Actions.',
+        'Comfortable using Git, GitHub, Cloudflare Pages and Workers, and AI-assisted development tools every day.'
       ]
     }
   }

@@ -123,9 +123,9 @@ export class DemoController {
       scanned: 14,
       studentIdx: 0,
       logs: [
-        'GET /c/altafawok/api/dashboard · 200 OK · DO SQLite (CenterProStore)',
-        'RBAC verified: role=owner · 11 modules enabled',
-        '6/6 automated node --test suites passing (security, sync, billing, exams)'
+        'Dashboard loaded for Al-Tafawok Center (SQLite database ready)',
+        'Role verified: Owner — all 11 modules unlocked',
+        '6 automated test suites passing (security, sync, billing, exams)'
       ]
     };
   }
@@ -410,22 +410,22 @@ export class DemoController {
 
       <div class="mehrab-telemetry">
         <div class="meta-pill-box">
-          <strong>/c/${this.centerpro.tenant}</strong>
+          <strong>Admin: ${this.centerpro.tenant}</strong>
           <span>${tInfo.name} · ${tInfo.branches} branch${tInfo.branches > 1 ? 'es' : ''}</span>
         </div>
         <div class="meta-pill-box">
-          <strong>/c/${this.centerpro.tenant}/portal</strong>
-          <span>Student &amp; Parent Portal (${tInfo.price})</span>
+          <strong>Student &amp; Parent Portal</strong>
+          <span>Private portal · ${tInfo.price}</span>
         </div>
         <div class="meta-pill-box">
           <strong>${this.centerpro.scanned} checked in</strong>
-          <span>Today's QR attendance (DO SQLite)</span>
+          <span>Saved locally in SQLite</span>
         </div>
       </div>
 
       <div class="siraj-inspector">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.55rem;">
-          <strong style="font-size:0.84rem;">RBAC Role Access Matrix</strong>
+          <strong style="font-size:0.84rem;">Staff Permissions</strong>
           <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
             ${Object.keys(roleModules).map((r) => `
               <button type="button" class="mini-btn ${this.centerpro.role === r ? 'primary' : ''}" data-cp-role="${r}" style="min-height:28px;padding:0.2rem 0.52rem;font-size:0.7rem;">
@@ -447,7 +447,7 @@ export class DemoController {
         sound.playClick();
         const slug = btn.dataset.cpTenant;
         this.centerpro.tenant = slug;
-        this.centerpro.logs.unshift(`GET /c/${slug}/api/tenant · 200 OK · plan=${tenants[slug].plan} (${tenants[slug].branches} branch)`);
+        this.centerpro.logs.unshift(`Switched center to ${tenants[slug].name} (${tenants[slug].plan} plan)`);
         this.centerpro.logs = this.centerpro.logs.slice(0, 5);
         this.renderCenterPro(container);
       });
@@ -458,7 +458,7 @@ export class DemoController {
         sound.playClick();
         const role = btn.dataset.cpRole;
         this.centerpro.role = role;
-        this.centerpro.logs.unshift(`RBAC switched: role=${role} · ${roleModules[role].length} modules granted`);
+        this.centerpro.logs.unshift(`Permission changed to ${role} — ${roleModules[role].length} modules available`);
         this.centerpro.logs = this.centerpro.logs.slice(0, 5);
         this.renderCenterPro(container);
       });
@@ -469,7 +469,7 @@ export class DemoController {
       const studentCode = sampleStudents[this.centerpro.studentIdx % sampleStudents.length];
       this.centerpro.studentIdx += 1;
       this.centerpro.scanned += 1;
-      this.centerpro.logs.unshift(`POST /c/${this.centerpro.tenant}/api/attendance/scan · 200 OK · ${studentCode} · DO SQLite`);
+      this.centerpro.logs.unshift(`Attendance recorded for ${studentCode} at ${tenants[this.centerpro.tenant].name}`);
       this.centerpro.logs = this.centerpro.logs.slice(0, 5);
       this.renderCenterPro(container);
       this.showToast(`Checked in ${studentCode} (${this.centerpro.tenant})`);
