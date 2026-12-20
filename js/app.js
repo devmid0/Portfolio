@@ -479,9 +479,9 @@ function renderPrintCV() {
   const sheet = document.getElementById('print-cv-sheet');
   if (!sheet) return;
   sheet.innerHTML = `
-    <h1>AHMED ELALFY <span style="font-family:var(--font-mono);color:#1d4ed8;font-size:12pt;font-weight:500;">(Devmido)</span></h1>
-    <div style="font-weight:700;margin:2px 0 4px;">${PROFILE.role.en}</div>
-    <div style="font-family:var(--font-mono);font-size:8.5pt;color:#52524e;margin-bottom:8px;">
+    <h1>AHMED ELALFY <span style="font-family:var(--font-mono);color:#1d4ed8;font-size:10.5pt;font-weight:500;">(Devmido)</span></h1>
+    <div style="font-weight:700;margin:1px 0 3px;">${PROFILE.role.en}</div>
+    <div style="font-family:var(--font-mono);font-size:7.6pt;color:#52524e;margin-bottom:5px;">
       ${PROFILE.location.en} | ${PROFILE.email} | ${PROFILE.phones.join(' / ')} | ${PROFILE.githubDisplay} | devmid0.github.io/Portofolio | Google Play: ${PROFILE.playDeveloper}
     </div>
     <h2>Profile</h2>
@@ -492,15 +492,21 @@ function renderPrintCV() {
     ${PROJECTS.map((p) => `
       <div class="print-project-head">
         <span>${p.name.en}</span>
-        <span style="font-family:var(--font-mono);font-size:8.2pt;color:#1d4ed8;">${p.badge.en}</span>
+        <span style="font-family:var(--font-mono);font-size:7.4pt;color:#1d4ed8;">${p.badge.en}</span>
       </div>
-      <div style="font-family:var(--font-mono);color:#52524e;font-size:8pt;margin-bottom:2px;">${p.url}</div>
+      ${p.id === 'mehrab' ? `<div style="font-family:var(--font-mono);color:#52524e;font-size:7.3pt;margin-bottom:1.5px;">${p.url}</div>` : ''}
       <ul>${p.highlights.en.map((h) => `<li>${h}</li>`).join('')}</ul>
     `).join('')}
-    <h2>Education</h2>
-    <p><strong>${PROFILE.education.school.en}</strong> — ${PROFILE.education.location.en}<br>${PROFILE.education.detail.en}</p>
-    <h2>Languages</h2>
-    <p>Arabic (native) | English (good)</p>
+    <div class="print-bottom-grid">
+      <div>
+        <h2>Education</h2>
+        <p><strong>${PROFILE.education.school.en}</strong> — ${PROFILE.education.location.en}<br>${PROFILE.education.detail.en}</p>
+      </div>
+      <div>
+        <h2>Languages</h2>
+        <p>Arabic (native) | English (good)</p>
+      </div>
+    </div>
   `;
 }
 

@@ -1891,6 +1891,9 @@ body.offline-sim-on .topbar {
 }
 
 @media print {
+  @page {
+    margin: 8mm 11mm;
+  }
   body {
     background: #ffffff !important;
     color: #141413 !important;
@@ -1906,37 +1909,50 @@ body.offline-sim-on .topbar {
     font-family: var(--font-sans);
     color: #141413;
     padding: 0;
-    line-height: 1.44;
-    font-size: 9.8pt;
+    line-height: 1.32;
+    font-size: 8.1pt;
   }
   .print-cv-sheet h1 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 24pt;
+    font-size: 18pt;
     font-weight: 600;
     letter-spacing: -0.02em;
+    line-height: 1.05;
   }
   .print-cv-sheet h2 {
     font-family: var(--font-mono);
-    font-size: 8.5pt;
+    font-size: 7.4pt;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: #52524e;
     border-bottom: 1px solid #d0cec6;
-    padding-bottom: 3px;
-    margin: 11px 0 6px;
+    padding-bottom: 2px;
+    margin: 7px 0 3.5px;
   }
   .print-cv-sheet p, .print-cv-sheet ul {
-    margin: 0 0 5px;
+    margin: 0 0 2.5px;
   }
   .print-cv-sheet ul {
-    padding-left: 16px;
+    padding-left: 14px;
+  }
+  .print-cv-sheet li {
+    margin-bottom: 1.5px;
   }
   .print-project-head {
     display: flex;
     justify-content: space-between;
     font-weight: 700;
+    margin-top: 4.5px;
+  }
+  .print-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 14px;
     margin-top: 6px;
+  }
+  .print-bottom-grid h2 {
+    margin-top: 0;
   }
 }
 
