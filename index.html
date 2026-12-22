@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ahmed Elalfy — Web &amp; Android Developer</title>
-  <meta name="description" content="Ahmed Elalfy (Devmido) — Self-taught Web & Android Developer building offline-first web apps, Android WebView releases, and automated pipelines.">
-  <meta name="theme-color" content="#111110">
+  <meta name="description" content="Ahmed Elalfy (devmid0) — Self-taught Web & Android Developer building offline-first web apps, multi-company Node.js platforms, and lightweight Android apps.">
+  <meta name="theme-color" content="#0c0e12">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
@@ -20,16 +20,24 @@
 
   <div class="app-shell">
     <header class="topbar">
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
       <div class="container topbar-inner">
         <a href="#top" class="brand-mark">
+          <svg class="brand-emblem-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7.5 16.5L12 7l4.5 9.5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.4 13.4h5.2" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
           <span class="brand-title">Ahmed Elalfy</span>
+          <span class="brand-ar" lang="ar" dir="rtl">أحمد الألفي</span>
           <span class="brand-handle mono">devmid0</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary">
+          <a href="#flagship-section" id="nav-flagship">Case Studies</a>
           <a href="#lab-section" id="nav-lab"></a>
+          <a href="#principles-section" id="nav-principles">Principles</a>
           <a href="#skills-section" id="nav-skills"></a>
-          <a href="#recruiter-section" id="nav-recruiter"></a>
           <a href="#contact-section" id="nav-contact"></a>
         </nav>
 
@@ -82,8 +90,28 @@
               <div class="hero-quick-links" id="hero-quick-links"></div>
             </div>
 
-            <!-- Tactile Android Device Preview -->
+            <!-- Tactile Android Device Preview with subtle schematic traces -->
             <div class="phone-stage">
+              <svg class="phone-traces" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+                <g stroke="var(--accent)" stroke-opacity="0.24" stroke-width="1">
+                  <path pathLength="100" d="M260 150H420L462 108H510"/>
+                  <path pathLength="100" d="M260 260H456L490 226H514"/>
+                  <path pathLength="100" d="M260 370H422L458 406H508"/>
+                  <path pathLength="100" d="M260 150H100L58 108H10"/>
+                  <path pathLength="100" d="M260 260H64L30 226H6"/>
+                  <path pathLength="100" d="M260 370H98L62 406H12"/>
+                </g>
+                <g class="trace-pulse" stroke="var(--accent)" stroke-width="2" stroke-opacity="0.65">
+                  <path pathLength="100" d="M260 150H420L462 108H510"/>
+                  <path pathLength="100" d="M260 260H64L30 226H6"/>
+                  <path pathLength="100" d="M260 370H422L458 406H508"/>
+                </g>
+                <g fill="var(--accent)" fill-opacity="0.7">
+                  <circle cx="510" cy="108" r="2.5"/><circle cx="514" cy="226" r="2.5"/><circle cx="508" cy="406" r="2.5"/>
+                  <circle cx="10" cy="108" r="2.5"/><circle cx="6" cy="226" r="2.5"/><circle cx="12" cy="406" r="2.5"/>
+                </g>
+              </svg>
+
               <div class="phone-chassis" id="phone-chassis">
                 <div class="phone-screen">
                   <div class="phone-statusbar">
@@ -116,12 +144,27 @@
         </div>
       </section>
 
-      <!-- INTERACTIVE WORK -->
+      <!-- 01 · ARCHITECTURE CASE STUDIES & LIVE SIMULATIONS -->
+      <section class="section" id="flagship-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow mono">01 · Architecture &amp; Simulations</div>
+              <h2 class="section-title">How the systems actually work</h2>
+              <p class="section-subtitle">Interactive walkthroughs of tenant permissions, offline write queues, and automated scheduling buffers built in my real projects.</p>
+            </div>
+          </div>
+
+          <div class="cs-stack" id="flagship-list"></div>
+        </div>
+      </section>
+
+      <!-- 02 · INTERACTIVE WORK (ALL 8 PROJECTS) -->
       <section class="section" id="lab-section">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow mono">01 · Interactive Work</div>
+              <div class="section-eyebrow mono">02 · All 8 Shipped Projects</div>
               <h2 class="section-title" id="lab-title"></h2>
               <p class="section-subtitle" id="lab-subtitle"></p>
             </div>
@@ -143,12 +186,27 @@
         </div>
       </section>
 
-      <!-- TECHNICAL STACK -->
+      <!-- 03 · ENGINEERING PRINCIPLES & TRADE-OFFS -->
+      <section class="section" id="principles-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow mono">03 · Engineering Principles</div>
+              <h2 class="section-title">Decisions &amp; trade-offs</h2>
+              <p class="section-subtitle">Why I chose offline storage, zero-dependency Node.js, and rolling queues across my builds.</p>
+            </div>
+          </div>
+
+          <ul class="principles-grid" id="principles-list"></ul>
+        </div>
+      </section>
+
+      <!-- 04 · TECHNICAL STACK -->
       <section class="section" id="skills-section">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow mono">02 · Technical Stack</div>
+              <div class="section-eyebrow mono">04 · Technical Stack</div>
               <h2 class="section-title" id="skills-title"></h2>
               <p class="section-subtitle" id="skills-subtitle"></p>
             </div>
@@ -159,12 +217,12 @@
         </div>
       </section>
 
-      <!-- WHERE I HELP MOST -->
+      <!-- 05 · WHERE I HELP MOST -->
       <section class="section" id="recruiter-section">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow mono">03 · Where I Help Most</div>
+              <div class="section-eyebrow mono">05 · Where I Help Most</div>
               <h2 class="section-title" id="recruiter-title"></h2>
               <p class="section-subtitle" id="recruiter-subtitle"></p>
             </div>
@@ -177,12 +235,12 @@
         </div>
       </section>
 
-      <!-- EDUCATION & LANGUAGES -->
+      <!-- 06 · EDUCATION & LANGUAGES -->
       <section class="section" id="credentials-section">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow mono">04 · Education &amp; Languages</div>
+              <div class="section-eyebrow mono">06 · Education &amp; Languages</div>
               <h2 class="section-title" id="edu-section-title"></h2>
             </div>
           </div>
@@ -194,12 +252,12 @@
         </div>
       </section>
 
-      <!-- CONTACT -->
+      <!-- 07 · CONTACT -->
       <section class="section" id="contact-section">
         <div class="container">
           <div class="section-header">
             <div>
-              <div class="section-eyebrow mono">05 · Contact</div>
+              <div class="section-eyebrow mono">07 · Contact</div>
               <h2 class="section-title" id="contact-title"></h2>
               <p class="section-subtitle" id="contact-subtitle"></p>
             </div>
@@ -216,7 +274,7 @@
               </div>
               <div>
                 <label class="field-label" for="msg-role" id="lbl-role"></label>
-                <input class="field-input" id="msg-role" type="text" placeholder="Frontend / Web / Android / Automation">
+                <input class="field-input" id="msg-role" type="text" placeholder="Frontend / Full-Stack / Android / Automation">
               </div>
               <div>
                 <label class="field-label" for="msg-body" id="lbl-body"></label>

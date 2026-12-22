@@ -85,13 +85,13 @@
 
 /* OPTIONAL: WARM CHARCOAL DARK INK */
 [data-theme="dark"] {
-  --bg: var(--raw-charcoal-950);
-  --bg-elev: var(--raw-charcoal-900);
-  --bg-elev-2: var(--raw-charcoal-800);
-  --bg-glass: rgba(17, 17, 16, 0.88);
+  --bg: #0c0e12;
+  --bg-elev: #14171d;
+  --bg-elev-2: #1b1f27;
+  --bg-glass: rgba(12, 14, 18, 0.88);
   --surface-hover: rgba(244, 243, 239, 0.05);
-  --border: rgba(244, 243, 239, 0.1);
-  --border-strong: rgba(244, 243, 239, 0.2);
+  --border: rgba(244, 243, 239, 0.095);
+  --border-strong: rgba(244, 243, 239, 0.19);
 
   --text: #f4f3ef;
   --text-muted: #b5b3aa;
@@ -145,6 +145,11 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(60rem 28rem at 72% -8rem, rgba(96, 165, 250, 0.10), transparent 70%);
+  background-repeat: no-repeat;
 }
 
 a {
@@ -1966,12 +1971,557 @@ body.offline-sim-on .topbar {
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
+/* ==========================================================================
+   SCROLL PROGRESS, ARABIC SIGNATURE, SCHEMATIC TRACES
+   ========================================================================== */
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--emerald));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.brand-emblem-svg {
+  flex-shrink: 0;
+  color: var(--text);
+  align-self: center;
+}
+
+.brand-ar {
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-faint);
+  padding-inline-start: 0.15rem;
+}
+
+.phone-stage {
+  position: relative;
+}
+
+.phone-traces {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -54%);
+  width: min(520px, 125%);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.phone-chassis,
+.phone-caption {
+  position: relative;
+  z-index: 1;
+}
+
+.trace-pulse path {
+  stroke-dasharray: 18 82;
+  stroke-dashoffset: 100;
+  animation: traceFlow 5.4s linear infinite;
+}
+
+.trace-pulse path:nth-child(2) {
+  animation-delay: -1.8s;
+}
+
+.trace-pulse path:nth-child(3) {
+  animation-delay: -3.6s;
+}
+
+@keyframes traceFlow {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ==========================================================================
+   01 · FLAGSHIP CASE STUDIES & ARCHITECTURE SIMULATIONS
+   ========================================================================== */
+.cs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3.4rem;
+}
+
+.cs-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.12fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.cs-feature-alt .cs-copy {
+  order: 2;
+}
+
+.cs-feature-alt .cs-board {
+  order: 1;
+}
+
+.cs-kicker {
+  font-size: 0.74rem;
+  color: var(--accent);
+  margin: 0 0 0.55rem;
+  letter-spacing: 0.02em;
+}
+
+.cs-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cs-sub {
+  margin: 0 0 0.75rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.cs-summary {
+  margin: 0 0 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.cs-psr {
+  margin: 0 0 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-inline-start: 2px solid var(--border-strong);
+  padding-inline-start: 1rem;
+}
+
+.cs-psr dt {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.12rem;
+}
+
+.cs-psr dd {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.cs-tech {
+  margin: 0 0 0.9rem;
+  font-size: 0.73rem;
+  color: var(--text-faint);
+}
+
+.cs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0 2px;
+  border: none;
+  border-bottom: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: border-color 0.16s, color 0.16s;
+}
+
+.cs-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cs-link span {
+  transition: transform 0.16s;
+}
+
+.cs-link:hover span {
+  transform: translateX(3px);
+}
+
+/* Simulation Board */
+.cs-board {
+  margin: 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cs-board-cap {
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  letter-spacing: 0.03em;
+}
+
+.cs-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cs-inline-lbl {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  margin-inline-end: 0.25rem;
+}
+
+.cs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.cs-layers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cs-layers li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.62rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev-2);
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: border-color 0.18s, background-color 0.18s;
+}
+
+.cs-layers li.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cs-layers li.is-ok {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+.cs-layers li.is-blocked {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.cs-dim {
+  font-size: 0.71rem;
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+.cs-stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-elev-2);
+}
+
+.cs-stats div {
+  padding: 0.55rem 0.65rem;
+  border-inline-end: 1px solid var(--border);
+}
+
+.cs-stats div:last-child {
+  border-inline-end: none;
+}
+
+.cs-stats dt {
+  font-size: 0.66rem;
+  color: var(--text-faint);
+  margin-bottom: 0.1rem;
+}
+
+.cs-stats dd {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cs-burst {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-height: 18px;
+}
+
+.cs-burst li {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+}
+
+.cs-burst li.b-ok {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.cs-burst li.b-block {
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.cs-log {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  list-style: none;
+  border-radius: 10px;
+  background: var(--console-bg);
+  color: var(--console-text);
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  min-height: 78px;
+}
+
+.cs-log li.log-err {
+  color: #fca5a5;
+}
+
+.cs-log li.log-warn {
+  color: #fde68a;
+}
+
+.cs-log li.log-ok {
+  color: #86efac;
+}
+
+/* Console Variation (Sadqa Bot) */
+.cs-console {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.cs-console-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev-2);
+}
+
+.cs-console-title {
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.cs-console-pill {
+  font-size: 0.69rem;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.cs-console-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.cs-console-tabs button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.62rem 0.85rem;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+}
+
+.cs-console-tabs button.is-active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.cs-meter-wrap {
+  padding: 0.85rem 1rem 0.7rem;
+}
+
+.cs-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.cs-meter-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-elev-2);
+  overflow: hidden;
+}
+
+.cs-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald), var(--accent));
+  transition: width 0.28s ease;
+}
+
+.cs-term {
+  margin: 0;
+  padding: 0.95rem 1rem 1.1rem;
+  background: var(--console-bg);
+  color: var(--console-text);
+  font-size: 0.76rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   03 · ENGINEERING PRINCIPLES & TRADE-OFFS
+   ========================================================================== */
+.principles-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.principle-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.principle-idx {
+  font-size: 0.74rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.principle-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 500;
+}
+
+.principle-summary {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.principle-faq {
+  margin-top: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev-2);
+  padding: 0.68rem 0.8rem;
+}
+
+.principle-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.principle-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-kicker {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.faq-q {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.faq-dl {
+  margin: 0.75rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.faq-dl dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.1rem;
+}
+
+.faq-dl dd {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.principle-card .cs-link {
+  margin-top: auto;
+  align-self: flex-start;
+  padding-top: 0.35rem;
+}
+
 @media (max-width: 1080px) {
   .hero-grid,
   .lab-workspace,
   .recruiter-wrap,
-  .contact-grid {
+  .contact-grid,
+  .cs-feature,
+  .principles-grid {
     grid-template-columns: 1fr;
+  }
+  .cs-feature-alt .cs-copy,
+  .cs-feature-alt .cs-board {
+    order: initial;
   }
   .lab-tabs,
   .skills-grid,

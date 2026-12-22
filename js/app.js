@@ -1,6 +1,7 @@
 import { PROFILE, METRICS, PROJECTS, SKILL_CATEGORIES, RECRUITER_ROLES, UI_TEXT } from './data.js';
 import { sound } from './sound.js';
 import { DemoController } from './demos.js';
+import { initCaseStudies } from './case-studies.js';
 
 const ICONS = {
   search: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
@@ -29,7 +30,7 @@ const ICONS = {
 
 const state = {
   lang: 'en',
-  theme: localStorage.getItem('devmido_theme_v3') || 'dark',
+  theme: localStorage.getItem('devmido_theme_v4') || 'dark',
   activeProject: 'mehrab',
   phoneProject: 'mehrab',
   selectedSkill: null,
@@ -521,6 +522,18 @@ function renderPrintCV() {
 // ==========================================================================
 function getCommands() {
   const list = [
+    {
+      id: 'jump-case-studies',
+      label: 'Jump to Architecture Case Studies & Simulations',
+      cat: 'SECTION',
+      run: () => document.getElementById('flagship-section')?.scrollIntoView({ behavior: 'smooth' })
+    },
+    {
+      id: 'jump-principles',
+      label: 'Jump to Engineering Principles & Trade-offs',
+      cat: 'SECTION',
+      run: () => document.getElementById('principles-section')?.scrollIntoView({ behavior: 'smooth' })
+    },
     ...PROJECTS.map((p) => ({
       id: `proj-${p.id}`,
       label: `Open Interactive Demo: ${p.name.en}`,
@@ -624,7 +637,7 @@ function closeCmd() {
 function toggleTheme() {
   sound.playClick();
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('devmido_theme_v3', state.theme);
+  localStorage.setItem('devmido_theme_v4', state.theme);
   renderAll();
 }
 
@@ -642,12 +655,25 @@ async function renderAll() {
   applyDocumentMeta();
   renderTopbar();
   renderHero();
+  initCaseStudies(showToast, (projId) => selectLabProject(projId, true));
   await renderLab();
   renderSkills();
   renderRecruiter();
   renderCredentialsAndContact();
   renderPrintCV();
   if (state.cmdOpen) renderCommandPalette();
+}
+
+function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress');
+  if (!bar) return;
+  const update = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 }
 
 function bindGlobalEvents() {
@@ -737,6 +763,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 
 bindGlobalEvents();
+initScrollProgress();
 renderAll();
 updateEgyptClock();
 setInterval(updateEgyptClock, 1000);
