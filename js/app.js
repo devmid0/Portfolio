@@ -83,13 +83,17 @@ function updateEgyptClock() {
 }
 
 function renderTopbar() {
-  document.getElementById('offline-banner-text').textContent = t('offlineActive');
-  document.getElementById('offline-banner-exit').textContent = 'Exit Offline Mode';
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  setText('offline-banner-text', t('offlineActive'));
+  setText('offline-banner-exit', 'Exit Offline Mode');
 
-  document.getElementById('nav-lab').textContent = t('navLab');
-  document.getElementById('nav-skills').textContent = t('navSkills');
-  document.getElementById('nav-recruiter').textContent = t('navRecruiter');
-  document.getElementById('nav-contact').textContent = t('navHire');
+  setText('nav-lab', t('navLab'));
+  setText('nav-skills', t('navSkills'));
+  setText('nav-recruiter', t('navRecruiter'));
+  setText('nav-contact', t('navHire'));
 
   document.getElementById('cmd-btn-icon').innerHTML = ICONS.search;
   document.getElementById('cmd-btn-label').textContent = t('cmdHint');
