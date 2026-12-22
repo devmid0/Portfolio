@@ -23,14 +23,20 @@
       <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
       <div class="container topbar-inner">
         <a href="#top" class="brand-mark">
-          <svg class="brand-emblem-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M7.5 16.5L12 7l4.5 9.5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M9.4 13.4h5.2" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-          <span class="brand-title">Ahmed Elalfy</span>
-          <span class="brand-ar" lang="ar" dir="rtl">أحمد الألفي</span>
-          <span class="brand-handle mono">devmid0</span>
+          <span class="brand-emblem" aria-hidden="true">
+            <svg class="brand-emblem-svg" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M7.5 16.5L12 7l4.5 9.5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.4 13.4h5.2" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-stack">
+            <span class="brand-title">Ahmed Elalfy</span>
+            <span class="brand-sub">
+              <span class="brand-handle mono">@devmid0</span>
+              <span class="brand-sep" aria-hidden="true">·</span>
+              <span class="brand-ar" lang="ar" dir="rtl">أحمد الألفي</span>
+            </span>
+          </span>
         </a>
 
         <nav class="nav-links" aria-label="Primary">
@@ -49,8 +55,10 @@
             <span class="kbd">Ctrl+K</span>
           </button>
           <button type="button" class="ctrl-btn" id="btn-offline"></button>
-          <button type="button" class="ctrl-btn ctrl-icon-btn" id="btn-sound" aria-label="Toggle tactile audio"></button>
-          <button type="button" class="ctrl-btn ctrl-icon-btn" id="btn-theme" aria-label="Toggle color theme"></button>
+          <div class="ctrl-icon-group">
+            <button type="button" class="ctrl-btn ctrl-icon-btn" id="btn-sound" aria-label="Toggle tactile audio"></button>
+            <button type="button" class="ctrl-btn ctrl-icon-btn" id="btn-theme" aria-label="Toggle color theme"></button>
+          </div>
         </div>
       </div>
     </header>

@@ -670,11 +670,33 @@ async function renderAll() {
 
 function initScrollProgress() {
   const bar = document.getElementById('scroll-progress');
-  if (!bar) return;
+  const sectionIds = [
+    'flagship-section',
+    'lab-section',
+    'principles-section',
+    'skills-section',
+    'recruiter-section',
+    'contact-section'
+  ];
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
   const update = () => {
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.min(1, Math.max(0, window.scrollY / max));
-    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    if (bar) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+    if (navLinks.length) {
+      const offset = window.scrollY + 140;
+      let activeId = '';
+      for (const id of sectionIds) {
+        const sec = document.getElementById(id);
+        if (sec && sec.offsetTop <= offset) activeId = id;
+      }
+      navLinks.forEach((a) => {
+        const href = a.getAttribute('href') || '';
+        a.classList.toggle('is-active', Boolean(activeId) && href === `#${activeId}`);
+      });
+    }
   };
   window.addEventListener('scroll', update, { passive: true });
   update();
