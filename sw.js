@@ -1,4 +1,4 @@
-const CACHE_NAME = 'devmido-cv-v16';
+const CACHE_NAME = 'devmido-cv-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,9 @@ const ASSETS = [
   './js/demos.js',
   './js/case-studies.js',
   './js/app.js',
+  './assets/favicon.svg',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
   './Ahmed_Elalfy_CV.pdf',
   './manifest.webmanifest'
 ];
