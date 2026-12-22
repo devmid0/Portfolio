@@ -1,4 +1,4 @@
-const CACHE_NAME = 'devmido-cv-v11';
+const CACHE_NAME = 'devmido-cv-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './js/tarteeb-db.js',
   './js/demos.js',
   './js/app.js',
+  './Ahmed_Elalfy_CV.pdf',
   './manifest.webmanifest'
 ];
 

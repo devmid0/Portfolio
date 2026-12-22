@@ -128,6 +128,31 @@ export class DemoController {
         '6 automated test suites passing (security, sync, billing, exams)'
       ]
     };
+    this.nabdcrm = {
+      payment: 'InstaPay',
+      sales: 14200,
+      expenses: 4800,
+      invoices: 18,
+      logs: [
+        'Invoice #18 paid via InstaPay — 850 EGP',
+        '25/25 automated tests passing across 3 suites'
+      ]
+    };
+    this.masroufy = {
+      wallet: 'InstaPay',
+      budget: 6000,
+      spent: 2850,
+      daysLeft: 12,
+      wallets: { Cash: 1450, Bank: 5200, InstaPay: 3100 }
+    };
+    this.devaa = {
+      service: 'Web Platform',
+      langMode: 'EN',
+      queue: [
+        { client: 'Al-Nour Clinic', service: 'Web Platform', status: 'In Review' },
+        { client: 'FastShip EG', service: 'Android App', status: 'In Progress' }
+      ]
+    };
   }
 
   async render(projectId, container) {
@@ -138,6 +163,15 @@ export class DemoController {
         break;
       case 'centerpro':
         this.renderCenterPro(container);
+        break;
+      case 'nabdcrm':
+        this.renderNabdCrm(container);
+        break;
+      case 'masroufy':
+        this.renderMasroufy(container);
+        break;
+      case 'devaa':
+        this.renderDevaa(container);
         break;
       case 'sadqa':
         this.renderSadqa(container);
@@ -476,7 +510,139 @@ export class DemoController {
     });
   }
 
-  // 3. SADQA BOT LIVE PIPELINE
+  // 3. NABD360 CRM — POS & PROFIT CALCULATOR
+  renderNabdCrm(container) {
+    const items = [
+      { label: 'Starter Pack', price: 450 },
+      { label: 'Retail Bundle', price: 1200 },
+      { label: 'Annual Plan', price: 2800 }
+    ];
+    const netProfit = this.nabdcrm.sales - this.nabdcrm.expenses;
+    container.innerHTML = `
+      <div class="siraj-controls">
+        <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+          ${['Cash', 'InstaPay', 'Vodafone Cash'].map((p) => `
+            <button type="button" class="mini-btn ${this.nabdcrm.payment === p ? 'primary' : ''}" data-nc-pay="${p}">${p}</button>
+          `).join('')}
+        </div>
+        <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+          ${items.map((it) => `
+            <button type="button" class="mini-btn emerald" data-nc-add="${it.price}" data-nc-label="${it.label}">+ ${it.label} (${it.price} EGP)</button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="mehrab-telemetry">
+        <div class="meta-pill-box"><strong>${this.nabdcrm.sales.toLocaleString()} EGP</strong><span>Total sales (${this.nabdcrm.invoices} invoices)</span></div>
+        <div class="meta-pill-box"><strong>${this.nabdcrm.expenses.toLocaleString()} EGP</strong><span>Recorded expenses</span></div>
+        <div class="meta-pill-box"><strong style="color:var(--emerald);">${netProfit.toLocaleString()} EGP</strong><span>Net profit (live)</span></div>
+      </div>
+      <div class="bot-console">${this.nabdcrm.logs.map((l) => `<div>${l}</div>`).join('')}</div>
+    `;
+    container.querySelectorAll('[data-nc-pay]').forEach((b) => b.addEventListener('click', () => {
+      sound.playClick();
+      this.nabdcrm.payment = b.dataset.ncPay;
+      this.renderNabdCrm(container);
+    }));
+    container.querySelectorAll('[data-nc-add]').forEach((b) => b.addEventListener('click', () => {
+      sound.playPulse();
+      const amt = Number(b.dataset.ncAdd);
+      this.nabdcrm.sales += amt;
+      this.nabdcrm.invoices += 1;
+      this.nabdcrm.logs.unshift(`Invoice #${this.nabdcrm.invoices} (${b.dataset.ncLabel}) paid via ${this.nabdcrm.payment} — ${amt} EGP`);
+      this.nabdcrm.logs = this.nabdcrm.logs.slice(0, 5);
+      this.renderNabdCrm(container);
+      this.showToast(`Recorded ${amt} EGP via ${this.nabdcrm.payment}`);
+    }));
+  }
+
+  // 4. MASROUFY — MULTI-WALLET & SAFE DAILY SPEND
+  renderMasroufy(container) {
+    const remaining = Math.max(0, this.masroufy.budget - this.masroufy.spent);
+    const safeDaily = Math.floor(remaining / this.masroufy.daysLeft);
+    const wEntries = Object.entries(this.masroufy.wallets);
+    const totalBal = wEntries.reduce((s, [, v]) => s + v, 0);
+    container.innerHTML = `
+      <div class="siraj-controls">
+        <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+          ${wEntries.map(([name, bal]) => `
+            <button type="button" class="mini-btn ${this.masroufy.wallet === name ? 'primary' : ''}" data-ms-w="${name}">${name} (${bal} EGP)</button>
+          `).join('')}
+        </div>
+        <span class="mono" style="font-size:0.74rem;color:var(--emerald);">Supabase Sync Ready</span>
+      </div>
+      <div class="mehrab-telemetry">
+        <div class="meta-pill-box"><strong>${totalBal.toLocaleString()} EGP</strong><span>Combined wallets balance</span></div>
+        <div class="meta-pill-box"><strong>${remaining.toLocaleString()} EGP</strong><span>Monthly budget left</span></div>
+        <div class="meta-pill-box"><strong style="color:var(--accent);">${safeDaily} EGP/day</strong><span>Safe daily spend (${this.masroufy.daysLeft}d left)</span></div>
+      </div>
+      <form class="tarteeb-form" data-ms-form>
+        <input class="tarteeb-input" name="amount" type="number" min="1" placeholder="Expense amount in EGP (e.g. 150)..." />
+        <button class="mini-btn primary" type="submit">Log to ${this.masroufy.wallet}</button>
+      </form>
+    `;
+    container.querySelectorAll('[data-ms-w]').forEach((b) => b.addEventListener('click', () => {
+      sound.playClick();
+      this.masroufy.wallet = b.dataset.msW;
+      this.renderMasroufy(container);
+    }));
+    container.querySelector('[data-ms-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = Number(e.target.amount.value);
+      if (!val || val <= 0) return;
+      sound.playPulse();
+      this.masroufy.wallets[this.masroufy.wallet] = Math.max(0, this.masroufy.wallets[this.masroufy.wallet] - val);
+      this.masroufy.spent += val;
+      this.renderMasroufy(container);
+      this.showToast(`Logged ${val} EGP from ${this.masroufy.wallet}`);
+    });
+  }
+
+  // 5. DEVA&A PLATFORM — AGENCY BOOKING & STUDIO QUEUE
+  renderDevaa(container) {
+    container.innerHTML = `
+      <div class="siraj-controls">
+        <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+          ${['Web Platform', 'Android App', 'Business System'].map((s) => `
+            <button type="button" class="mini-btn ${this.devaa.service === s ? 'primary' : ''}" data-dv-s="${s}">${s}</button>
+          `).join('')}
+        </div>
+        <button type="button" class="mini-btn" data-dv-lang>Mode: ${this.devaa.langMode}</button>
+      </div>
+      <form class="tarteeb-form" data-dv-form>
+        <input class="tarteeb-input" name="client" placeholder="Client or company name..." />
+        <button class="mini-btn emerald" type="submit">Book Consultation</button>
+      </form>
+      <div class="tarteeb-list">
+        ${this.devaa.queue.map((q) => `
+          <div class="tarteeb-item">
+            <div class="tarteeb-item-left"><strong>${this._escape(q.client)}</strong><span style="color:var(--text-muted);font-size:0.78rem;">· ${q.service}</span></div>
+            <span class="pill-tag" style="color:var(--emerald);">${q.status}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    container.querySelectorAll('[data-dv-s]').forEach((b) => b.addEventListener('click', () => {
+      sound.playClick();
+      this.devaa.service = b.dataset.dvS;
+      this.renderDevaa(container);
+    }));
+    container.querySelector('[data-dv-lang]')?.addEventListener('click', () => {
+      sound.playClick();
+      this.devaa.langMode = this.devaa.langMode === 'EN' ? 'AR (RTL)' : 'EN';
+      this.renderDevaa(container);
+    });
+    container.querySelector('[data-dv-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = e.target.client.value.trim();
+      if (!name) return;
+      sound.playChime();
+      this.devaa.queue.unshift({ client: name, service: this.devaa.service, status: 'Booked' });
+      this.renderDevaa(container);
+      this.showToast(`Consultation booked for ${name}`);
+    });
+  }
+
+  // 6. SADQA BOT LIVE PIPELINE
   renderSadqa(container) {
     const steps = [
       { n: '01', title: 'Repo Archive', sub: 'Mushaf order' },

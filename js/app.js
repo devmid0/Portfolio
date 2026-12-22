@@ -20,6 +20,9 @@ const ICONS = {
   bookOpen: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
   workflow: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>',
   building: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>',
+  briefcase: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  wallet: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>',
+  layers: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
   checkSquare: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
   dumbbell: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>'
 };
@@ -153,6 +156,9 @@ function renderPhoneSimulator() {
   const icons = {
     mehrab: ICONS.bookOpen,
     centerpro: ICONS.building,
+    nabdcrm: ICONS.briefcase,
+    masroufy: ICONS.wallet,
+    devaa: ICONS.layers,
     sadqa: ICONS.workflow,
     tarteeb: ICONS.checkSquare,
     fitnessawy: ICONS.dumbbell
@@ -160,7 +166,7 @@ function renderPhoneSimulator() {
 
   const active = PROJECTS.find((p) => p.id === state.phoneProject) || PROJECTS[0];
   document.getElementById('phone-os-title').textContent = 'Shipped Apps';
-  document.getElementById('phone-os-sub').textContent = '5 projects ready to test';
+  document.getElementById('phone-os-sub').textContent = '8 projects ready to test';
 
   const grid = document.getElementById('phone-app-grid');
   grid.innerHTML = PROJECTS.map((p) => `
@@ -237,7 +243,7 @@ async function renderLab() {
         <span>${t('openExternal')} (${active.urlLabel})</span>
         ${ICONS.arrowUpRight}
       </a>
-      <span class="mono" style="font-size:0.74rem;color:var(--text-faint);">${active.index} / 05</span>
+      <span class="mono" style="font-size:0.74rem;color:var(--text-faint);">${active.index} / 08</span>
     </div>
   `;
 
@@ -495,7 +501,7 @@ function renderPrintCV() {
         <span style="font-family:var(--font-mono);font-size:7.4pt;color:#1d4ed8;">${p.badge.en}</span>
       </div>
       ${p.id === 'mehrab' ? `<div style="font-family:var(--font-mono);color:#52524e;font-size:7.3pt;margin-bottom:1.5px;">${p.url}</div>` : ''}
-      <ul>${p.highlights.en.map((h) => `<li>${h}</li>`).join('')}</ul>
+      <p style="margin:0 0 2.5px;padding-left:8px;">${p.tagline.en}</p>
     `).join('')}
     <div class="print-bottom-grid">
       <div>
@@ -541,9 +547,9 @@ function getCommands() {
     },
     {
       id: 'print-cv',
-      label: 'Print / Save 1-Page Resume PDF',
+      label: 'Download / Open 1-Page Resume PDF',
       cat: 'RESUME',
-      run: () => window.print()
+      run: () => window.open('./Ahmed_Elalfy_CV.pdf', '_blank', 'noopener')
     },
     {
       id: 'copy-email',
@@ -660,7 +666,6 @@ function bindGlobalEvents() {
 
   document.getElementById('cta-print')?.addEventListener('click', () => {
     sound.playClick();
-    window.print();
   });
 
   const getComposed = () => {

@@ -610,20 +610,18 @@ body.offline-sim-on .topbar {
 }
 
 .phone-app-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.42rem;
 }
 
 .phone-app-tile {
-  flex: 0 0 calc(33.333% - 0.35rem);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-  padding: 0.62rem 0.65rem;
-  border-radius: 11px;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.55rem;
+  border-radius: 10px;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   color: var(--text);
@@ -638,11 +636,12 @@ body.offline-sim-on .topbar {
 }
 
 .phone-app-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   color: var(--accent);
   background: var(--accent-soft);
 }
@@ -794,7 +793,7 @@ body.offline-sim-on .topbar {
    ========================================================================== */
 .lab-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.65rem;
   margin-bottom: 1.35rem;
 }
