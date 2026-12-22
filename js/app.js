@@ -395,7 +395,7 @@ function renderRecruiter() {
       `Summary: ${role.summary.en}`,
       `Proof Points:`,
       ...role.proofPoints.en.map((p) => `- ${p}`),
-      `Portfolio: https://devmid0.github.io/Portofolio/`,
+      `Portfolio: https://devmid0.github.io/Portfolio/`,
       `Links: ${PROFILE.github} | ${PROFILE.playStore}`,
       `Contact: ${PROFILE.email} | WhatsApp: 01206546960`
     ].join('\n');
@@ -493,7 +493,7 @@ function renderPrintCV() {
     <h1>AHMED ELALFY <span style="font-family:var(--font-mono);color:#1d4ed8;font-size:10.5pt;font-weight:500;">(Devmido)</span></h1>
     <div style="font-weight:700;margin:1px 0 3px;">${PROFILE.role.en}</div>
     <div style="font-family:var(--font-mono);font-size:7.6pt;color:#52524e;margin-bottom:5px;">
-      ${PROFILE.location.en} | ${PROFILE.email} | ${PROFILE.phones.join(' / ')} | ${PROFILE.githubDisplay} | devmid0.github.io/Portofolio | Google Play: ${PROFILE.playDeveloper}
+      ${PROFILE.location.en} | ${PROFILE.email} | ${PROFILE.phones.join(' / ')} | ${PROFILE.githubDisplay} | devmid0.github.io/Portfolio | Google Play: ${PROFILE.playDeveloper}
     </div>
     <h2>Profile</h2>
     <p>${PROFILE.bio.en}</p>
@@ -528,13 +528,13 @@ function getCommands() {
   const list = [
     {
       id: 'jump-case-studies',
-      label: 'Jump to Architecture Case Studies & Simulations',
+      label: 'Jump to Interactive App Walkthroughs',
       cat: 'SECTION',
       run: () => document.getElementById('flagship-section')?.scrollIntoView({ behavior: 'smooth' })
     },
     {
       id: 'jump-principles',
-      label: 'Jump to Engineering Principles & Trade-offs',
+      label: 'Jump to How I Build',
       cat: 'SECTION',
       run: () => document.getElementById('principles-section')?.scrollIntoView({ behavior: 'smooth' })
     },

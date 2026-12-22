@@ -81,7 +81,7 @@ export const PROJECTS = [
     shortName: { en: 'Nabd360 CRM' },
     badge: { en: 'Node.js · Multi-Company' },
     accent: '#0f766e',
-    url: 'https://devmid0.github.io/Portofolio/#lab-section',
+    url: 'https://devmid0.github.io/Portfolio/#lab-section',
     urlLabel: 'Live Demo',
     tagline: { en: 'Business system for customer tracking, fast POS invoicing, inventory, expenses, net profit reports, and InstaPay or Vodafone Cash payments, backed by 25 automated tests.' },
     highlights: {
@@ -100,7 +100,7 @@ export const PROJECTS = [
     shortName: { en: 'Masroufy' },
     badge: { en: 'PWA · Supabase · Offline' },
     accent: '#b45309',
-    url: 'https://devmid0.github.io/Portofolio/#lab-section',
+    url: 'https://devmid0.github.io/Portfolio/#lab-section',
     urlLabel: 'Live Demo',
     tagline: { en: 'Tracks cash, bank, and mobile wallets, monthly budgets, safe daily spending limits, savings goals, and recurring bills — works offline with live Supabase cloud sync.' },
     highlights: {
@@ -119,7 +119,7 @@ export const PROJECTS = [
     shortName: { en: 'DevA&A' },
     badge: { en: 'Node.js · Bilingual Web' },
     accent: '#7c3aed',
-    url: 'https://devmid0.github.io/Portofolio/#lab-section',
+    url: 'https://devmid0.github.io/Portfolio/#lab-section',
     urlLabel: 'Live Demo',
     tagline: { en: 'Bilingual agency site with client consultation booking and admin panel, paired with a PIN-protected executive dashboard for managing software projects.' },
     highlights: {

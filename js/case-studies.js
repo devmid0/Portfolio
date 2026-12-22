@@ -1,41 +1,40 @@
-// Flagship Systems-Engineering Case Studies & Interactive Architecture Simulations
-// + Expandable Engineering Principles & Trade-Offs (P01 - P03)
+// Interactive App Walkthroughs & Practical Choices (P01 - P03)
 
 import { sound } from './sound.js';
 
 const PRINCIPLES = [
   {
     id: 'P01',
-    title: 'Local storage before network',
-    summary: 'Apps should feel instant on spotty mobile data. Read and write locally first, then synchronize when connectivity is reliable.',
-    question: 'Shipping a 110 MB Quran app for phones on weak mobile connections?',
-    approach: 'Store the full Mushaf data on the device inside the Android WebView / offline cache so page turns, search, and ayah highlights work with zero network calls.',
-    alternatives: 'Streaming pages on demand keeps the initial download tiny, but breaks completely on the metro, during travel, or on limited mobile bundles.',
-    tradeoff: 'Initial install size is larger (about 110 MB), which is a worthwhile trade-off for guaranteed instant offline reading.',
+    title: 'Offline-first on mobile',
+    summary: 'Apps should feel instant on spotty mobile data. Save and read data locally on the phone first, then sync when the connection is stable.',
+    question: 'Why store a 110 MB Quran database inside Mehrab instead of streaming pages?',
+    approach: 'Keep the full Mushaf data on the device inside the Android WebView / local cache so page turns, search, and ayah highlights work with zero internet.',
+    alternatives: 'Streaming pages on demand keeps the initial download smaller, but stops working on the metro, during travel, or on weak mobile bundles.',
+    tradeoff: 'The first download is larger (about 110 MB), which is worth it for reliable instant offline reading.',
     target: 'mehrab',
     linkText: 'Try Mehrab offline reader'
   },
   {
     id: 'P02',
-    title: 'Standard Node.js before heavy stacks',
-    summary: 'Every extra package adds maintenance, breakage risk, and cold-start weight. Rely on built-in platform APIs whenever they cover the job.',
-    question: 'Building CenterPro and Nabd360 CRM with zero external npm dependencies?',
-    approach: 'Use Node.js built-in modules (http, sqlite, crypto, fs, test) and Cloudflare Workers Durable Objects SQLite, backed by automated test suites on every core workflow.',
-    alternatives: 'Adopting large framework stacks speeds up boilerplate scaffolding, but introduces frequent breaking upgrades and slower setup for self-hosted centers.',
-    tradeoff: 'Writing small, focused router and security helpers takes more discipline upfront, but produces rock-solid, fast systems that anyone can run in seconds.',
+    title: 'Lightweight, fast web apps',
+    summary: 'Fewer heavy packages mean faster loads, simpler hosting, and fewer things that can break during updates.',
+    question: 'Why build CenterPro and Nabd360 CRM on standard Node.js and SQLite?',
+    approach: 'Use built-in Node.js modules (http, sqlite, crypto, fs, test) and Cloudflare Workers SQLite, backed by automated tests on the main workflows.',
+    alternatives: 'Large framework stacks help scaffold boilerplate quickly, but add frequent upgrade friction and heavier setup for self-hosted centers.',
+    tradeoff: 'Writing small helper functions takes a bit more care upfront, but keeps both apps fast and simple to run.',
     target: 'centerpro',
     linkText: 'Inspect CenterPro & Nabd360'
   },
   {
     id: 'P03',
-    title: 'Rolling buffers over real-time crons',
-    summary: 'Scheduled jobs fail eventually. Maintain a multi-week pre-scheduled buffer so a temporary outage never interrupts publishing.',
-    question: 'What if a scheduled video render or Meta Graph API call fails mid-run?',
-    approach: 'Sadqa Bot keeps a rolling 28-day queue of 112 pre-scheduled posts topped up daily from a repository archive as earlier slots publish.',
-    alternatives: 'Triggering a live render-and-post job right at publish time leaves zero margin for API timeouts, rate limits, or runner hiccups.',
-    tradeoff: 'Upfront queue management logic is slightly more complex, but the page keeps publishing smoothly even if automation pauses for days.',
+    title: 'Schedule ahead instead of live posting',
+    summary: 'Automated tasks occasionally hit network hiccups. Keeping a buffer of pre-scheduled posts prevents gaps in daily publishing.',
+    question: 'What happens if a video render or Meta Graph API call fails?',
+    approach: 'Sadqa Bot keeps a rolling 28-day buffer of 112 pre-scheduled posts, refilled each day from a repository archive as earlier slots go live.',
+    alternatives: 'Rendering and posting right at publish time leaves no room to recover from API timeouts or rate limits.',
+    tradeoff: 'Queue tracking takes a little extra setup, but the Facebook page stays consistent even if a run pauses for days.',
     target: 'sadqa',
-    linkText: 'Run Sadqa Bot buffer simulation'
+    linkText: 'Run Sadqa Bot buffer preview'
   }
 ];
 
@@ -45,33 +44,33 @@ export function initCaseStudies(showToast, onJumpToLab) {
   if (!listEl || !principlesEl) return;
 
   listEl.innerHTML = `
-    <!-- CASE STUDY 01: MULTI-TENANT ISOLATION & ROLE GUARD -->
+    <!-- WALKTHROUGH 01: SEPARATE WORKSPACES & STAFF PERMISSIONS -->
     <article class="cs-feature">
       <div class="cs-copy">
         <p class="cs-kicker mono">Node.js · Cloudflare Workers · SQLite · 25+ tests</p>
-        <h3 class="cs-title">One codebase. Separate businesses. Role-checked writes.</h3>
+        <h3 class="cs-title">Separate workspaces and staff permissions in one web app.</h3>
         <p class="cs-sub">CenterPro &amp; Nabd360 CRM</p>
-        <p class="cs-summary">Both commercial platforms serve multiple independent businesses from one clean zero-dependency codebase. Every write is scoped to the active business workspace and verified against staff permissions before touching SQLite.</p>
+        <p class="cs-summary">Both web apps let multiple businesses run from the same clean codebase. Every change is tied to the active workspace and checked against the signed-in staff role before saving to SQLite.</p>
         <dl class="cs-psr">
           <div>
-            <dt>Workspace isolation</dt>
-            <dd>Each educational center or company gets its own branded dashboard, private portal, and isolated data scope without modifying source code.</dd>
+            <dt>Separate workspaces</dt>
+            <dd>Each educational center or company gets its own branded dashboard, private portal, and isolated data without duplicating the codebase.</dd>
           </div>
           <div>
-            <dt>Permission guard &amp; ledger</dt>
-            <dd>Five staff roles control access to attendance, payments, expenses, and payroll. Unauthorized actions stop cleanly before the database layer.</dd>
+            <dt>Staff role checks</dt>
+            <dd>Five staff roles control access to attendance, payments, expenses, and payroll. Unauthorized actions are blocked before saving.</dd>
           </div>
           <div>
-            <dt>Automated test coverage</dt>
-            <dd>Core money, permission, and sync flows are verified by automated test suites built on standard Node.js.</dd>
+            <dt>Automated tests</dt>
+            <dd>Main payment, permission, and sync flows are covered by automated Node.js tests.</dd>
           </div>
         </dl>
-        <p class="cs-tech mono">Node.js · SQLite · Cloudflare Workers · Role Guard · Audit Log</p>
-        <button type="button" class="cs-link" data-cs-jump="centerpro">Open full CenterPro &amp; Nabd360 workbench <span aria-hidden="true">→</span></button>
+        <p class="cs-tech mono">Node.js · SQLite · Cloudflare Workers · Staff Roles · Activity Log</p>
+        <button type="button" class="cs-link" data-cs-jump="centerpro">Open CenterPro &amp; Nabd360 demos <span aria-hidden="true">→</span></button>
       </div>
 
       <figure class="cs-board" id="sim-tenant">
-        <figcaption class="cs-board-cap mono">Interactive simulation · synthetic tenant requests</figcaption>
+        <figcaption class="cs-board-cap mono">Interactive preview · staff roles &amp; actions</figcaption>
         <div class="cs-role-row" role="group" aria-label="Select staff role">
           <span class="mono cs-inline-lbl">Active role:</span>
           <button type="button" class="mini-btn primary" data-t-role="owner">Owner</button>
@@ -82,17 +81,17 @@ export function initCaseStudies(showToast, onJumpToLab) {
           <button type="button" class="mini-btn" data-t-act="qr">QR Check-in</button>
           <button type="button" class="mini-btn" data-t-act="invoice">POS Invoice (+850 EGP)</button>
           <button type="button" class="mini-btn" data-t-act="delete">Delete Payroll</button>
-          <button type="button" class="mini-btn emerald" data-t-act="burst">Burst 8 Concurrent</button>
+          <button type="button" class="mini-btn emerald" data-t-act="burst">Test 8 Requests</button>
           <button type="button" class="mini-btn" data-t-act="reset">Reset</button>
         </div>
         <ol class="cs-layers" data-t-layers>
-          <li data-layer="1"><span class="mono cs-dim">01</span><span>Resolve tenant workspace</span><span class="mono cs-dim">Al-Tafawok · isolated SQLite</span></li>
-          <li data-layer="2"><span class="mono cs-dim">02</span><span>Check staff role permission</span><span class="mono cs-dim">blocks unauthorized writes</span></li>
-          <li data-layer="3"><span class="mono cs-dim">03</span><span>Commit state &amp; audit entry</span><span class="mono cs-dim">atomic update + ledger</span></li>
+          <li data-layer="1"><span class="mono cs-dim">01</span><span>Check active workspace</span><span class="mono cs-dim">Al-Tafawok · isolated SQLite</span></li>
+          <li data-layer="2"><span class="mono cs-dim">02</span><span>Verify staff role</span><span class="mono cs-dim">blocks unauthorized actions</span></li>
+          <li data-layer="3"><span class="mono cs-dim">03</span><span>Save change &amp; log activity</span><span class="mono cs-dim">SQLite update + activity log</span></li>
         </ol>
         <dl class="cs-stats mono">
           <div><dt>received</dt><dd data-t-stat="received">0</dd></div>
-          <div><dt>committed</dt><dd data-t-stat="committed">0</dd></div>
+          <div><dt>saved</dt><dd data-t-stat="committed">0</dd></div>
           <div><dt>blocked (403)</dt><dd data-t-stat="blocked">0</dd></div>
           <div><dt>ledger (EGP)</dt><dd data-t-stat="ledger">0</dd></div>
         </dl>
@@ -101,44 +100,44 @@ export function initCaseStudies(showToast, onJumpToLab) {
       </figure>
     </article>
 
-    <!-- CASE STUDY 02: OFFLINE-FIRST WRITE QUEUE & CLOUD SYNC -->
+    <!-- WALKTHROUGH 02: OFFLINE-FIRST SAVING & CLOUD SYNC -->
     <article class="cs-feature cs-feature-alt">
       <div class="cs-copy">
-        <p class="cs-kicker mono">PWA · IndexedDB · Supabase RLS · Android WebView</p>
-        <h3 class="cs-title">Write to the device first. Sync when the network returns.</h3>
+        <p class="cs-kicker mono">PWA · IndexedDB · Supabase · Android WebView</p>
+        <h3 class="cs-title">Save on the device first, then sync when online.</h3>
         <p class="cs-sub">Masroufy, Mehrab &amp; Tarteeb</p>
-        <p class="cs-summary">Designed for real mobile conditions in Egypt where connections drop mid-session. Every expense, habit, or bookmark saves immediately on the device and reconciles smoothly with Supabase once back online.</p>
+        <p class="cs-summary">Built for everyday mobile use in Egypt when internet connections drop. Expenses, habits, and bookmarks save right away on the device and sync cleanly with Supabase once back online.</p>
         <dl class="cs-psr">
           <div>
-            <dt>Zero-wait local storage</dt>
-            <dd>Mutations commit straight to browser IndexedDB or local cache so UI updates never stall behind a spinner.</dd>
+            <dt>Instant local saving</dt>
+            <dd>Actions save straight to IndexedDB or local cache so the screen updates immediately without waiting on a spinner.</dd>
           </div>
           <div>
             <dt>Safe daily budget math</dt>
-            <dd>Masroufy recalculates remaining balance and safe daily spend immediately offline, even before cloud sync finishes.</dd>
+            <dd>Masroufy updates your remaining balance and safe daily spend right away offline, even before cloud sync finishes.</dd>
           </div>
           <div>
-            <dt>Row-level cloud sync</dt>
-            <dd>When the connection returns, queued records flush in order into Supabase under protected per-user access policies.</dd>
+            <dt>Per-user cloud sync</dt>
+            <dd>When the connection returns, saved items sync to Supabase in order under per-user access rules.</dd>
           </div>
         </dl>
-        <p class="cs-tech mono">IndexedDB · Service Worker · Supabase · Local Outbox</p>
+        <p class="cs-tech mono">IndexedDB · Service Worker · Supabase · Local Queue</p>
         <button type="button" class="cs-link" data-cs-jump="masroufy">Open Masroufy &amp; Mehrab demos <span aria-hidden="true">→</span></button>
       </div>
 
       <figure class="cs-board" id="sim-offline">
-        <figcaption class="cs-board-cap mono">Interactive simulation · offline outbox &amp; Supabase sync</figcaption>
+        <figcaption class="cs-board-cap mono">Interactive preview · offline saving &amp; cloud sync</figcaption>
         <div class="cs-controls">
           <button type="button" class="mini-btn emerald" data-o-net>Network: Online</button>
           <button type="button" class="mini-btn" data-o-act="expense">+ Wallet Expense (240 EGP)</button>
           <button type="button" class="mini-btn" data-o-act="task">+ Task Check-in</button>
-          <button type="button" class="mini-btn primary" data-o-act="flush">Flush Sync Queue</button>
+          <button type="button" class="mini-btn primary" data-o-act="flush">Sync Pending Items</button>
           <button type="button" class="mini-btn" data-o-act="reset">Reset</button>
         </div>
         <ol class="cs-layers" data-o-layers>
-          <li data-layer="1"><span class="mono cs-dim">01</span><span>Write to local IndexedDB</span><span class="mono cs-dim">instant · zero signal needed</span></li>
-          <li data-layer="2"><span class="mono cs-dim">02</span><span>Hold in offline outbox</span><span class="mono cs-dim">queues while disconnected</span></li>
-          <li data-layer="3"><span class="mono cs-dim">03</span><span>Sync to Supabase cloud</span><span class="mono cs-dim">flushes batch when online</span></li>
+          <li data-layer="1"><span class="mono cs-dim">01</span><span>Save locally in IndexedDB</span><span class="mono cs-dim">instant · no signal needed</span></li>
+          <li data-layer="2"><span class="mono cs-dim">02</span><span>Queue while offline</span><span class="mono cs-dim">waits until back online</span></li>
+          <li data-layer="3"><span class="mono cs-dim">03</span><span>Sync to Supabase when online</span><span class="mono cs-dim">uploads saved items in order</span></li>
         </ol>
         <dl class="cs-stats mono">
           <div><dt>local writes</dt><dd data-o-stat="local">0</dd></div>
@@ -150,25 +149,25 @@ export function initCaseStudies(showToast, onJumpToLab) {
       </figure>
     </article>
 
-    <!-- CASE STUDY 03: UNATTENDED 28-DAY ROLLING CRON QUEUE -->
+    <!-- WALKTHROUGH 03: 28-DAY PUBLISHING QUEUE -->
     <article class="cs-feature">
       <div class="cs-copy">
         <p class="cs-kicker mono">GitHub Actions · Video Render · Meta Graph API</p>
-        <h3 class="cs-title">A 28-day publishing buffer that refills itself every day.</h3>
+        <h3 class="cs-title">A 28-day publishing queue that refills automatically.</h3>
         <p class="cs-sub">Sadqa Bot — Automated Publisher</p>
-        <p class="cs-summary">Instead of posting manually or risking missed slots from a fragile live job, Sadqa Bot keeps 112 Quran verse videos pre-scheduled over a rolling 28-day window, alternating two reciters in mushaf order.</p>
+        <p class="cs-summary">Instead of posting manually or risking missed slots from a live job, Sadqa Bot keeps 112 Quran verse videos scheduled across a rolling 28-day window, alternating two reciters in mushaf order.</p>
         <dl class="cs-psr">
           <div>
             <dt>Problem</dt>
-            <dd>Publishing 4 high-quality verse videos every day by hand was time-consuming and easy to fall behind on.</dd>
+            <dd>Publishing 4 verse videos every day by hand took too much time and was easy to fall behind on.</dd>
           </div>
           <div>
-            <dt>Architecture</dt>
-            <dd>GitHub Actions pulls the next verses from a repo archive, renders videos, and schedules them via Meta Graph API into free slots.</dd>
+            <dt>How it works</dt>
+            <dd>GitHub Actions picks the next verses from a repo archive, renders videos, and schedules them via Meta Graph API into open slots.</dd>
           </div>
           <div>
-            <dt>Outcome</dt>
-            <dd>Runs unattended with a 112-slot rolling buffer (28 full days of safety margin).</dd>
+            <dt>Result</dt>
+            <dd>Runs automatically with a 112-slot rolling buffer (28 full days queued ahead).</dd>
           </div>
         </dl>
         <p class="cs-tech mono">GitHub Actions · Cron · FFmpeg · Meta Graph API</p>
@@ -200,7 +199,7 @@ export function initCaseStudies(showToast, onJumpToLab) {
     </article>
   `;
 
-  // Render Engineering Principles (P01 - P03)
+  // Render Practical Choices (P01 - P03)
   principlesEl.innerHTML = PRINCIPLES.map((p) => `
     <li class="principle-card">
       <span class="mono principle-idx">${p.id}</span>
@@ -208,13 +207,13 @@ export function initCaseStudies(showToast, onJumpToLab) {
       <p class="principle-summary">${p.summary}</p>
       <details class="principle-faq">
         <summary>
-          <span class="faq-kicker mono">Engineering decision</span>
+          <span class="faq-kicker mono">Why I built it this way</span>
           <span class="faq-q">${p.question}</span>
         </summary>
         <dl class="faq-dl">
           <div><dt>Approach</dt><dd>${p.approach}</dd></div>
-          <div><dt>Alternatives</dt><dd>${p.alternatives}</dd></div>
-          <div><dt>Trade-off</dt><dd>${p.tradeoff}</dd></div>
+          <div><dt>Why not the usual way</dt><dd>${p.alternatives}</dd></div>
+          <div><dt>Practical note</dt><dd>${p.tradeoff}</dd></div>
         </dl>
       </details>
       <button type="button" class="cs-link" data-cs-jump="${p.target}">${p.linkText} <span aria-hidden="true">→</span></button>
